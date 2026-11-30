@@ -85,7 +85,7 @@ Every article follows the same template: map and route, cost and time, crowd and
 | AdSense | Week 8-10 | Application, review, ad placement |
 | Optimize | Week 10-12 | RPM tuning, affiliate links, email list |
 
-See `docs/90-day-plan.md` for the weekly breakdown.
+See `docs/90-day-plan.md` for the original content launch schedule and `docs/map-implementation-plan.md` for the current map, location-data and 12-week execution plan.
 
 ## Monetization
 
@@ -110,6 +110,9 @@ README.md
 docs/
   competitor-analysis.md
   90-day-plan.md
+  map-implementation-plan.md
+  map-data-sources.md
+  map-p0-release.md
 ```
 
-Site code will be added after the keyword map and content calendar are approved.
+Map data provenance is documented in `docs/map-data-sources.md`. Third-party software and data notices are recorded in `THIRD_PARTY_NOTICES.md`.

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CityMap from '../components/CityMap.astro';
+import PlaceDirectory from '../components/PlaceDirectory.astro';
 import { site } from '../lib/site';
 import { places } from '../data/chongqing-places';
 
@@ -26,6 +27,7 @@ const organizationJsonLd = {
   email: site.email,
   description: site.description,
 };
+
 const attractionListJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -54,7 +56,6 @@ const attractionListJsonLd = {
     },
   })),
 };
-
 ---
 
 <BaseLayout
@@ -66,8 +67,25 @@ const attractionListJsonLd = {
   jsonLd={[websiteJsonLd, organizationJsonLd, attractionListJsonLd]}
 >
   <CityMap />
+  <div class="seo-place-directory">
+    <PlaceDirectory />
+  </div>
 </BaseLayout>
 
 <style>
-  :global(body) { background: #dfe5df; }
+  :global(body) {
+    background: var(--paper);
+  }
+
+  .seo-place-directory {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 </style>

@@ -1,3 +1,5 @@
+> Implementation note: This document records the original content launch schedule. For the current homepage-map, place-data, accessibility, performance and 12-week content implementation plan, see [Map and Content Implementation Plan](./map-implementation-plan.md).
+
 # 90-Day Plan
 
 ## Week 1-2: Setup
