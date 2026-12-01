@@ -32,7 +32,11 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   <div class="map-stage" data-map-stage>
     <div class="map-preview" aria-hidden="true">
-      <img src="/images/chongqing-map-preview.svg" alt="" width="1400" height="760" />
+      <picture>
+        <source media="(max-width: 760px)" srcset="/images/chongqing-map-preview-mobile.svg" />
+        <source media="(min-width: 1800px)" srcset="/images/chongqing-map-preview-wide.svg" />
+        <img src="/images/chongqing-map-preview.svg" alt="" width="1800" height="760" />
+      </picture>
     </div>
 
     <div
@@ -68,7 +72,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M8.4 3.75H3.75v4.65M15.6 3.75h4.65v4.65M8.4 20.25H3.75v-4.65M15.6 20.25h4.65v-4.65"/>
       </svg>
-      <span data-map-expand-label>Open interactive map</span>
+      <span data-map-expand-label>Load interactive map</span>
     </button>
 
     <button class="map-close" type="button" data-map-close aria-label="Close expanded map" title="Close expanded map" hidden>
@@ -77,21 +81,24 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       </svg>
     </button>
 
-    <div class="map-key" role="group" aria-label="Map legend and attribution">
-      <span><i class="is-city"></i>City landmark</span>
-      <span><i class="is-region"></i>Across Chongqing</span>
-      <small class="map-attribution">
-        <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
-        &copy;
-        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>
-        &middot; Data from
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
-      </small>
-    </div>
+    <details class="map-key">
+      <summary aria-label="Map information, legend and attribution">Map info</summary>
+      <div class="map-key__body">
+        <span><i class="is-city"></i>City landmark</span>
+        <span><i class="is-region"></i>Across Chongqing</span>
+        <small class="map-attribution">
+          <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
+          &copy;
+          <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">OpenMapTiles</a>
+          &middot; Data from
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>
+        </small>
+      </div>
+    </details>
 
     <div class="map-loading" data-map-loader role="status" aria-live="polite">
       <span class="map-loading__spinner" aria-hidden="true"></span>
-      <span data-map-status>Map preview. Open the interactive map for more detail.</span>
+      <span data-map-status>Map preview</span>
       <a class="map-loading__fallback" href="#place-directory">Browse places</a>
     </div>
 
@@ -205,8 +212,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 
   type AnalyticsParams = Record<string, string | number | boolean>;
-  type IdleWindow = Window & {
-    requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  type AnalyticsWindow = Window & {
     gtag?: (command: 'event', eventName: string, params: AnalyticsParams) => void;
   };
 
@@ -234,26 +240,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   const placeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-map-place-id]'));
   const isCompact = () => window.matchMedia('(max-width: 760px)').matches;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const placePhotoById: Record<string, string> = {
-    hongyadong: 'art-hongyadong.jpg',
-    liziba: 'art-liziba.jpg',
-    ciqikou: 'art-ciqikou.jpg',
-    kuixinglou: 'art-attractions.jpg',
-    cableway: 'art-cableway.jpg',
-    shibati: 'art-ciqikou.jpg',
-    eling: 'art-cableway.jpg',
-    jiefangbei: 'art-stay.jpg',
-    wulong: 'art-wulong.jpg',
-    dazu: 'art-dazu.jpg',
-    jinfo: 'art-attractions.jpg',
-    simian: 'art-one-day.jpg',
-    diaoyu: 'art-stay.jpg',
-    baidi: 'art-cruise.jpg',
-    gongtan: 'art-ciqikou.jpg',
-    fuling816: 'art-fuling.jpg',
-    wushan: 'art-cruise.jpg',
-  };
-
   const mapPlaceData = JSON.parse(placesElement?.textContent || '{"type":"FeatureCollection","features":[]}');
   const mapPlaceById = new Map<string, any>(
     (mapPlaceData.features ?? []).map((feature: any) => [feature.properties.id, feature])
@@ -266,11 +252,15 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   let resourceErrorTracked = false;
   let previewTracked = false;
   let pendingPlaceId: string | null = null;
+  let pendingMapView: 'province' | 'core' | null = null;
   let activePlaceId: string | null = null;
   let pinnedPlaceId: string | null = null;
   let focusMapPlaceById: ((placeId: string) => void) | null = null;
   let hoverMapPlaceById: ((placeId: string | null) => void) | null = null;
   let clearPinnedPlacePopup: (() => void) | null = null;
+  let activateMapView: ((view: 'province' | 'core') => void) | null = null;
+  let resizeAndFitMap: (() => void) | null = null;
+  let currentMapView: 'province' | 'core' = 'province';
   let markerButtonById = new Map<string, HTMLButtonElement>();
 
   function googleMapsDirections(place: any) {
@@ -330,7 +320,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   }
 
   function trackMapEvent(eventName: string, params: AnalyticsParams = {}) {
-    const analyticsWindow = window as IdleWindow;
+    const analyticsWindow = window as AnalyticsWindow;
     if (typeof analyticsWindow.gtag === 'function') {
       analyticsWindow.gtag('event', eventName, {
         page_path: window.location.pathname,
@@ -352,6 +342,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     if (placeDrawerToggleLabel) {
       placeDrawerToggleLabel.textContent = open ? 'Hide' : 'Places';
     }
+    window.requestAnimationFrame(() => resizeAndFitMap?.());
     if (shouldTrack) {
       trackMapEvent('map_drawer_toggle', { open });
     }
@@ -381,7 +372,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       if (closeButton) closeButton.hidden = false;
       trackMapEvent('map_expand');
       window.requestAnimationFrame(() => {
-        mapInstance?.resize();
+        resizeAndFitMap?.();
         closeButton?.focus();
       });
       return;
@@ -394,19 +385,13 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     if (closeButton) closeButton.hidden = true;
     window.scrollTo(0, previousScrollY);
     window.requestAnimationFrame(() => {
-      mapInstance?.resize();
+      resizeAndFitMap?.();
       previousFocus?.focus();
     });
   }
 
   function scheduleInitialMap() {
     if (!mapHome || !mapElement || !mapStage) return;
-
-    const connection = (navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-    const constrainedConnection =
-      connection?.saveData === true || /(^|-)2g$/.test(connection?.effectiveType ?? '');
 
     if ('IntersectionObserver' in window && !previewTracked) {
       const previewObserver = new IntersectionObserver((entries) => {
@@ -422,31 +407,48 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       setPlaceDrawerOpen(false, false);
     }
 
-    if (isCompact() || constrainedConnection) {
-      if (expandButton) expandButton.disabled = false;
-      setMapStatus('Map preview. Open the interactive map for panning, zoom and place details.');
-      return;
-    }
+    if (expandButton) expandButton.disabled = false;
+    setMapStatus('Map preview. Load the interactive map for panning and place details.');
+  }
 
-    const startAfterIdle = () => {
-      const idleWindow = window as IdleWindow;
-      if (typeof idleWindow.requestIdleCallback === 'function') {
-        idleWindow.requestIdleCallback(() => { void initializeMap(); }, { timeout: 1200 });
-      } else {
-        window.setTimeout(() => { void initializeMap(); }, 200);
+  function getGeoJsonBounds(value: unknown): [[number, number], [number, number]] {
+    let minLongitude = Number.POSITIVE_INFINITY;
+    let minLatitude = Number.POSITIVE_INFINITY;
+    let maxLongitude = Number.NEGATIVE_INFINITY;
+    let maxLatitude = Number.NEGATIVE_INFINITY;
+
+    const visit = (coordinates: unknown) => {
+      if (
+        Array.isArray(coordinates) &&
+        coordinates.length >= 2 &&
+        typeof coordinates[0] === 'number' &&
+        typeof coordinates[1] === 'number'
+      ) {
+        minLongitude = Math.min(minLongitude, coordinates[0]);
+        minLatitude = Math.min(minLatitude, coordinates[1]);
+        maxLongitude = Math.max(maxLongitude, coordinates[0]);
+        maxLatitude = Math.max(maxLatitude, coordinates[1]);
+        return;
+      }
+
+      if (Array.isArray(coordinates)) {
+        coordinates.forEach(visit);
+        return;
+      }
+
+      if (coordinates && typeof coordinates === 'object') {
+        Object.values(coordinates).forEach(visit);
       }
     };
 
-    if ('IntersectionObserver' in window) {
-      const mapObserver = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        mapObserver.disconnect();
-        startAfterIdle();
-      }, { rootMargin: '160px 0px', threshold: 0.05 });
-      mapObserver.observe(mapElement);
-    } else {
-      startAfterIdle();
+    visit(value);
+    if (!Number.isFinite(minLongitude)) {
+      throw new Error('Map bounds could not be derived from the Chongqing boundary.');
     }
+    return [
+      [minLongitude, minLatitude],
+      [maxLongitude, maxLatitude],
+    ];
   }
 
   async function initializeMap() {
@@ -456,15 +458,37 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     setMapStatus('Loading interactive map');
     if (expandButton) expandButton.disabled = true;
 
+    let mapLoaded = false;
+    const loadTimeout = window.setTimeout(() => {
+      if (!mapLoaded) {
+        setMapFailure('Interactive map unavailable. Browse all mapped places below.');
+      }
+    }, 8000);
+
     try {
       const maplibregl = await import('maplibre-gl');
       maplibregl.setWorkerUrl(maplibreWorkerUrl);
 
-      const provinceBounds: [[number, number], [number, number]] = [[105.10, 28.12], [110.25, 32.28]];
+      const [boundaryResponse, maskResponse] = await Promise.all([
+        fetch('/data/chongqing-boundary-lite.geojson'),
+        fetch('/data/chongqing-mask.geojson'),
+      ]);
+      if (!boundaryResponse.ok || !maskResponse.ok) {
+        throw new Error('Chongqing boundary assets could not be loaded.');
+      }
+      const boundary = await boundaryResponse.json();
+      const boundaryMask = await maskResponse.json();
+      const provinceBounds = getGeoJsonBounds(boundary.features?.[0]?.geometry?.coordinates);
+      const paddedBounds: [[number, number], [number, number]] = [
+        [provinceBounds[0][0] - 0.45, provinceBounds[0][1] - 0.35],
+        [provinceBounds[1][0] + 0.45, provinceBounds[1][1] + 0.35],
+      ];
+
       const map = new maplibregl.Map({
         container: mapElement,
         style: 'https://tiles.openfreemap.org/styles/liberty',
         bounds: provinceBounds,
+        maxBounds: paddedBounds,
         fitBoundsOptions: { padding: 36 },
         minZoom: 5.4,
         maxZoom: 15.5,
@@ -475,35 +499,50 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         touchPitch: false,
       });
       mapInstance = map;
-      let mapLoaded = false;
-      const loadTimeout = window.setTimeout(() => {
-        if (!mapLoaded) {
-          setMapFailure('Interactive map unavailable. Browse all mapped places below.');
-        }
-      }, 12000);
 
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
       map.addControl(new maplibregl.ScaleControl({ unit: 'metric', maxWidth: 110 }), 'bottom-right');
 
+      const cityBounds = new maplibregl.LngLatBounds();
+      mapPlaceData.features.forEach((feature: any) => {
+        if (feature.properties?.kind === 'city') {
+          cityBounds.extend(feature.geometry.coordinates);
+        }
+      });
+
+      function getMapPadding() {
+        if (isCompact()) {
+          return { top: 82, right: 20, bottom: 76, left: 20 };
+        }
+        const drawerOpen = Boolean(placeDrawer && !placeDrawer.classList.contains('is-collapsed'));
+        return {
+          top: 62,
+          right: drawerOpen ? 330 : 28,
+          bottom: 54,
+          left: 38,
+        };
+      }
+
       function fitProvince(animate = true) {
         map.fitBounds(provinceBounds, {
-          padding: mapStage?.classList.contains('is-expanded')
-            ? { top: 76, right: 386, bottom: 58, left: 42 }
-            : isCompact()
-              ? { top: 82, right: 20, bottom: 76, left: 20 }
-              : { top: 64, right: 386, bottom: 58, left: 42 },
+          padding: getMapPadding(),
           duration: animate && !reduceMotion ? 850 : 0,
           maxZoom: 7.1,
         });
       }
 
-      function fitCore() {
-        map.jumpTo({
-          center: [106.56, 29.56],
-          zoom: 13.2,
-          bearing: 0,
-          pitch: 0,
+      function fitCore(animate = true) {
+        if (cityBounds.isEmpty()) return;
+        map.fitBounds(cityBounds, {
+          padding: getMapPadding(),
+          duration: animate && !reduceMotion ? 720 : 0,
+          maxZoom: 13.5,
         });
+      }
+
+      function refitCurrentView(animate = false) {
+        if (currentMapView === 'core') fitCore(animate);
+        else fitProvince(animate);
       }
 
       function setMapView(view: string, shouldTrack = true) {
@@ -512,11 +551,24 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
           button.classList.toggle('is-active', active);
           button.setAttribute('aria-pressed', String(active));
         });
+        currentMapView = view === 'core' ? 'core' : 'province';
         if (view === 'core') fitCore();
         else fitProvince();
         if (shouldTrack) {
           trackMapEvent('map_view_change', { map_view: view });
         }
+      }
+
+      resizeAndFitMap = () => {
+        map.resize();
+        if (!mapLoaded) return;
+        window.requestAnimationFrame(() => refitCurrentView(false));
+      };
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => resizeAndFitMap?.()).observe(mapStage);
+      } else {
+        window.addEventListener('resize', () => resizeAndFitMap?.(), { passive: true });
       }
 
       map.on('error', (event) => {
@@ -531,39 +583,57 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         }
       });
 
-      map.on('load', async () => {
+      map.on('load', () => {
         mapLoaded = true;
         window.clearTimeout(loadTimeout);
+
+        const hiddenSourceLayers = new Set([
+          'poi',
+          'poi_detail',
+          'airport_label',
+          'aerodrome_label',
+          'transit_label',
+          'housenumber',
+        ]);
+        for (const layer of map.getStyle().layers ?? []) {
+          const sourceLayer = (layer as { 'source-layer'?: string })['source-layer'];
+          if (sourceLayer && hiddenSourceLayers.has(sourceLayer)) {
+            map.setLayoutProperty(layer.id, 'visibility', 'none');
+          }
+        }
+
         if (map.getLayer('natural_earth')) map.setLayoutProperty('natural_earth', 'visibility', 'none');
         if (map.getLayer('background')) map.setPaintProperty('background', 'background-color', '#e7e7de');
         if (map.getLayer('water')) map.setPaintProperty('water', 'fill-color', '#a9c9c4');
         if (map.getLayer('park')) map.setPaintProperty('park', 'fill-color', '#cad8c8');
 
-        try {
-          const boundaryResponse = await fetch('/data/chongqing-boundary.geojson');
-          if (!boundaryResponse.ok) throw new Error('Boundary request failed');
-          const boundary = await boundaryResponse.json();
-          map.addSource('chongqing-boundary', { type: 'geojson', data: boundary });
-          map.addLayer({
-            id: 'chongqing-fill',
-            type: 'fill',
-            source: 'chongqing-boundary',
-            paint: { 'fill-color': '#d6c6a6', 'fill-opacity': 0.10 },
-          });
-          map.addLayer({
-            id: 'chongqing-outline',
-            type: 'line',
-            source: 'chongqing-boundary',
-            paint: {
-              'line-color': '#17352d',
-              'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.1, 9, 2.4],
-              'line-opacity': 0.9,
-            },
-          });
-        } catch (error) {
-          console.warn('Chongqing boundary could not be loaded.', error);
-          trackMapEvent('map_boundary_failed');
-        }
+        map.addSource('chongqing-mask', { type: 'geojson', data: boundaryMask });
+        map.addLayer({
+          id: 'chongqing-outside-mask',
+          type: 'fill',
+          source: 'chongqing-mask',
+          paint: {
+            'fill-color': '#eef0e9',
+            'fill-opacity': 0.98,
+          },
+        });
+        map.addSource('chongqing-boundary', { type: 'geojson', data: boundary });
+        map.addLayer({
+          id: 'chongqing-fill',
+          type: 'fill',
+          source: 'chongqing-boundary',
+          paint: { 'fill-color': '#d6c6a6', 'fill-opacity': 0.10 },
+        });
+        map.addLayer({
+          id: 'chongqing-outline',
+          type: 'line',
+          source: 'chongqing-boundary',
+          paint: {
+            'line-color': '#17352d',
+            'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1.1, 9, 2.4],
+            'line-opacity': 0.9,
+          },
+        });
 
         markerButtonById = new Map();
         let hoverPopup: import('maplibre-gl').Popup | undefined;
@@ -696,13 +766,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
           markerElement.setAttribute('aria-label', place.name + ', ' + place.area + '. ' + place.note);
           markerElement.setAttribute('aria-haspopup', 'dialog');
 
-          const photo = document.createElement('img');
-          photo.src = '/images/' + (placePhotoById[place.id] ?? 'art-attractions.jpg');
-          photo.alt = '';
-          photo.decoding = 'async';
-          photo.loading = 'eager';
-          photo.addEventListener('error', () => markerElement.classList.add('is-fallback'));
-
           const fallback = document.createElement('span');
           fallback.className = 'map-photo-marker__fallback';
           fallback.setAttribute('aria-hidden', 'true');
@@ -711,7 +774,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
           label.className = 'map-photo-marker__label';
           label.textContent = place.name;
 
-          markerElement.append(photo, fallback, label);
+          markerElement.append(fallback, label);
           markerElement.addEventListener('pointerenter', () => {
             if (pinnedPlaceId) return;
             map.getCanvas().style.cursor = 'pointer';
@@ -783,19 +846,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
           });
         });
 
-        document.querySelectorAll<HTMLAnchorElement>('[data-map-focus]').forEach((link) => {
-          link.addEventListener('click', (event) => {
-            if (!mapHome.classList.contains('is-ready')) return;
-            event.preventDefault();
-            mapElement.scrollIntoView({
-              behavior: reduceMotion ? 'auto' : 'smooth',
-              block: 'center',
-            });
-            setMapView(link.dataset.mapFocus || 'core');
-            window.setTimeout(() => map.resize(), reduceMotion ? 0 : 520);
-          });
-        });
-
         mapElement.addEventListener('keydown', (event) => {
           if (event.key === '+' || event.key === '=') {
             event.preventDefault();
@@ -808,7 +858,10 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         });
 
         mapInstance = map;
-        fitProvince(false);
+        activateMapView = setMapView;
+        const initialView = pendingMapView ?? 'province';
+        pendingMapView = null;
+        setMapView(initialView, false);
         document.querySelectorAll<HTMLButtonElement>('[data-map-view]').forEach((button) => {
           button.disabled = false;
         });
@@ -819,6 +872,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         mapHome.classList.add('is-ready');
         mapHome.classList.remove('is-loading', 'is-failed');
         loader?.classList.remove('has-error');
+        setMapStatus('Interactive map ready');
         trackMapEvent('map_ready');
         if (mapStage.classList.contains('is-expanded')) {
           window.requestAnimationFrame(() => map.resize());
@@ -830,6 +884,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         }
       });
     } catch (error) {
+      window.clearTimeout(loadTimeout);
       console.error('The map could not be initialized.', error);
       setMapFailure('Interactive map unavailable. Browse all mapped places below.');
     }
@@ -841,11 +896,32 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   expandButton?.addEventListener('click', () => {
     if (!mapHome?.classList.contains('is-ready') && !started) {
-      setExpanded(true);
+      if (isCompact()) setExpanded(true);
       void initializeMap();
       return;
     }
     setExpanded(!mapStage?.classList.contains('is-expanded'));
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('[data-map-focus]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const view = link.dataset.mapFocus === 'province' ? 'province' : 'core';
+      mapElement?.scrollIntoView({
+        behavior: reduceMotion ? 'auto' : 'smooth',
+        block: 'center',
+      });
+
+      if (!mapHome?.classList.contains('is-ready')) {
+        pendingMapView = view;
+        if (isCompact()) setExpanded(true);
+        void initializeMap();
+        return;
+      }
+
+      activateMapView?.(view);
+      window.setTimeout(() => mapInstance?.resize(), reduceMotion ? 0 : 520);
+    });
   });
 
   closeButton?.addEventListener('click', () => setExpanded(false));
@@ -1007,7 +1083,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   .map-stage {
     position: relative;
-    height: clamp(440px, 64svh, 620px);
+    height: clamp(500px, 64svh, 780px);
     overflow: hidden;
     background:
       radial-gradient(ellipse at 25% 30%, rgba(255, 250, 240, 0.85), transparent 38%),
@@ -1024,14 +1100,23 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   .map-preview {
     z-index: 1;
+    display: grid;
+    place-items: center;
+    background: #dfe5df;
     transition: opacity 260ms ease, visibility 260ms ease;
+  }
+
+  .map-preview picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .map-preview img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
   }
 
@@ -1164,14 +1249,12 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   .map-key {
     position: absolute;
     z-index: 4;
-    bottom: 94px;
+    bottom: 14px;
     left: clamp(14px, 3vw, 36px);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7px 15px;
+    width: max-content;
+    display: block;
     max-width: calc(100% - 110px);
-    padding: 9px 12px;
+    padding: 0;
     border: 1px solid rgba(21, 35, 29, 0.14);
     border-radius: 10px;
     background: rgba(251, 247, 238, 0.94);
@@ -1182,7 +1265,44 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     backdrop-filter: blur(12px);
   }
 
-  .map-key > span { display: inline-flex; align-items: center; gap: 6px; }
+  .map-key[open] {
+    width: min(650px, calc(100% - 110px));
+  }
+
+  .map-key summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    color: var(--ink);
+    cursor: pointer;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    list-style: none;
+    text-transform: uppercase;
+  }
+
+  .map-key summary::-webkit-details-marker { display: none; }
+
+  .map-key summary::after {
+    content: '+';
+    color: var(--terra);
+    font-size: 0.82rem;
+    line-height: 1;
+  }
+
+  .map-key[open] summary::after { content: '-'; }
+
+  .map-key__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px 15px;
+    padding: 0 10px 9px;
+  }
+
+  .map-key__body > span { display: inline-flex; align-items: center; gap: 6px; }
   .map-key i { width: 9px; height: 9px; border-radius: 50%; }
   .map-key .is-city { background: var(--terra); }
   .map-key .is-region { background: var(--jade); }
@@ -1222,25 +1342,15 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   .map-home :global(.map-photo-marker.is-city) { background: var(--terra); }
   .map-home :global(.map-photo-marker.is-region) { background: var(--jade); }
-
-  .map-home :global(.map-photo-marker img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-    object-fit: cover;
-  }
+  .map-home :global(.map-photo-marker[hidden]) { display: none; }
 
   .map-home :global(.map-photo-marker__fallback) {
-    display: none;
+    display: block;
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: #fffaf0;
   }
-
-  .map-home :global(.map-photo-marker.is-fallback img) { display: none; }
-  .map-home :global(.map-photo-marker.is-fallback .map-photo-marker__fallback) { display: block; }
 
   .map-home :global(.map-photo-marker__label) {
     position: absolute;
@@ -1669,8 +1779,18 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     font-weight: 700;
     letter-spacing: 0.025em;
     line-height: 1.35;
-    transition: opacity 240ms ease, visibility 240ms ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 180ms ease, visibility 180ms ease;
     backdrop-filter: blur(14px);
+  }
+
+  .map-home.is-loading .map-loading,
+  .map-home.is-failed .map-loading {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .map-loading__spinner {
@@ -1734,10 +1854,10 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   }
 
   .map-stage.is-expanded .map-key {
-    right: 72px;
+    right: auto;
     bottom: 18px;
     left: 18px;
-    max-width: none;
+    max-width: calc(100% - 90px);
   }
 
   .map-home :global(.maplibregl-ctrl-top-right) {
@@ -1861,7 +1981,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     .map-intro__actions { gap: 7px; }
     .map-cta { min-height: 40px; padding: 9px 14px; font-size: 0.67rem; }
 
-    .map-stage { height: clamp(400px, 58svh, 540px); }
+    .map-stage { height: clamp(480px, 62svh, 620px); }
     .map-views { top: 12px; left: 12px; }
     .map-views button { width: 34px; height: 34px; }
     .map-expand { top: 56px; left: 12px; }
@@ -1871,11 +1991,24 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       max-width: calc(100% - 24px);
     }
     .map-key {
-      right: 10px;
+      right: auto;
       bottom: 18px;
       left: 10px;
-      max-width: none;
-      padding: 8px 10px;
+      max-width: calc(100% - 20px);
+    }
+
+    .map-key[open] {
+      right: 10px;
+      width: auto;
+    }
+
+    .map-key summary {
+      min-height: 32px;
+      padding: 7px 9px;
+    }
+
+    .map-key__body {
+      padding: 0 9px 9px;
     }
 
     .map-place-drawer {
@@ -1942,6 +2075,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   @media (max-width: 430px) {
     .map-intro__actions { display: grid; grid-template-columns: 1fr; width: 100%; }
     .map-cta { justify-content: space-between; }
-    .map-key > span:nth-child(2) { display: none; }
+    .map-key__body > span:nth-child(2) { display: none; }
   }
 </style>

@@ -3,6 +3,8 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PhraseList from '../components/PhraseList.astro';
 import ArticleCard from '../components/ArticleCard.astro';
+import ArticleLocationMap from '../components/ArticleLocationMap.astro';
+import { places } from '../data/chongqing-places';
 import { getCategoryFor, getRelatedArticles, articlePath, type ArticleEntry } from '../lib/articles';
 import { formatDate, site } from '../lib/site';
 
@@ -14,6 +16,7 @@ interface Props {
 const { article, headings } = Astro.props;
 const category = getCategoryFor(article);
 const related = await getRelatedArticles(article);
+const mapPlace = places.find((place) => place.href === articlePath(article));
 const canonical = new URL(articlePath(article), site.url);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const phrases = article.data.phrases ?? category.phrases;
@@ -140,6 +143,8 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
           </div>
         </div>
 
+        {mapPlace && <ArticleLocationMap place={mapPlace} />}
+
         <section class="article-block" id="phrases">
           <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">What to say</span>
           <h2>Five phrases for this stop</h2>
@@ -200,7 +205,10 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
 <script is:inline>
   const links = Array.from(document.querySelectorAll('.toc a'));
   const headings = links
-    .map((link) => document.querySelector(link.getAttribute('href')))
+    .map((link) => {
+      const href = link.getAttribute('href');
+      return href?.startsWith('#') ? document.getElementById(href.slice(1)) : null;
+    })
     .filter(Boolean);
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {

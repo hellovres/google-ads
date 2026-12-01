@@ -1,0 +1,165 @@
+---
+import { places, type Place } from '../data/chongqing-places';
+
+interface Props {
+  place: Place;
+}
+
+const { place } = Astro.props;
+
+const toRadians = (value: number) => (value * Math.PI) / 180;
+const distanceKm = (from: Place, to: Place) => {
+  const [fromLongitude, fromLatitude] = from.coordinates;
+  const [toLongitude, toLatitude] = to.coordinates;
+  const latitudeDelta = toRadians(toLatitude - fromLatitude);
+  const longitudeDelta = toRadians(toLongitude - fromLongitude);
+  const a =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(toRadians(fromLatitude)) *
+      Math.cos(toRadians(toLatitude)) *
+      Math.sin(longitudeDelta / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+};
+
+const nearby = places
+  .filter((item) => item.id !== place.id)
+  .map((item) => ({ place: item, distance: distanceKm(place, item) }))
+  .sort((a, b) => a.distance - b.distance)
+  .slice(0, 3);
+const [longitude, latitude] = place.coordinates;
+const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `${place.name} ${latitude},${longitude}`,
+)}`;
+---
+
+<section class="article-location-map" aria-labelledby={`location-map-${place.id}`}>
+  <div class="article-location-map__head">
+    <div>
+      <span class="eyebrow">Where it sits</span>
+      <h2 id={`location-map-${place.id}`}>{place.name} in Chongqing</h2>
+    </div>
+    <span class="article-location-map__area">{place.area}</span>
+  </div>
+
+  <figure>
+    <img
+      src={`/images/location-maps/${place.id}.svg`}
+      alt={`Location of ${place.name} within the Chongqing boundary`}
+      width="960"
+      height="480"
+      loading="lazy"
+      decoding="async"
+    />
+  </figure>
+
+  <div class="article-location-map__foot">
+    <div class="article-location-map__nearby">
+      <strong>Nearest field-guide places</strong>
+      {nearby.map(({ place: item, distance }) => (
+        <span>
+          {item.href ? <a href={item.href}>{item.name}</a> : item.name}
+          <small>{distance < 10 ? distance.toFixed(1) : Math.round(distance)} km</small>
+        </span>
+      ))}
+    </div>
+    <a class="text-link" href={directionsUrl} target="_blank" rel="noopener noreferrer">
+      Open in Google Maps <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .article-location-map {
+    margin-top: 34px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  .article-location-map__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .article-location-map h2 {
+    margin-top: 8px;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .article-location-map__area {
+    color: var(--terra);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  figure {
+    overflow: hidden;
+    margin: 18px 0 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper-deep);
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .article-location-map__foot {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 14px;
+  }
+
+  .article-location-map__nearby {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 14px;
+    color: var(--muted);
+    font-size: 0.7rem;
+  }
+
+  .article-location-map__nearby > strong {
+    flex-basis: 100%;
+    color: var(--ink-soft);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .article-location-map__nearby > span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .article-location-map__nearby a {
+    color: var(--ink);
+    text-underline-offset: 0.16em;
+  }
+
+  .article-location-map__nearby small {
+    color: var(--muted);
+    font-size: 0.62rem;
+  }
+
+  @media (max-width: 620px) {
+    .article-location-map__head,
+    .article-location-map__foot {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
