@@ -1,0 +1,283 @@
+{
+  "source": "OpenStreetMap",
+  "parentRelationId": 913069,
+  "parentRelationUrl": "https://www.openstreetmap.org/relation/913069",
+  "retrievedAt": "2026-12-01T06:15:45.454Z",
+  "license": "ODbL-1.0",
+  "countyLevelRelationCount": 38,
+  "excludedRelations": [
+    19798221
+  ],
+  "manuallyAddedRelations": [
+    2693314,
+    2693405
+  ],
+  "districts": [
+    {
+      "relationId": 2693404,
+      "nameZh": "永川区",
+      "nameEn": "Yongchuan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693404",
+      "sourceTimestamp": "2026-05-30T07:07:21Z"
+    },
+    {
+      "relationId": 2089846,
+      "nameZh": "城口县",
+      "nameEn": "Chengkou County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2089846",
+      "sourceTimestamp": "2026-11-22T13:04:49Z"
+    },
+    {
+      "relationId": 2693398,
+      "nameZh": "大足区",
+      "nameEn": "Dazu District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693398",
+      "sourceTimestamp": "2026-10-28T05:24:40Z"
+    },
+    {
+      "relationId": 2692014,
+      "nameZh": "奉节县",
+      "nameEn": "Fengjie County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692014",
+      "sourceTimestamp": "2026-11-27T14:52:28Z"
+    },
+    {
+      "relationId": 2692015,
+      "nameZh": "开州区",
+      "nameEn": "Kaizhou District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692015",
+      "sourceTimestamp": "2026-11-28T14:19:41Z"
+    },
+    {
+      "relationId": 2692016,
+      "nameZh": "梁平区",
+      "nameEn": "Liangping District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692016",
+      "sourceTimestamp": "2026-11-08T07:05:20Z"
+    },
+    {
+      "relationId": 2693403,
+      "nameZh": "铜梁区",
+      "nameEn": "Tongliang District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693403",
+      "sourceTimestamp": "2026-05-23T11:20:23Z"
+    },
+    {
+      "relationId": 2692017,
+      "nameZh": "万州区",
+      "nameEn": "Wanzhou",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692017",
+      "sourceTimestamp": "2026-11-28T14:19:41Z"
+    },
+    {
+      "relationId": 2692018,
+      "nameZh": "巫山县",
+      "nameEn": "Wushan County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692018",
+      "sourceTimestamp": "2026-11-27T17:47:56Z"
+    },
+    {
+      "relationId": 2692019,
+      "nameZh": "巫溪县",
+      "nameEn": "Wuxi County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692019",
+      "sourceTimestamp": "2026-11-27T17:47:56Z"
+    },
+    {
+      "relationId": 2692020,
+      "nameZh": "云阳县",
+      "nameEn": "Yunyang County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692020",
+      "sourceTimestamp": "2026-11-30T07:40:03Z"
+    },
+    {
+      "relationId": 2692021,
+      "nameZh": "忠县",
+      "nameEn": "Zhong County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2692021",
+      "sourceTimestamp": "2026-11-08T07:05:20Z"
+    },
+    {
+      "relationId": 2693035,
+      "nameZh": "酉阳土家族苗族自治县",
+      "nameEn": "Youyang Miao and Tujia Autonomous County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693035",
+      "sourceTimestamp": "2023-12-14T10:56:06Z"
+    },
+    {
+      "relationId": 2693034,
+      "nameZh": "秀山土家族苗族自治县",
+      "nameEn": "Xiushan Miao and Tujia Autonomous County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693034",
+      "sourceTimestamp": "2025-08-05T12:12:22Z"
+    },
+    {
+      "relationId": 2693032,
+      "nameZh": "黔江区",
+      "nameEn": "Qianjiang District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693032",
+      "sourceTimestamp": "2025-08-05T12:12:22Z"
+    },
+    {
+      "relationId": 2693031,
+      "nameZh": "彭水苗族土家族自治县",
+      "nameEn": "Pengshui Miao and Tujia Autonomous County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693031",
+      "sourceTimestamp": "2025-09-21T14:55:50Z"
+    },
+    {
+      "relationId": 2693033,
+      "nameZh": "石柱土家族自治县",
+      "nameEn": "Shizhu Tujia Autonomous County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693033",
+      "sourceTimestamp": "2026-10-25T15:11:13Z"
+    },
+    {
+      "relationId": 2693275,
+      "nameZh": "垫江县",
+      "nameEn": "Dianjiang County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693275",
+      "sourceTimestamp": "2026-10-31T11:06:30Z"
+    },
+    {
+      "relationId": 2693276,
+      "nameZh": "丰都县",
+      "nameEn": "Fengdu County",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693276",
+      "sourceTimestamp": "2026-10-25T15:11:13Z"
+    },
+    {
+      "relationId": 2693277,
+      "nameZh": "涪陵区",
+      "nameEn": "Fuling District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693277",
+      "sourceTimestamp": "2026-10-05T14:54:30Z"
+    },
+    {
+      "relationId": 2693278,
+      "nameZh": "南川区",
+      "nameEn": "Nanchuan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693278",
+      "sourceTimestamp": "2026-10-03T15:25:27Z"
+    },
+    {
+      "relationId": 2693279,
+      "nameZh": "武隆区",
+      "nameEn": "Wulong District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693279",
+      "sourceTimestamp": "2026-10-07T15:08:37Z"
+    },
+    {
+      "relationId": 4738522,
+      "nameZh": "大渡口区",
+      "nameEn": "Dadukou District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/4738522",
+      "sourceTimestamp": "2026-02-23T15:31:31Z"
+    },
+    {
+      "relationId": 2693315,
+      "nameZh": "南岸区",
+      "nameEn": "Nan'an District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693315",
+      "sourceTimestamp": "2026-02-23T12:08:58Z"
+    },
+    {
+      "relationId": 4738519,
+      "nameZh": "沙坪坝区",
+      "nameEn": "Shapingba District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/4738519",
+      "sourceTimestamp": "2026-03-07T08:21:47Z"
+    },
+    {
+      "relationId": 4738525,
+      "nameZh": "渝中区",
+      "nameEn": "Yuzhong District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/4738525",
+      "sourceTimestamp": "2025-08-05T12:12:22Z"
+    },
+    {
+      "relationId": 2693397,
+      "nameZh": "长寿区",
+      "nameEn": "Changshou District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693397",
+      "sourceTimestamp": "2026-10-03T12:57:38Z"
+    },
+    {
+      "relationId": 14481498,
+      "nameZh": "九龙坡区",
+      "nameEn": "Jiulongpo District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/14481498",
+      "sourceTimestamp": "2026-10-17T15:35:05Z"
+    },
+    {
+      "relationId": 2693401,
+      "nameZh": "綦江区",
+      "nameEn": "Qijiang District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693401",
+      "sourceTimestamp": "2026-05-10T12:28:13Z"
+    },
+    {
+      "relationId": 2693400,
+      "nameZh": "江津区",
+      "nameEn": "Jiangjin District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693400",
+      "sourceTimestamp": "2026-05-30T07:07:21Z"
+    },
+    {
+      "relationId": 2693394,
+      "nameZh": "巴南区",
+      "nameEn": "Banan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693394",
+      "sourceTimestamp": "2026-05-10T12:28:13Z"
+    },
+    {
+      "relationId": 2693396,
+      "nameZh": "璧山区",
+      "nameEn": "Bishan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693396",
+      "sourceTimestamp": "2026-05-30T07:07:21Z"
+    },
+    {
+      "relationId": 2693395,
+      "nameZh": "北碚区",
+      "nameEn": "Beibei District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693395",
+      "sourceTimestamp": "2026-04-12T07:48:42Z"
+    },
+    {
+      "relationId": 2693399,
+      "nameZh": "合川区",
+      "nameEn": "Hechuan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693399",
+      "sourceTimestamp": "2026-05-23T05:46:12Z"
+    },
+    {
+      "relationId": 2194821,
+      "nameZh": "潼南区",
+      "nameEn": "Tongnan District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2194821",
+      "sourceTimestamp": "2026-05-23T11:20:23Z"
+    },
+    {
+      "relationId": 2693402,
+      "nameZh": "荣昌区",
+      "nameEn": "Rongchang District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693402",
+      "sourceTimestamp": "2026-05-24T11:10:48Z"
+    },
+    {
+      "relationId": 2693314,
+      "nameZh": "江北区",
+      "nameEn": "Jiangbei District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693314",
+      "sourceTimestamp": "2026-02-22T08:17:23Z"
+    },
+    {
+      "relationId": 2693405,
+      "nameZh": "渝北区",
+      "nameEn": "Yubei District",
+      "sourceUrl": "https://www.openstreetmap.org/relation/2693405",
+      "sourceTimestamp": "2026-04-12T07:48:42Z"
+    }
+  ]
+}

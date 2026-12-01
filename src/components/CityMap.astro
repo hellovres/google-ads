@@ -15,7 +15,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       <h1 id="map-home-title">Read the mountain city before you climb it.</h1>
       <p>
         Routes, queue timing, costs, photo spots and Mandarin for each stop.
-          Your field guides cover landmarks in the city core and longer trips across Chongqing.
+          District boundaries show the full city and county context before you open the interactive map.
       </p>
     </div>
 
@@ -24,8 +24,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         Explore the city core
         <span aria-hidden="true">&#8599;</span>
       </a>
-      <a class="map-cta map-cta--secondary" href="#place-directory">
-        Browse all guides
+      <a class="map-cta map-cta--secondary" id="place-directory" href="/places/">
+        Browse all 17 places
       </a>
     </nav>
   </header>
@@ -49,7 +49,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     ></div>
 
     <p id="map-fallback-note" class="sr-only">
-      The complete and keyboard-accessible list of all mapped places follows the map in the place directory.
+      The complete and keyboard-accessible list of all mapped places is available on the places page.
     </p>
 
     <div class="map-views" role="group" aria-label="Map views">
@@ -87,6 +87,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
         <span><i class="is-city"></i>City landmark</span>
         <span><i class="is-region"></i>Across Chongqing</span>
         <span><i class="is-area"></i>Area center</span>
+        <span><i class="is-district"></i>District boundary</span>
         <small class="map-attribution">
           <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>
           &copy;
@@ -100,7 +101,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     <div class="map-loading" data-map-loader role="status" aria-live="polite">
       <span class="map-loading__spinner" aria-hidden="true"></span>
       <span data-map-status>Map preview</span>
-      <a class="map-loading__fallback" href="#place-directory">Browse places</a>
+      <a class="map-loading__fallback" href="/places/">Browse places</a>
     </div>
 
     <nav class="map-place-drawer is-collapsed" data-map-place-drawer aria-labelledby="map-place-drawer-title">
@@ -202,7 +203,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
     <noscript>
       <div class="map-noscript">
-        The interactive map needs JavaScript. The complete place directory follows below.
+        The interactive map needs JavaScript.
+        <a href="/places/">Browse all places</a>.
       </div>
     </noscript>
   </div>
@@ -1469,6 +1471,12 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   .map-key i { width: 9px; height: 9px; border-radius: 50%; }
   .map-key .is-city { background: var(--terra); }
   .map-key .is-region { background: var(--jade); }
+  .map-key .is-district {
+    width: 14px;
+    border-radius: 2px;
+    background: #d8c9aa;
+    box-shadow: inset 0 0 0 1px #4b6157;
+  }
   .map-key .is-area {
     border: 2px solid var(--jade);
     background: var(--cream);

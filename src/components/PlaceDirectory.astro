@@ -26,12 +26,12 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
 };
 ---
 
-<section class="place-directory" id="place-directory" aria-labelledby="place-directory-title">
+<section class="place-directory" aria-labelledby="place-directory-title">
   <div class="place-directory__inner">
     <header class="place-directory__intro">
       <div>
         <span class="place-directory__kicker">Browse Chongqing</span>
-        <h2 id="place-directory-title">Every place on the map, in one readable list</h2>
+        <h2 id="place-directory-title">All {places.length} mapped places</h2>
       </div>
       <p>
         {places.length} locations across the city and surrounding districts. Open a field guide for timing,
@@ -55,7 +55,7 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
 
           <ol class="place-list">
             {group.places.map((place, index) => (
-              <li class:list={['place-item', { 'place-item--upcoming': !place.href }]}>
+              <li id={place.id} class:list={['place-item', { 'place-item--upcoming': !place.href }]}>
                 <span class="place-item__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
 
                 <div class="place-item__body">
@@ -143,12 +143,12 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
 
   .place-directory h2 {
     max-width: 760px;
-    margin-top: 14px;
+    margin-top: 11px;
     font-family: var(--serif);
-    font-size: clamp(2.7rem, 5.8vw, 5.25rem);
+    font-size: clamp(2.2rem, 4.4vw, 3.8rem);
     font-weight: 400;
-    letter-spacing: -0.045em;
-    line-height: 0.95;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
   }
 
   .place-directory__intro > p {
@@ -401,10 +401,6 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
   @media (max-width: 420px) {
     .place-directory__intro {
       gap: 20px;
-    }
-
-    .place-directory h2 {
-      font-size: clamp(2.35rem, 13vw, 3.25rem);
     }
 
     .place-group__head {

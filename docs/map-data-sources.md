@@ -150,3 +150,44 @@ The map build validates:
 The build fails instead of publishing a point that falls outside the boundary,
 loses provenance, duplicates another marker or drifts beyond its reference
 threshold.
+
+## 7. District and County Boundaries
+
+The homepage remains static-map first. District and county polygons are frozen
+in `public/data/chongqing-districts-source.geojson` and simplified into
+`public/data/chongqing-districts.geojson` during the map build.
+
+Primary source:
+
+- OpenStreetMap relation `913069` for Chongqing
+- County-level (`admin_level=6`) subarea relations
+- Polygon geometry service: `https://polygons.openstreetmap.fr/`
+- Licence: ODbL-1.0
+- Attribution: `OpenStreetMap contributors`
+
+The release contains 38 formal district/county areas. The overlapping
+`Liangjiang New Area` relation is excluded from this visual layer because it is
+not one of the 38 formal county-level administrative divisions.
+
+OSM currently tags the directly linked Jiangbei and Yubei relations as historic
+boundaries rather than current administrative boundaries:
+
+- Jiangbei relation `2693314`
+- Yubei relation `2693405`
+
+Their geometry is retained as a documented fallback so the static map can show
+all 38 areas. This limitation should be reviewed against an authoritative
+administrative dataset before a formal China map-review submission.
+
+The map build validates:
+
+- exactly 38 district/county features
+- unique relation IDs and names
+- WGS84 polygon geometry
+- valid Chinese and English names
+- label points inside their district where an OSM label node exists
+- 38 rendered district paths
+- 29 direct labels plus a nine-entry central-district legend in every SVG
+
+`npm run fetch:districts` refreshes the frozen source snapshot. Normal builds do
+not call external data services.

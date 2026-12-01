@@ -10,15 +10,35 @@ const placesInputPath = path.join(root, 'src/data/chongqing-places.json');
 const boundaryInputPath = path.join(root, 'public/data/chongqing-boundary.geojson');
 const boundaryOutputPath = path.join(root, 'public/data/chongqing-boundary-lite.geojson');
 const maskOutputPath = path.join(root, 'public/data/chongqing-mask.geojson');
+const districtSourcePath = path.join(root, 'public/data/chongqing-districts-source.geojson');
+const districtOutputPath = path.join(root, 'public/data/chongqing-districts.geojson');
 const previewOutputPath = path.join(root, 'public/images/chongqing-map-preview.svg');
 const widePreviewOutputPath = path.join(root, 'public/images/chongqing-map-preview-wide.svg');
 const mobilePreviewOutputPath = path.join(root, 'public/images/chongqing-map-preview-mobile.svg');
 const locationMapDirectory = path.join(root, 'public/images/location-maps');
 const tolerance = Number(process.env.MAP_SIMPLIFY_TOLERANCE ?? 0.0035);
+const districtTolerance = Number(process.env.DISTRICT_SIMPLIFY_TOLERANCE ?? 0.0025);
 
 type Position = [number, number];
 type PolygonGeometry = Polygon | MultiPolygon;
 type BoundaryFeature = Feature<PolygonGeometry>;
+type DistrictProperties = {
+  relationId: number;
+  name: string;
+  nameZh: string;
+  nameEn: string;
+  adminLevel?: string;
+  labelPoint: Position | null;
+  sourceUrl: string;
+  sourceService: string;
+  sourceTimestamp: string;
+  license: string;
+  simplified?: boolean;
+  simplificationToleranceDegrees?: number;
+  coordinateReferenceSystem?: 'WGS84';
+};
+type DistrictFeature = Feature<PolygonGeometry, DistrictProperties>;
+type SvgRect = { x: number; y: number; width: number; height: number };
 type LocationPrecision =
   | 'entrance'
   | 'station'
@@ -163,6 +183,73 @@ function polygonRings(geometry: PolygonGeometry): Position[][] {
     : (geometry.coordinates as Position[][][]).flat();
 }
 
+function geometryPath(geometry: PolygonGeometry, project: (value: Position) => Position) {
+  return polygonRings(geometry)
+    .map(
+      (ring) =>
+        ring
+          .map((coordinate, index) => {
+            const [x, y] = project(coordinate);
+            return `${index === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+          })
+          .join(' ') + ' Z',
+    )
+    .join(' ');
+}
+
+function featureCenter(feature: Feature<PolygonGeometry, { labelPoint?: Position | null }>) {
+  if (feature.properties?.labelPoint) {
+    return feature.properties.labelPoint as Position;
+  }
+  const [minLongitude, minLatitude, maxLongitude, maxLatitude] = bbox(feature);
+  return [
+    (minLongitude + maxLongitude) / 2,
+    (minLatitude + maxLatitude) / 2,
+  ] as Position;
+}
+
+function shortDistrictName(name: string) {
+  const compactNames: Record<string, string> = {
+    彭水苗族土家族自治县: '彭水',
+    石柱土家族自治县: '石柱',
+    秀山土家族苗族自治县: '秀山',
+    酉阳土家族苗族自治县: '酉阳',
+  };
+  return compactNames[name] ?? name.replace(/[区县]$/u, '');
+}
+
+function escapeXml(value: string) {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+function intersects(a: SvgRect, b: SvgRect) {
+  return !(
+    a.x + a.width < b.x ||
+    b.x + b.width < a.x ||
+    a.y + a.height < b.y ||
+    b.y + b.height < a.y
+  );
+}
+
+function labelOffsets(maxRadius: number) {
+  const offsets: Position[] = [[0, 0]];
+  for (let radius = 12; radius <= maxRadius; radius += 12) {
+    for (let index = 0; index < 12; index += 1) {
+      const angle = (index / 12) * Math.PI * 2;
+      offsets.push([
+        Math.round(Math.cos(angle) * radius * 10) / 10,
+        Math.round(Math.sin(angle) * radius * 10) / 10,
+      ]);
+    }
+  }
+  return offsets;
+}
+
 function createMapProjection(
   boundary: BoundaryFeature,
   width: number,
@@ -213,26 +300,192 @@ function mapBackground(width: number, height: number) {
   return `<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf1e9"/><stop offset=".55" stop-color="#dfe5df"/><stop offset="1" stop-color="#d4ddd6"/></linearGradient><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#17352d" stroke-opacity=".06" stroke-width="1"/></pattern><pattern id="dots" width="88" height="88" patternUnits="userSpaceOnUse"><circle cx="22" cy="22" r="1.4" fill="#17352d" fill-opacity=".08"/><circle cx="66" cy="66" r="1.4" fill="#276354" fill-opacity=".08"/></pattern><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#15231d" flood-opacity=".14"/></filter></defs><rect width="${width}" height="${height}" fill="url(#bg)"/><rect width="${width}" height="${height}" fill="url(#grid)"/><rect width="${width}" height="${height}" fill="url(#dots)"/>`;
 }
 
-function buildStaticPreview(
-  boundary: BoundaryFeature,
+type PreviewVariant = 'standard' | 'wide' | 'mobile';
+const coreDistrictIds = new Set([
+  4738525,
+  2693314,
+  2693315,
+  4738519,
+  14481498,
+  4738522,
+  2693395,
+  2693405,
+  2693394,
+]);
+
+function buildDistrictLabels(
+  districts: DistrictFeature[],
+  project: (value: Position) => Position,
   width: number,
   height: number,
-  padding = Math.min(width, height) * 0.07,
+  fontSize: number,
+  maxOffset: number,
+  markerObstacles: SvgRect[],
+  variant: PreviewVariant,
 ) {
+  const placedRects = [...markerObstacles];
+  const offsets = labelOffsets(maxOffset);
+  const sortedDistricts = [...districts].sort((left, right) => {
+    const [leftWest, leftSouth, leftEast, leftNorth] = bbox(left);
+    const [rightWest, rightSouth, rightEast, rightNorth] = bbox(right);
+    const leftArea = (leftEast - leftWest) * (leftNorth - leftSouth);
+    const rightArea = (rightEast - rightWest) * (rightNorth - rightSouth);
+    return rightArea - leftArea;
+  });
+  const regularDistricts = sortedDistricts.filter(
+    (feature) => !coreDistrictIds.has(feature.properties.relationId),
+  );
+  const coreDistricts = sortedDistricts.filter((feature) =>
+    coreDistrictIds.has(feature.properties.relationId),
+  );
+
+  const directLabels = regularDistricts
+    .map((feature) => {
+      const label = shortDistrictName(feature.properties.nameZh);
+      const [anchorX, anchorY] = project(featureCenter(feature));
+      const labelWidth = label.length * fontSize + 8;
+      const labelHeight = fontSize + 7;
+      let labelX = anchorX;
+      let labelY = anchorY;
+
+      for (const [offsetX, offsetY] of offsets) {
+        const candidate = {
+          x: anchorX + offsetX - labelWidth / 2,
+          y: anchorY + offsetY - labelHeight / 2,
+          width: labelWidth,
+          height: labelHeight,
+        };
+        const insideCanvas =
+          candidate.x >= 8 &&
+          candidate.y >= 8 &&
+          candidate.x + candidate.width <= width - 8 &&
+          candidate.y + candidate.height <= height - 8;
+        if (insideCanvas && !placedRects.some((rect) => intersects(candidate, rect))) {
+          labelX = anchorX + offsetX;
+          labelY = anchorY + offsetY;
+          placedRects.push(candidate);
+          break;
+        }
+      }
+
+      const offsetDistance = Math.hypot(labelX - anchorX, labelY - anchorY);
+      const leader =
+        offsetDistance > 6
+          ? `<line x1="${anchorX.toFixed(2)}" y1="${anchorY.toFixed(2)}" x2="${labelX.toFixed(2)}" y2="${labelY.toFixed(2)}" />`
+          : '';
+      const accessibleName = `${feature.properties.nameZh} ${feature.properties.nameEn}`;
+
+      return `<g class="district-label" aria-label="${escapeXml(accessibleName)}">${leader}<title>${escapeXml(accessibleName)}</title><text x="${labelX.toFixed(2)}" y="${labelY.toFixed(2)}">${escapeXml(label)}</text></g>`;
+    })
+    .join('');
+
+  const badgeRadius = variant === 'mobile' ? 12 : 9;
+  const badgeFontSize = variant === 'mobile' ? 13 : 10;
+  const coreBadges = coreDistricts
+    .map((feature, index) => {
+      const [anchorX, anchorY] = project(featureCenter(feature));
+      let labelX = anchorX;
+      let labelY = anchorY;
+      for (const [offsetX, offsetY] of offsets) {
+        const candidate = {
+          x: anchorX + offsetX - badgeRadius,
+          y: anchorY + offsetY - badgeRadius,
+          width: badgeRadius * 2,
+          height: badgeRadius * 2,
+        };
+        if (!placedRects.some((rect) => intersects(candidate, rect))) {
+          labelX = anchorX + offsetX;
+          labelY = anchorY + offsetY;
+          placedRects.push(candidate);
+          break;
+        }
+      }
+      return `<g class="district-core-badge" aria-label="${escapeXml(`${index + 1} ${feature.properties.nameZh} ${feature.properties.nameEn}`)}"><title>${escapeXml(`${feature.properties.nameZh} ${feature.properties.nameEn}`)}</title><circle cx="${labelX.toFixed(1)}" cy="${labelY.toFixed(1)}" r="${badgeRadius}" /><text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}">${index + 1}</text></g>`;
+    })
+    .join('');
+
+  const legend = variant === 'mobile'
+    ? {
+        x: 54,
+        y: height - 236,
+        width: width - 108,
+        columns: 3,
+        rowHeight: 34,
+        fontSize: 21,
+      }
+    : {
+        x: 92,
+        y: 154,
+        width: 255,
+        columns: 1,
+        rowHeight: 25,
+        fontSize: 17,
+      };
+  const rows = Math.ceil(coreDistricts.length / legend.columns);
+  const legendHeight = 54 + rows * legend.rowHeight;
+  const legendEntries = coreDistricts
+    .map((feature, index) => {
+      const column = index % legend.columns;
+      const row = Math.floor(index / legend.columns);
+      const entryX = legend.x + 20 + column * ((legend.width - 24) / legend.columns);
+      const entryY = legend.y + 48 + row * legend.rowHeight;
+      return `<text x="${entryX.toFixed(1)}" y="${entryY.toFixed(1)}"><tspan class="legend-index">${index + 1}</tspan><tspan dx="7">${escapeXml(shortDistrictName(feature.properties.nameZh))}</tspan></text>`;
+    })
+    .join('');
+  const coreLegend = `<g class="core-district-legend"><title>Central Chongqing districts</title><rect x="${legend.x}" y="${legend.y}" width="${legend.width}" height="${legendHeight}" rx="10" /><text class="legend-title" x="${legend.x + 20}" y="${legend.y + 27}">Central districts</text>${legendEntries}</g>`;
+
+  return `${directLabels}${coreBadges}${coreLegend}`;
+}
+
+function buildStaticPreview(
+  boundary: BoundaryFeature,
+  districts: DistrictFeature[],
+  width: number,
+  height: number,
+  variant: PreviewVariant,
+) {
+  const padding = Math.min(width, height) * (variant === 'mobile' ? 0.055 : 0.07);
   const { project, boundaryPath } = createMapProjection(boundary, width, height, padding);
+  const fontSize = variant === 'mobile' ? 27 : variant === 'wide' ? 18 : 17;
+  const maxLabelOffset = variant === 'mobile' ? 90 : variant === 'wide' ? 150 : 110;
+  const districtPalette = ['#d8c9aa', '#d2c2a2', '#ded0b4', '#cfc09f', '#e1d3b8', '#d6c6a6'];
+  const districtPaths = districts
+    .map((feature) => {
+      const fill = districtPalette[feature.properties.relationId % districtPalette.length];
+      const accessibleName = `${feature.properties.nameZh} ${feature.properties.nameEn}`;
+      return `<g data-district-id="${feature.properties.relationId}"><title>${escapeXml(accessibleName)}</title><path d="${geometryPath(feature.geometry, project)}" fill="${fill}" fill-opacity=".72" fill-rule="evenodd" stroke="#4b6157" stroke-opacity=".58" stroke-width="${variant === 'mobile' ? 1.15 : 1}" stroke-linejoin="round" /></g>`;
+    })
+    .join('');
+  const markerObstacles: SvgRect[] = [];
   const markers = places
     .map((place) => {
       const [x, y] = project(place.coordinates as Position);
       const color = place.kind === 'city' ? '#cf4d2f' : '#276354';
       const isAreaCenter = place.locationPrecision === 'area-center';
       const radius = isAreaCenter ? 11 : place.kind === 'city' ? 8 : 7;
+      markerObstacles.push({
+        x: x - radius - 4,
+        y: y - radius - 4,
+        width: radius * 2 + 8,
+        height: radius * 2 + 8,
+      });
       return isAreaCenter
-        ? `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="#fffaf0" fill-opacity=".8" stroke="${color}" stroke-width="3" stroke-dasharray="3 2" />`
-        : `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="${color}" stroke="#fffaf0" stroke-width="3" />`;
+        ? `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="#fffaf0" fill-opacity=".8" stroke="${color}" stroke-width="3" stroke-dasharray="3 2"><title>${escapeXml(`${place.name} ${place.zh}`)}</title></circle>`
+        : `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="${color}" stroke="#fffaf0" stroke-width="3"><title>${escapeXml(`${place.name} ${place.zh}`)}</title></circle>`;
     })
     .join('');
+  const labels = buildDistrictLabels(
+    districts,
+    project,
+    width,
+    height,
+    fontSize,
+    maxLabelOffset,
+    markerObstacles,
+    variant,
+  );
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${mapBackground(width, height)}<path d="${boundaryPath}" fill="#d6c6a6" fill-opacity=".70" fill-rule="evenodd" stroke="#17352d" stroke-opacity=".9" stroke-width="3" stroke-linejoin="round" filter="url(#shadow)" /><g>${markers}</g></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}"><style>.district-label line{stroke:#4b6157;stroke-opacity:.46;stroke-width:1}.district-label text{fill:#263b32;font-family:"DM Sans","Segoe UI",sans-serif;font-size:${fontSize}px;font-weight:700;paint-order:stroke;stroke:#fbf7ee;stroke-width:${Math.max(3, fontSize * 0.22)}px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle}.district-core-badge circle{fill:#fbf7ee;stroke:#4b6157;stroke-width:1.5}.district-core-badge text{fill:#263b32;font-family:"DM Sans","Segoe UI",sans-serif;font-size:${variant === 'mobile' ? 13 : 10}px;font-weight:700;text-anchor:middle;dominant-baseline:middle}.core-district-legend rect{fill:#fbf7ee;fill-opacity:.92;stroke:#4b6157;stroke-opacity:.38}.core-district-legend text{fill:#263b32;font-family:"DM Sans","Segoe UI",sans-serif;font-size:${variant === 'mobile' ? 21 : 17}px;font-weight:700}.core-district-legend .legend-title{font-size:${variant === 'mobile' ? 19 : 14}px;letter-spacing:.04em;text-transform:uppercase}.core-district-legend .legend-index{fill:#cf4d2f}</style>${mapBackground(width, height)}<g>${districtPaths}</g><path d="${boundaryPath}" fill="none" stroke="#17352d" stroke-opacity=".94" stroke-width="${variant === 'mobile' ? 3.3 : 3}" stroke-linejoin="round" filter="url(#shadow)" /><g>${labels}</g><g>${markers}</g></svg>\n`;
 }
 
 function buildLocationPreview(boundary: BoundaryFeature, focusPlaceId: string) {
@@ -259,8 +512,48 @@ const places = JSON.parse(await readFile(placesInputPath, 'utf8')) as PlaceData[
 const source = JSON.parse(await readFile(boundaryInputPath, 'utf8')) as FeatureCollection<
   PolygonGeometry
 >;
+const districtSource = JSON.parse(await readFile(districtSourcePath, 'utf8')) as FeatureCollection<
+  PolygonGeometry,
+  DistrictProperties
+>;
 const boundaryFeature = source.features[0];
 if (!boundaryFeature) throw new Error('Chongqing boundary is missing.');
+if (districtSource.features.length !== 38) {
+  throw new Error(`Expected 38 district features, received ${districtSource.features.length}.`);
+}
+
+const seenDistrictIds = new Set<number>();
+const seenDistrictNames = new Set<string>();
+for (const district of districtSource.features) {
+  const { relationId, nameZh, nameEn } = district.properties;
+  if (!Number.isFinite(relationId) || seenDistrictIds.has(relationId)) {
+    throw new Error(`District relation ID is missing or duplicated: ${relationId}`);
+  }
+  if (!nameZh || !nameEn || seenDistrictNames.has(nameZh)) {
+    throw new Error(`District name is missing or duplicated: ${nameZh}`);
+  }
+  seenDistrictIds.add(relationId);
+  seenDistrictNames.add(nameZh);
+
+  if (
+    district.properties.labelPoint &&
+    !booleanPointInPolygon(
+      { type: 'Point', coordinates: district.properties.labelPoint },
+      district,
+    )
+  ) {
+    district.properties.labelPoint = null;
+  }
+
+  if (
+    !booleanPointInPolygon(
+      { type: 'Point', coordinates: featureCenter(district) },
+      boundaryFeature,
+    )
+  ) {
+    throw new Error(`District center falls outside Chongqing: ${nameZh}`);
+  }
+}
 
 const seenIds = new Set<string>();
 const acceptedPrecisions = new Set<LocationPrecision>([
@@ -338,6 +631,20 @@ const liteBoundary: FeatureCollection<PolygonGeometry> = {
   })),
 };
 
+const liteDistricts: FeatureCollection<PolygonGeometry, DistrictProperties> = {
+  type: 'FeatureCollection',
+  features: districtSource.features.map((feature) => ({
+    ...feature,
+    properties: {
+      ...feature.properties,
+      simplified: true,
+      simplificationToleranceDegrees: districtTolerance,
+      coordinateReferenceSystem: 'WGS84',
+    } as DistrictProperties,
+    geometry: simplifyGeometry(feature.geometry, districtTolerance * districtTolerance),
+  })),
+};
+
 const maskFeature = mask(liteBoundary);
 maskFeature.properties = {
   ...maskFeature.properties,
@@ -347,10 +654,31 @@ maskFeature.properties = {
 };
 
 const liteSerialized = `${JSON.stringify(liteBoundary)}\n`;
+const districtSerialized = `${JSON.stringify(liteDistricts)}\n`;
 const maskSerialized = `${JSON.stringify(maskFeature)}\n`;
-const preview = buildStaticPreview(liteBoundary.features[0], 1800, 760);
-const widePreview = buildStaticPreview(liteBoundary.features[0], 2400, 760);
-const mobilePreview = buildStaticPreview(liteBoundary.features[0], 900, 1100);
+const preview = buildStaticPreview(liteBoundary.features[0], liteDistricts.features, 1800, 760, 'standard');
+const widePreview = buildStaticPreview(liteBoundary.features[0], liteDistricts.features, 2400, 760, 'wide');
+const mobilePreview = buildStaticPreview(liteBoundary.features[0], liteDistricts.features, 900, 1100, 'mobile');
+for (const [variant, svg] of [
+  ['standard', preview],
+  ['wide', widePreview],
+  ['mobile', mobilePreview],
+] as const) {
+  const districtPathCount = (svg.match(/data-district-id=/g) ?? []).length;
+  const directLabelCount = (svg.match(/class="district-label"/g) ?? []).length;
+  const coreLegendCount = (svg.match(/class="legend-index"/g) ?? []).length;
+  if (districtPathCount !== 38 || directLabelCount + coreLegendCount !== 38) {
+    throw new Error(
+      `${variant} preview is missing district geometry or labels: ${districtPathCount} paths, ${directLabelCount + coreLegendCount} labels.`,
+    );
+  }
+  for (const district of liteDistricts.features) {
+    const shortName = escapeXml(shortDistrictName(district.properties.nameZh));
+    if (!svg.includes(shortName)) {
+      throw new Error(`${variant} preview is missing district name: ${district.properties.nameZh}`);
+    }
+  }
+}
 await mkdir(locationMapDirectory, { recursive: true });
 const locationMaps = places.map((place) => ({
   path: path.join(locationMapDirectory, `${place.id}.svg`),
@@ -358,6 +686,7 @@ const locationMaps = places.map((place) => ({
 }));
 await Promise.all([
   writeFile(boundaryOutputPath, liteSerialized, 'utf8'),
+  writeFile(districtOutputPath, districtSerialized, 'utf8'),
   writeFile(maskOutputPath, maskSerialized, 'utf8'),
   writeFile(previewOutputPath, preview, 'utf8'),
   writeFile(widePreviewOutputPath, widePreview, 'utf8'),
@@ -373,5 +702,8 @@ console.log(
   `Coordinate audit: ${places.length}/${places.length} inside boundary, ${places.length}/${places.length} provenance records, 0 duplicate points, 0 reference-threshold failures.`,
 );
 console.log(
-  `Built boundary ${(Buffer.byteLength(liteSerialized) / 1024).toFixed(1)} KB, mask ${(Buffer.byteLength(maskSerialized) / 1024).toFixed(1)} KB, responsive previews 3, location maps ${locationMaps.length}.`,
+  `District audit: ${liteDistricts.features.length}/38 boundaries with unique names, labels and WGS84 geometry.`,
+);
+console.log(
+  `Built boundary ${(Buffer.byteLength(liteSerialized) / 1024).toFixed(1)} KB, districts ${(Buffer.byteLength(districtSerialized) / 1024).toFixed(1)} KB, mask ${(Buffer.byteLength(maskSerialized) / 1024).toFixed(1)} KB, responsive previews 3, location maps ${locationMaps.length}.`,
 );

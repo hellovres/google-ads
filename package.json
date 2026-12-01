@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "fetch:districts": "node scripts/fetch-district-boundaries.ts",
     "build:map": "node scripts/build-map-assets.ts",
     "build": "npm run build:map && astro build",
     "preview": "astro preview"

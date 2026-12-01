@@ -15,6 +15,7 @@ export const site = {
   },
   nav: [
     { label: 'First-time guides', href: '/guides/' },
+    { label: 'Places', href: '/places/' },
     { label: 'Attractions', href: '/attractions/' },
     { label: 'Food', href: '/food/' },
     { label: 'Practical', href: '/practical/' },

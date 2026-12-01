@@ -1,13 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CityMap from '../components/CityMap.astro';
-import PlaceDirectory from '../components/PlaceDirectory.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import { getAllArticles } from '../lib/articles';
 import { categories } from '../lib/categories';
 import { site } from '../lib/site';
-import { places } from '../data/chongqing-places';
 
 const allArticles = await getAllArticles();
 const startHereIds = [
@@ -76,44 +74,15 @@ const organizationJsonLd = {
   description: site.description,
 };
 
-const attractionListJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Attractions across Chongqing',
-  numberOfItems: places.length,
-  itemListElement: places.map((place, index) => ({
-    '@type': 'ListItem',
-    position: index + 1,
-    item: {
-      '@type': 'TouristAttraction',
-      name: place.name,
-      alternateName: place.zh,
-      description: place.note,
-      ...(place.href ? { url: new URL(place.href, site.url).toString() } : {}),
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: place.area,
-        addressRegion: 'Chongqing',
-        addressCountry: 'CN',
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: place.coordinates[1],
-        longitude: place.coordinates[0],
-      },
-    },
-  })),
-};
 ---
 
 <BaseLayout
   title={site.name}
   description={site.description}
   image="/images/og-cover.svg"
-  jsonLd={[websiteJsonLd, organizationJsonLd, attractionListJsonLd]}
+  jsonLd={[websiteJsonLd, organizationJsonLd]}
 >
   <CityMap />
-  <PlaceDirectory />
 
   <section class="home-guides" aria-labelledby="home-guides-title">
     <div class="wrap">
