@@ -7,10 +7,16 @@
     "kind": "city",
     "href": "/attractions/hongyadong-night-crowds/",
     "note": "Riverside lights and layered night views.",
-    "coordinates": [
-      106.5789,
-      29.5624
-    ],
+    "coordinates": [106.575415, 29.5649183],
+    "coordinateSource": "OpenStreetMap entrance node 11727734309",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/11727734309",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "entrance",
+    "accuracyMeters": 25,
+    "precisionNote": "Verified pedestrian entrance. The traditional viewpoint is on the Jialing River side.",
+    "referenceCoordinates": [106.575296, 29.565073],
+    "maxReferenceDistanceMeters": 120,
     "linkLabel": "Hongyadong night-view guide"
   },
   {
@@ -21,10 +27,16 @@
     "kind": "city",
     "href": "/attractions/liziba-monorail-viewpoints/",
     "note": "The monorail that disappears into a building.",
-    "coordinates": [
-      106.5313,
-      29.5518
-    ],
+    "coordinates": [106.5339223, 29.5556616],
+    "coordinateSource": "OpenStreetMap Liziba station node 9351362643",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/9351362643",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "station",
+    "accuracyMeters": 20,
+    "precisionNote": "Pin marks Liziba monorail station. The street-level viewing platform is about 150 m north.",
+    "referenceCoordinates": [106.53382, 29.55555],
+    "maxReferenceDistanceMeters": 30,
     "linkLabel": "Liziba viewpoint guide"
   },
   {
@@ -35,10 +47,16 @@
     "kind": "city",
     "href": "/attractions/ciqikou-vs-longmenhao/",
     "note": "Old lanes, teahouses and early-morning streets.",
-    "coordinates": [
-      106.4503,
-      29.5799
-    ],
+    "coordinates": [106.4462266, 29.5829555],
+    "coordinateSource": "OpenStreetMap Ciqikou Ancient Town area 1242282393",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/1242282393",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 180,
+    "precisionNote": "Area center for the historic district, not a single gate. Use the nearest gate for pickup or navigation.",
+    "referenceCoordinates": [106.4462266, 29.5829555],
+    "maxReferenceDistanceMeters": 5,
     "linkLabel": "Ciqikou old-street guide"
   },
   {
@@ -49,10 +67,16 @@
     "kind": "city",
     "href": "/attractions/kuixinglou-22-story-drop/",
     "note": "A dramatic look at the vertical city.",
-    "coordinates": [
-      106.5773,
-      29.5588
-    ],
+    "coordinates": [106.5698261, 29.5631255],
+    "coordinateSource": "OpenStreetMap Datang Plaza / Kuixinglou 20594996",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/relation/20594996",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "site",
+    "accuracyMeters": 40,
+    "precisionNote": "Pin marks the Datang Plaza / Kuixinglou entrance area, not the tower deck.",
+    "referenceCoordinates": [106.5698261, 29.5631255],
+    "maxReferenceDistanceMeters": 5,
     "linkLabel": "Kuixinglou vertical-city guide"
   },
   {
@@ -63,10 +87,16 @@
     "kind": "city",
     "href": "/attractions/yangtze-river-cableway-queue/",
     "note": "Cross the Yangtze above the river traffic.",
-    "coordinates": [
-      106.5851,
-      29.5554
-    ],
+    "coordinates": [106.5791173, 29.5605806],
+    "coordinateSource": "OpenStreetMap cableway north station endpoint 1499802147",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/1499802147",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "station",
+    "accuracyMeters": 25,
+    "precisionNote": "Pin marks the Yuzhong-side station used by most first-time visitors.",
+    "referenceCoordinates": [106.5791173, 29.5605806],
+    "maxReferenceDistanceMeters": 5,
     "linkLabel": "Yangtze cableway guide"
   },
   {
@@ -77,10 +107,16 @@
     "kind": "city",
     "href": "/attractions/shibati-mountain-trails/",
     "note": "Stone stairs and old hillside lanes.",
-    "coordinates": [
-      106.5689,
-      29.5582
-    ],
+    "coordinates": [106.5688943, 29.5540472],
+    "coordinateSource": "OpenStreetMap Shibati pedestrian street 312090247",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/312090247",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 100,
+    "precisionNote": "Area center inside the heritage district. Several stair entrances connect from Jiefang West Road.",
+    "referenceCoordinates": [106.5688943, 29.5540472],
+    "maxReferenceDistanceMeters": 5,
     "linkLabel": "Shibati walking guide"
   },
   {
@@ -91,10 +127,16 @@
     "kind": "city",
     "href": "/attractions/eling-park-nanbin-road/",
     "note": "A calm city panorama above the rivers.",
-    "coordinates": [
-      106.5625,
-      29.5569
-    ],
+    "coordinates": [106.5317793, 29.5523283],
+    "coordinateSource": "OpenStreetMap Eling Park multipolygon 20086809",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/relation/20086809",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 120,
+    "precisionNote": "Park center reference. Enter through the marked gates on Elingzheng Street.",
+    "referenceCoordinates": [106.5317793, 29.5523283],
+    "maxReferenceDistanceMeters": 5,
     "linkLabel": "Eling Park viewpoint guide"
   },
   {
@@ -105,10 +147,16 @@
     "kind": "city",
     "href": "/guides/where-to-stay-chongqing/",
     "note": "A central base for food, hotels and first walks.",
-    "coordinates": [
-      106.5773,
-      29.5575
-    ],
+    "coordinates": [106.5733611, 29.5601667],
+    "coordinateSource": "Wikipedia/Wikidata coordinate for the People's Liberation Monument",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%8A%97%E6%88%98%E8%83%9C%E5%88%A9%E7%BA%AA%E5%8A%9F%E7%A2%91%E6%9A%A8%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E7%BA%AA%E5%BF%B5%E7%A2%91",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "monument",
+    "accuracyMeters": 20,
+    "precisionNote": "Pin marks the monument at the center of the pedestrian district.",
+    "referenceCoordinates": [106.57337, 29.56011],
+    "maxReferenceDistanceMeters": 20,
     "linkLabel": "Where to stay near Jiefangbei"
   },
   {
@@ -118,10 +166,16 @@
     "area": "Wulong District",
     "kind": "region",
     "note": "Limestone bridges and gorge landscapes east of the city.",
-    "coordinates": [
-      107.7867,
-      29.425
-    ]
+    "coordinates": [107.7639422, 29.4203599],
+    "coordinateSource": "OpenStreetMap Wulong Karst visitor center 997094425",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/997094425",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "visitor-center",
+    "accuracyMeters": 25,
+    "precisionNote": "Pin marks the Wulong Karst visitor center, not the three separate karst sites.",
+    "referenceCoordinates": [107.7639422, 29.4203599],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "dazu",
@@ -130,10 +184,16 @@
     "area": "Dazu District",
     "kind": "region",
     "note": "A major Buddhist sculpture site west of Chongqing.",
-    "coordinates": [
-      105.7989,
-      29.7497
-    ]
+    "coordinates": [105.7849, 29.7496],
+    "coordinateSource": "GMap scenic-area coordinate converted to WGS84",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://gmap.net/scenic/dazushike",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "visitor-center",
+    "accuracyMeters": 60,
+    "precisionNote": "Representative Baodingshan entrance area. The UNESCO property includes several separate carving clusters.",
+    "referenceCoordinates": [105.78094, 29.7512],
+    "maxReferenceDistanceMeters": 650
   },
   {
     "id": "jinfo",
@@ -142,10 +202,16 @@
     "area": "Nanchuan District",
     "kind": "region",
     "note": "Highland forest, cliffs and winter landscapes.",
-    "coordinates": [
-      107.188,
-      29.041
-    ]
+    "coordinates": [107.1926863, 29.0344318],
+    "coordinateSource": "OpenStreetMap Mount Jinfo summit node 3929901978",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/3929901978",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "summit",
+    "accuracyMeters": 25,
+    "precisionNote": "Pin marks the summit reference, not a ticket gate or cable-car station.",
+    "referenceCoordinates": [107.1926863, 29.0344318],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "simian",
@@ -154,10 +220,16 @@
     "area": "Jiangjin District",
     "kind": "region",
     "note": "Waterfalls and forest trails in the city’s southwest.",
-    "coordinates": [
-      106.395,
-      28.606
-    ]
+    "coordinates": [106.405, 28.6535],
+    "coordinateSource": "Wikidata Q7517768 coordinate",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q7517768",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 1200,
+    "precisionNote": "Broad area center. Trailheads, waterfalls and gates are spread across the mountain.",
+    "referenceCoordinates": [106.405, 28.6535],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "diaoyu",
@@ -166,10 +238,16 @@
     "area": "Hechuan District",
     "kind": "region",
     "note": "A hilltop fortress with a long military history.",
-    "coordinates": [
-      106.2685,
-      30.021
-    ]
+    "coordinates": [106.3121578, 30.0070212],
+    "coordinateSource": "OpenStreetMap Diaoyu Fortress museum 1583881648",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/1583881648",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "visitor-center",
+    "accuracyMeters": 30,
+    "precisionNote": "Pin marks the museum / visitor area inside the fortress site.",
+    "referenceCoordinates": [106.3121578, 30.0070212],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "baidi",
@@ -178,10 +256,16 @@
     "area": "Fengjie County",
     "kind": "region",
     "note": "A Three Gorges landmark east of Chongqing.",
-    "coordinates": [
-      109.568,
-      31.048
-    ]
+    "coordinates": [109.5704942, 31.0434098],
+    "coordinateSource": "OpenStreetMap Baidi City attraction node 2411108613",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/2411108613",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "entrance",
+    "accuracyMeters": 30,
+    "precisionNote": "Pin marks the attraction locality rather than the county center.",
+    "referenceCoordinates": [109.5705414, 31.04349],
+    "maxReferenceDistanceMeters": 20
   },
   {
     "id": "gongtan",
@@ -190,10 +274,16 @@
     "area": "Youyang County",
     "kind": "region",
     "note": "A river town beside the Wujiang Gorge.",
-    "coordinates": [
-      108.369,
-      28.683
-    ]
+    "coordinates": [108.35156, 28.9299234],
+    "coordinateSource": "OpenStreetMap Gongtan locality node 2886574248",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/2886574248",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 1200,
+    "precisionNote": "Regional center reference. Confirm the riverside old-town gate locally before navigating.",
+    "referenceCoordinates": [108.35156, 28.9299234],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "fuling816",
@@ -202,10 +292,16 @@
     "area": "Fuling District",
     "kind": "region",
     "note": "A subterranean Cold War era engineering site.",
-    "coordinates": [
-      107.481,
-      29.505
-    ]
+    "coordinates": [107.5074325, 29.5567298],
+    "coordinateSource": "OpenStreetMap 816 underground plant attraction 9670908998",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/node/9670908998",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "entrance",
+    "accuracyMeters": 25,
+    "precisionNote": "Pin marks the attraction entrance area rather than the Fuling city center.",
+    "referenceCoordinates": [107.507, 29.5569],
+    "maxReferenceDistanceMeters": 60
   },
   {
     "id": "wushan",
@@ -214,9 +310,15 @@
     "area": "Wushan County",
     "kind": "region",
     "note": "River cliffs and narrow gorges at the eastern edge.",
-    "coordinates": [
-      109.866,
-      31.053
-    ]
+    "coordinates": [109.8949799, 31.2348757],
+    "coordinateSource": "OpenStreetMap Small Three Gorges nature reserve 1199745894",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/1199745894",
+    "verifiedAt": "2026-12-01",
+    "locationPrecision": "area-center",
+    "accuracyMeters": 1200,
+    "precisionNote": "Area center for the river gorge landscape. Boat departure points are separate.",
+    "referenceCoordinates": [109.8949799, 31.2348757],
+    "maxReferenceDistanceMeters": 5
   }
 ]

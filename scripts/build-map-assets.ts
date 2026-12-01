@@ -19,13 +19,45 @@ const tolerance = Number(process.env.MAP_SIMPLIFY_TOLERANCE ?? 0.0035);
 type Position = [number, number];
 type PolygonGeometry = Polygon | MultiPolygon;
 type BoundaryFeature = Feature<PolygonGeometry>;
+type LocationPrecision =
+  | 'entrance'
+  | 'station'
+  | 'monument'
+  | 'site'
+  | 'visitor-center'
+  | 'summit'
+  | 'area-center';
 type PlaceData = {
   id: string;
   name: string;
+  zh: string;
+  area: string;
   coordinates: Position;
   kind: 'city' | 'region';
   href?: string;
+  coordinateSource: string;
+  coordinateReferenceSystem: 'WGS84';
+  sourceUrl: string;
+  verifiedAt: string;
+  locationPrecision: LocationPrecision;
+  accuracyMeters: number;
+  precisionNote: string;
+  referenceCoordinates: Position;
+  maxReferenceDistanceMeters: number;
 };
+
+function distanceMeters(start: Position, end: Position) {
+  const earthRadius = 6_371_008.8;
+  const toRadians = (value: number) => (value * Math.PI) / 180;
+  const latitudeDelta = toRadians(end[1] - start[1]);
+  const longitudeDelta = toRadians(end[0] - start[0]);
+  const startLatitude = toRadians(start[1]);
+  const endLatitude = toRadians(end[1]);
+  const haversine =
+    Math.sin(latitudeDelta / 2) ** 2 +
+    Math.cos(startLatitude) * Math.cos(endLatitude) * Math.sin(longitudeDelta / 2) ** 2;
+  return 2 * earthRadius * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+}
 
 function squaredSegmentDistance(pointValue: Position, start: Position, end: Position) {
   let x = start[0];
@@ -192,8 +224,11 @@ function buildStaticPreview(
     .map((place) => {
       const [x, y] = project(place.coordinates as Position);
       const color = place.kind === 'city' ? '#cf4d2f' : '#276354';
-      const radius = place.kind === 'city' ? 8 : 7;
-      return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="${color}" stroke="#fffaf0" stroke-width="3" />`;
+      const isAreaCenter = place.locationPrecision === 'area-center';
+      const radius = isAreaCenter ? 11 : place.kind === 'city' ? 8 : 7;
+      return isAreaCenter
+        ? `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="#fffaf0" fill-opacity=".8" stroke="${color}" stroke-width="3" stroke-dasharray="3 2" />`
+        : `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${radius}" fill="${color}" stroke="#fffaf0" stroke-width="3" />`;
     })
     .join('');
 
@@ -215,8 +250,9 @@ function buildLocationPreview(boundary: BoundaryFeature, focusPlaceId: string) {
     })
     .join('');
   const [focusX, focusY] = project(focusPlace.coordinates as Position);
+  const isAreaCenter = focusPlace.locationPrecision === 'area-center';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${mapBackground(width, height)}<path d="${boundaryPath}" fill="#d6c6a6" fill-opacity=".54" fill-rule="evenodd" stroke="#17352d" stroke-opacity=".72" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)" /><g>${contextMarkers}</g><circle cx="${focusX.toFixed(2)}" cy="${focusY.toFixed(2)}" r="24" fill="#cf4d2f" fill-opacity=".14" /><circle cx="${focusX.toFixed(2)}" cy="${focusY.toFixed(2)}" r="10" fill="#cf4d2f" stroke="#fffaf0" stroke-width="4" /></svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">${mapBackground(width, height)}<path d="${boundaryPath}" fill="#d6c6a6" fill-opacity=".54" fill-rule="evenodd" stroke="#17352d" stroke-opacity=".72" stroke-width="2.5" stroke-linejoin="round" filter="url(#shadow)" /><g>${contextMarkers}</g><circle cx="${focusX.toFixed(2)}" cy="${focusY.toFixed(2)}" r="24" fill="#cf4d2f" fill-opacity=".14" /><circle cx="${focusX.toFixed(2)}" cy="${focusY.toFixed(2)}" r="10" fill="${isAreaCenter ? '#fffaf0' : '#cf4d2f'}" stroke="${isAreaCenter ? '#cf4d2f' : '#fffaf0'}" stroke-width="4" /></svg>\n`;
 }
 
 const places = JSON.parse(await readFile(placesInputPath, 'utf8')) as PlaceData[];
@@ -227,10 +263,43 @@ const boundaryFeature = source.features[0];
 if (!boundaryFeature) throw new Error('Chongqing boundary is missing.');
 
 const seenIds = new Set<string>();
+const acceptedPrecisions = new Set<LocationPrecision>([
+  'entrance',
+  'station',
+  'monument',
+  'site',
+  'visitor-center',
+  'summit',
+  'area-center',
+]);
 for (const place of places) {
   const [longitude, latitude] = place.coordinates;
   if (seenIds.has(place.id)) throw new Error(`Duplicate place id: ${place.id}`);
   seenIds.add(place.id);
+
+  if (!place.coordinateSource || !place.sourceUrl || !place.verifiedAt) {
+    throw new Error(`Coordinate provenance is incomplete: ${place.id}`);
+  }
+  if (place.coordinateReferenceSystem !== 'WGS84') {
+    throw new Error(`Place must use WGS84 coordinates: ${place.id}`);
+  }
+  if (!acceptedPrecisions.has(place.locationPrecision)) {
+    throw new Error(`Unknown location precision: ${place.id}`);
+  }
+  if (
+    !Array.isArray(place.referenceCoordinates) ||
+    !Number.isFinite(place.maxReferenceDistanceMeters)
+  ) {
+    throw new Error(`Reference coordinate audit is incomplete: ${place.id}`);
+  }
+  if (distanceMeters(place.coordinates, place.referenceCoordinates) > place.maxReferenceDistanceMeters) {
+    throw new Error(
+      `Place drifted from its verification reference: ${place.id} (${distanceMeters(
+        place.coordinates,
+        place.referenceCoordinates,
+      ).toFixed(0)} m)`,
+    );
+  }
 
   if (longitude < 105 || longitude > 111 || latitude < 28 || latitude > 33) {
     throw new Error(`Coordinate out of Chongqing bounds: ${place.id} (${longitude}, ${latitude})`);
@@ -238,6 +307,13 @@ for (const place of places) {
 
   if (!booleanPointInPolygon({ type: 'Point', coordinates: place.coordinates }, boundaryFeature)) {
     throw new Error(`Place is outside the Chongqing boundary: ${place.id}`);
+  }
+
+  for (const other of places) {
+    if (other.id === place.id) continue;
+    if (distanceMeters(place.coordinates, other.coordinates) < 5) {
+      throw new Error(`Coordinates are effectively duplicated: ${place.id} and ${other.id}`);
+    }
   }
 }
 
@@ -292,6 +368,9 @@ await Promise.all([
 const [boundarySize] = bbox(boundaryFeature);
 console.log(
   `Validated ${places.length} places inside Chongqing (${boundarySize.toFixed(3)}..).`,
+);
+console.log(
+  `Coordinate audit: ${places.length}/${places.length} inside boundary, ${places.length}/${places.length} provenance records, 0 duplicate points, 0 reference-threshold failures.`,
 );
 console.log(
   `Built boundary ${(Buffer.byteLength(liteSerialized) / 1024).toFixed(1)} KB, mask ${(Buffer.byteLength(maskSerialized) / 1024).toFixed(1)} KB, responsive previews 3, location maps ${locationMaps.length}.`,

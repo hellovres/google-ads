@@ -98,3 +98,55 @@ When refreshing the boundary:
 ## 5. Maintainer Note
 
 Do not replace this file with a screenshot-derived boundary, a copied commercial map tile or an exported AMap/Baidu boundary unless the project has a documented licence that permits that distribution.
+
+## 6. Place Coordinates
+
+Last verified: 2026-12-01
+
+Every entry in `src/data/chongqing-places.json` stores a WGS84
+`[longitude, latitude]` pair. GCJ-02 and BD-09 values must not be committed
+directly.
+
+Each place records:
+
+- `coordinateSource`
+- `coordinateReferenceSystem`
+- `sourceUrl`
+- `verifiedAt`
+- `locationPrecision`
+- `accuracyMeters`
+- `precisionNote`
+- `referenceCoordinates`
+- `maxReferenceDistanceMeters`
+
+Primary sources are linked OpenStreetMap nodes, ways and relations. Wikipedia,
+Wikidata and converted GMap scenic-area coordinates are used only where they
+have a stable object page and an independent cross-check.
+
+Precision labels have specific meanings:
+
+| Value | Meaning |
+| --- | --- |
+| `entrance` | A mapped pedestrian or visitor entrance |
+| `station` | A transit station or cableway endpoint |
+| `monument` | The landmark object itself |
+| `site` | A named building or plaza entrance area |
+| `visitor-center` | A visitor center or representative scenic-area entrance |
+| `summit` | A named summit reference, not a ticket gate |
+| `area-center` | A broad area with no single verified entrance |
+
+`area-center` markers use a hollow ring and state the approximate radius in
+the map popup, place drawer and directory. They are not presented as exact
+entrances.
+
+The map build validates:
+
+- required provenance and precision metadata
+- WGS84 declaration
+- coordinate range and point-in-polygon containment inside Chongqing
+- effective duplicate points within 5 m
+- distance from the stored verification reference against its per-place limit
+
+The build fails instead of publishing a point that falls outside the boundary,
+loses provenance, duplicates another marker or drifts beyond its reference
+threshold.

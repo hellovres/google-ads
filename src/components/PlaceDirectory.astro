@@ -1,5 +1,5 @@
 ---
-import { places } from '../data/chongqing-places';
+import { getPrecisionLabel, places } from '../data/chongqing-places';
 
 const placeGroups = [
   {
@@ -61,6 +61,9 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
                 <div class="place-item__body">
                   <div class="place-item__meta">
                     <span>{place.area}</span>
+                    <span class:list={['place-item__precision', { 'is-area': place.locationPrecision === 'area-center' }]}>
+                      {getPrecisionLabel(place)}
+                    </span>
                     <span class:list={['place-item__status', { 'is-ready': place.href }]}>
                       {place.href ? 'Field guide' : 'Guide in preparation'}
                     </span>
@@ -249,6 +252,14 @@ const googleMapsDirections = (place: { coordinates: number[]; name: string }) =>
     align-items: center;
     gap: 6px;
     color: #7e6d56;
+  }
+
+  .place-item__precision {
+    color: var(--jade);
+  }
+
+  .place-item__precision.is-area {
+    color: var(--terra-dark);
   }
 
   .place-item__status::before {

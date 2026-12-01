@@ -1,5 +1,5 @@
-export const categoryOrder = ['guides', 'attractions', 'food', 'practical'] as const;
-export const hiddenCategoryOrder = ['itineraries'] as const;
+export const categoryOrder = ['guides', 'itineraries', 'attractions', 'food', 'practical'] as const;
+export const hiddenCategoryOrder = [] as const;
 export type CategorySlug = (typeof categoryOrder)[number] | (typeof hiddenCategoryOrder)[number];
 
 export type Phrase = {
