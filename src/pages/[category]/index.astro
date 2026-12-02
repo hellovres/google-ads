@@ -4,7 +4,7 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import PhraseList from '../../components/PhraseList.astro';
 import { getArticlesByCategory, articlePath } from '../../lib/articles';
 import { categories, categoryOrder, type CategorySlug } from '../../lib/categories';
-import { site } from '../../lib/site';
+import { formatDate, site } from '../../lib/site';
 
 export function getStaticPaths() {
   return categoryOrder.map((category) => ({ params: { category } }));
@@ -12,7 +12,91 @@ export function getStaticPaths() {
 
 const category = categories[Astro.params.category as CategorySlug];
 const articles = await getArticlesByCategory(category.slug);
+const isGuideHub = category.slug === 'guides';
+const itineraryArticles = isGuideHub ? await getArticlesByCategory('itineraries') : [];
 const canonical = new URL(`/${category.slug}/`, site.url).toString();
+const latestUpdate = articles.reduce(
+  (latest, article) => {
+    const updated = article.data.updatedDate ?? article.data.pubDate;
+    return updated > latest ? updated : latest;
+  },
+  new Date(0),
+);
+
+const guideById = new Map(articles.map((article) => [article.id, article]));
+const itineraryById = new Map(itineraryArticles.map((article) => [article.id, article]));
+const firstTimeGuide = guideById.get('first-time-chongqing-guide');
+const guideGroupDefinitions = [
+  {
+    eyebrow: 'Decide',
+    title: 'Choose the right trip',
+    description: 'Trip length, season and whether Chongqing fits what you want from China.',
+    articleIds: [
+      'is-chongqing-worth-visiting',
+      'how-many-days-in-chongqing',
+      'best-time-to-visit-chongqing',
+      'chongqing-vs-chengdu',
+    ],
+  },
+  {
+    eyebrow: 'Stay',
+    title: 'Pick a base that works',
+    description: 'Understand the neighborhoods before paying for a river view or an “almost central” hotel.',
+    articleIds: ['where-to-stay-chongqing', 'chongqing-neighborhoods'],
+  },
+  {
+    eyebrow: 'Arrive',
+    title: 'Start without friction',
+    description: 'The first day, realistic costs and the setup that makes the rest of the trip easier.',
+    articleIds: ['first-24-hours-in-chongqing', 'chongqing-travel-budget'],
+  },
+  {
+    eyebrow: 'Travel style',
+    title: 'Choose a route that fits',
+    description: 'Different pacing for solo travel, families, wet weather and visitors who need step-free planning.',
+    articleIds: ['chongqing-solo-travel', 'chongqing-with-kids', 'accessible-chongqing', 'rainy-day-things-to-do-chongqing'],
+  },
+];
+const guideGroups = guideGroupDefinitions
+  .map((group) => ({
+    ...group,
+    articles: group.articleIds.flatMap((id) => {
+      const article = guideById.get(id);
+      return article ? [article] : [];
+    }),
+  }))
+  .filter((group) => group.articles.length > 0);
+const routeChoices = [
+  ['1 day', 'chongqing-1-day-itinerary'],
+  ['2 days', 'chongqing-2-day-itinerary'],
+  ['3 days', 'chongqing-3-day-itinerary'],
+  ['5 days', 'chongqing-5-day-itinerary'],
+].flatMap(([label, id]) => {
+  const article = itineraryById.get(id);
+  return article ? [{ label, article }] : [];
+});
+const arrivalLinks = [
+  {
+    title: 'Airport to the city',
+    description: 'Metro, taxi and Didi with realistic transfer times.',
+    href: '/practical/chongqing-airport-to-city/',
+  },
+  {
+    title: 'Metro and Didi',
+    description: 'QR codes, exits and the quickest way through the core.',
+    href: '/practical/metro-didi-guide/',
+  },
+  {
+    title: 'Payments that work',
+    description: 'Set up Alipay or WeChat Pay before the first purchase.',
+    href: '/practical/alipay-wechat-pay-foreigners/',
+  },
+  {
+    title: 'Visa-free transit',
+    description: 'Eligibility, documents and onward-ticket checks.',
+    href: '/practical/240-hour-visa-free-transit/',
+  },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -42,7 +126,7 @@ const jsonLd = {
         <p class="lede">{category.intro}</p>
         <div class="page-hero-meta">
           <span>{articles.length} guides</span>
-          <span>Updated November 2026</span>
+          <span>Updated {formatDate(latestUpdate)}</span>
           <span>English</span>
         </div>
       </div>
@@ -50,43 +134,406 @@ const jsonLd = {
     </div>
   </header>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="article-list">
-        {articles.map((article, index) => (
-          <a class="list-row" href={articlePath(article)}>
-            <span class="list-num">{String(index + 1).padStart(2, '0')}</span>
-            <span class="list-title">{article.data.title}</span>
-            <span class="list-desc">{article.data.description}</span>
-            <span class="list-meta">{article.data.readingTime} min read</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+  {isGuideHub ? (
+    <>
+      <section class="section guide-hub">
+        <div class="wrap">
+          {firstTimeGuide && (
+            <a class="guide-feature" href={articlePath(firstTimeGuide)}>
+              <span class="eyebrow" style="color: var(--terra);">Start here</span>
+              <h2>{firstTimeGuide.data.title}</h2>
+              <p>{firstTimeGuide.data.description}</p>
+              <span class="guide-feature__link">
+                Read the full first-time guide <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          )}
 
-  <section class="section-tight section-rule">
-    <div class="wrap phrase-panel">
-      <div class="phrase-intro">
-        <span class="eyebrow" style="color: var(--terra);">Useful here</span>
-        <h2 style="margin-top: 16px; font-size: clamp(2.4rem, 4vw, 3.6rem);">Five phrases for this section.</h2>
-        <p>{category.description}</p>
-      </div>
-      <PhraseList phrases={category.phrases} />
-    </div>
-  </section>
-
-  <section class="section section-rule">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="eyebrow" style="color: var(--terra);">Go deeper</span>
-          <h2 style="margin-top: 16px;">Selected guides.</h2>
+          <div class="guide-group-grid">
+            {guideGroups.map((group) => (
+              <section class="guide-group" aria-labelledby={`guide-group-${group.eyebrow.toLowerCase()}`}>
+                <header>
+                  <span class="eyebrow" style="color: var(--terra);">{group.eyebrow}</span>
+                  <h2 id={`guide-group-${group.eyebrow.toLowerCase()}`}>{group.title}</h2>
+                  <p>{group.description}</p>
+                </header>
+                <div class="guide-links">
+                  {group.articles.map((article) => (
+                    <a class="guide-link" href={articlePath(article)}>
+                      <span class="guide-link__title">{article.data.title}</span>
+                      <span class="guide-link__description">{article.data.description}</span>
+                      <span class="guide-link__meta">{article.data.readingTime} min read <span aria-hidden="true">→</span></span>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
         </div>
-      </div>
-      <div class="card-grid">
-        {articles.slice(0, 3).map((article) => <ArticleCard article={article} />)}
-      </div>
-    </div>
-  </section>
+      </section>
+
+      {routeChoices.length > 0 && (
+        <section class="section-tight section-rule route-choices">
+          <div class="wrap">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow" style="color: var(--terra);">How long do you have?</span>
+                <h2 style="margin-top: 16px;">Choose a route by trip length.</h2>
+              </div>
+              <p>Every route is built around realistic transfers, meal breaks and one flexible weather window.</p>
+            </div>
+            <div class="route-choice-grid">
+              {routeChoices.map(({ label, article }) => (
+                <a href={articlePath(article)}>
+                  <span>{label}</span>
+                  <strong>{article.data.title}</strong>
+                  <small>{article.data.description}</small>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section class="section-tight section-rule arrival-planning">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="color: var(--terra);">Before you land</span>
+              <h2 style="margin-top: 16px;">Set up the four things that slow people down.</h2>
+            </div>
+          </div>
+          <div class="arrival-link-grid">
+            {arrivalLinks.map((link, index) => (
+              <a href={link.href}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <strong>{link.title}</strong>
+                <small>{link.description}</small>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight section-rule">
+        <div class="wrap phrase-panel">
+          <div class="phrase-intro">
+            <span class="eyebrow" style="color: var(--terra);">Useful here</span>
+            <h2 style="margin-top: 16px; font-size: clamp(2.4rem, 4vw, 3.6rem);">Five phrases for the first day.</h2>
+            <p>Short phrases for transport, menus, hotel check-in and asking for help.</p>
+          </div>
+          <PhraseList phrases={category.phrases} />
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <section class="section">
+        <div class="wrap">
+          <div class="article-list">
+            {articles.map((article, index) => (
+              <a class="list-row" href={articlePath(article)}>
+                <span class="list-num">{String(index + 1).padStart(2, '0')}</span>
+                <span class="list-title">{article.data.title}</span>
+                <span class="list-desc">{article.data.description}</span>
+                <span class="list-meta">{article.data.readingTime} min read</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section-tight section-rule">
+        <div class="wrap phrase-panel">
+          <div class="phrase-intro">
+            <span class="eyebrow" style="color: var(--terra);">Useful here</span>
+            <h2 style="margin-top: 16px; font-size: clamp(2.4rem, 4vw, 3.6rem);">Five phrases for this section.</h2>
+            <p>{category.description}</p>
+          </div>
+          <PhraseList phrases={category.phrases} />
+        </div>
+      </section>
+
+      <section class="section section-rule">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="eyebrow" style="color: var(--terra);">Go deeper</span>
+              <h2 style="margin-top: 16px;">Selected guides.</h2>
+            </div>
+          </div>
+          <div class="card-grid">
+            {articles.slice(0, 3).map((article) => <ArticleCard article={article} />)}
+          </div>
+        </div>
+      </section>
+    </>
+  )}
 </BaseLayout>
+
+<style>
+  .guide-hub {
+    background: var(--paper);
+  }
+
+  .guide-feature {
+    display: grid;
+    max-width: 980px;
+    gap: 16px;
+    padding: clamp(28px, 4vw, 48px) 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    text-decoration: none;
+  }
+
+  .guide-feature h2 {
+    max-width: 880px;
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5vw, 4.8rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.97;
+  }
+
+  .guide-feature p {
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .guide-feature__link {
+    width: fit-content;
+    color: var(--terra-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+  }
+
+  .guide-feature:hover h2 {
+    color: var(--terra);
+  }
+
+  .guide-group-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 46px clamp(34px, 6vw, 88px);
+    margin-top: 58px;
+  }
+
+  .guide-group {
+    align-self: start;
+    padding-top: 18px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .guide-group header {
+    display: grid;
+    gap: 10px;
+  }
+
+  .guide-group h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.55rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .guide-group header p {
+    max-width: 500px;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .guide-links {
+    display: grid;
+    margin-top: 20px;
+  }
+
+  .guide-link {
+    display: grid;
+    gap: 5px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding-left 160ms ease, color 160ms ease;
+  }
+
+  .guide-link:hover {
+    padding-left: 7px;
+    color: var(--terra-dark);
+  }
+
+  .guide-link__title {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.12;
+  }
+
+  .guide-link__description {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .guide-link__meta {
+    color: var(--terra);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .route-choices {
+    background: var(--cream);
+  }
+
+  .route-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .route-choice-grid a {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 13px;
+    min-height: 250px;
+    padding: 22px;
+    border-right: 1px solid var(--line-strong);
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+
+  .route-choice-grid a:last-child {
+    border-right: 0;
+  }
+
+  .route-choice-grid a:hover {
+    background: var(--gold-soft);
+  }
+
+  .route-choice-grid a > span {
+    color: var(--terra);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .route-choice-grid strong {
+    font-family: var(--serif);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.06;
+  }
+
+  .route-choice-grid small {
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .arrival-link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .arrival-link-grid a {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 4px 14px;
+    padding: 20px 20px 20px 0;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .arrival-link-grid a:nth-child(odd) {
+    padding-right: 28px;
+    border-right: 1px solid var(--line);
+  }
+
+  .arrival-link-grid a:nth-child(even) {
+    padding-left: 28px;
+  }
+
+  .arrival-link-grid a > span {
+    grid-row: 1 / 3;
+    color: var(--terra);
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+
+  .arrival-link-grid strong {
+    font-family: var(--serif);
+    font-size: 1.32rem;
+    font-weight: 400;
+  }
+
+  .arrival-link-grid small {
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .guide-group-grid {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    .route-choice-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .route-choice-grid a:nth-child(2) {
+      border-right: 0;
+    }
+
+    .route-choice-grid a:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line-strong);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .guide-feature {
+      padding-block: 28px;
+    }
+
+    .guide-feature h2 {
+      font-size: clamp(2.25rem, 11vw, 3.2rem);
+    }
+
+    .guide-group-grid {
+      margin-top: 38px;
+    }
+
+    .route-choice-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .route-choice-grid a {
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .route-choice-grid a:last-child {
+      border-bottom: 0;
+    }
+
+    .arrival-link-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .arrival-link-grid a:nth-child(odd),
+    .arrival-link-grid a:nth-child(even) {
+      padding: 17px 0;
+      border-right: 0;
+    }
+  }
+</style>

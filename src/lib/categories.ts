@@ -27,9 +27,9 @@ export const categories: Record<CategorySlug, Category> = {
     shortName: 'Start here',
     eyebrow: 'Plan the trip',
     description:
-      'The decisions that shape a first visit: where to sleep, how many days to allow, what to skip and how Chongqing compares with Chengdu.',
+      'The decisions that shape a first visit: when to go, how many days to allow, where to stay, how to arrive and which route fits your travel style.',
     intro:
-      'Start with the shape of the city. These guides answer the questions that come before individual attractions, including where to base yourself and whether the trip fits your pace.',
+      'Start with the decisions that come before individual attractions. Choose a season and trip length, understand the neighborhoods and build a first visit that matches your pace.',
     art: '/images/art-guides.svg',
     color: '#cf4d2f',
     phrases: [

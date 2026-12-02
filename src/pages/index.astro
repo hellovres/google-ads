@@ -91,7 +91,10 @@ const organizationJsonLd = {
           <span class="home-section-kicker">Start here</span>
           <h2 id="home-guides-title">Four guides before your first ride.</h2>
         </div>
-        <p>Build the trip around arrival logistics, a workable route and two food decisions that are easier to make in advance.</p>
+        <div class="home-section-note">
+          <p>Build the trip around arrival logistics, a workable route and two food decisions that are easier to make in advance.</p>
+          <a class="text-link" href="/guides/">All first-time guides <span aria-hidden="true">→</span></a>
+        </div>
       </header>
       <div class="home-guides__grid">
         {startHereArticles.map((article, index) => (
@@ -190,6 +193,12 @@ const organizationJsonLd = {
     color: var(--muted);
     font-size: 0.9rem;
     line-height: 1.65;
+  }
+
+  .home-section-note {
+    display: grid;
+    gap: 14px;
+    justify-items: start;
   }
 
   .home-guides__grid {
