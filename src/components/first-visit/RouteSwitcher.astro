@@ -1,0 +1,91 @@
+---
+import { firstVisitRoutes } from '../../data/first-visit';
+---
+
+<section class="fv-routes" id="routes" aria-labelledby="routes-title">
+  <div class="wrap">
+    <header class="fv-section-head">
+      <span class="eyebrow">Map &amp; routes</span>
+      <h2 id="routes-title" class="display">Use elevation and time to connect the stops</h2>
+      <p>This is a route-order diagram, not a navigation map. Check live directions before you leave.</p>
+    </header>
+
+    <div class="fv-route-switcher" role="tablist" aria-label="Route options">
+      {firstVisitRoutes.map((route, index) => (
+        <button
+          class:list={['fv-route-tab', { 'is-active': index === 0 }]}
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls={`route-${route.id}`}
+          tabindex={index === 0 ? 0 : -1}
+          data-fv-route-tab={route.id}
+        >
+          {route.label}
+        </button>
+      ))}
+    </div>
+
+    {firstVisitRoutes.map((route, index) => (
+      <div
+        id={`route-${route.id}`}
+        class:list={['fv-route-panel', { 'is-rain': route.id === 'rain' }]}
+        role="tabpanel"
+        data-fv-route-panel={route.id}
+        hidden={index !== 0}
+      >
+        <div class="fv-route-panel-head">
+          <h3>{route.title}</h3>
+          <p>{route.note}</p>
+        </div>
+        <div class="fv-route-track">
+          {route.nodes.map((node) => (
+            <div class:list={['fv-route-node', { 'is-accent': node.accent }]}>
+              <span class="fv-route-dot"></span>
+              <strong>{node.label}</strong>
+              <small>{node.level}</small>
+              <span lang="zh-CN">{node.chinese}</span>
+            </div>
+          ))}
+        </div>
+        <p class="fv-route-note">{route.panelNote}</p>
+        <a class="text-link" href={route.href}>{route.hrefLabel} <span aria-hidden="true">→</span></a>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-fv-route-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-fv-route-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    const select = (route) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.fvRouteTab === route;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.fvRoutePanel !== route;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab.dataset.fvRouteTab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        tabs[next].focus();
+        select(tabs[next].dataset.fvRouteTab);
+      });
+    });
+  })();
+</script>

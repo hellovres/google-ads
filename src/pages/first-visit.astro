@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import GuideHero from '../components/first-visit/GuideHero.astro';
+import GuideSection from '../components/first-visit/GuideSection.astro';
+import FieldNotes from '../components/first-visit/FieldNotes.astro';
+import Checklist from '../components/first-visit/Checklist.astro';
+import RouteSwitcher from '../components/first-visit/RouteSwitcher.astro';
+import {
+  firstVisitGuides,
+  firstVisitImageCredits,
+  firstVisitUpdated,
+} from '../data/first-visit';
+import { site } from '../lib/site';
+import '../styles/first-visit.css';
+
+const canonical = new URL('/first-visit/', site.url).toString();
+const description =
+  'An English-first field guide to Chongqing for first-time visitors: terrain, transport, food, itinerary pacing, weather, safety and useful Chinese phrases.';
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Four Guides Before Your First Ride',
+  description,
+  image: [new URL('/images/first-visit/og-chongqing-guide.jpg', site.url).toString()],
+  datePublished: firstVisitUpdated.toISOString(),
+  dateModified: firstVisitUpdated.toISOString(),
+  author: { '@type': 'Organization', name: site.name, url: site.url },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  mainEntityOfPage: canonical,
+  articleSection: 'First-time Chongqing',
+  keywords: 'Chongqing first visit, Chongqing travel guide, Chongqing transport, Chongqing food, Chongqing itinerary',
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'First-time Chongqing', item: new URL('/guides/', site.url).toString() },
+    { '@type': 'ListItem', position: 3, name: 'Four Guides Before Your First Ride', item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  title="Four Guides Before Your First Ride"
+  description={description}
+  image="/images/first-visit/og-chongqing-guide.jpg"
+  type="article"
+  publishedTime={firstVisitUpdated}
+  modifiedTime={firstVisitUpdated}
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
+>
+  <div class="first-visit-page">
+    <div class="wrap fv-breadcrumb-wrap">
+      <Breadcrumbs items={[
+        { label: 'Home', href: '/' },
+        { label: 'First-time Chongqing', href: '/guides/' },
+        { label: 'Four Guides Before Your First Ride' },
+      ]} />
+    </div>
+
+    <GuideHero />
+
+    {firstVisitGuides.map((guide) => <GuideSection guide={guide} />)}
+
+    <FieldNotes />
+    <Checklist />
+    <RouteSwitcher />
+
+    <section class="fv-download" aria-labelledby="fv-download-title">
+      <div class="wrap fv-download-inner">
+        <div>
+          <span class="eyebrow">Take it with you</span>
+          <h2 id="fv-download-title" class="display">Keep the guide offline</h2>
+          <p>Download the A4 PDF for the same content in a compact 10-page layout.</p>
+        </div>
+        <a class="btn" href="/downloads/chongqing-first-visit-guide.pdf" download>
+          Download the 10-page PDF
+        </a>
+      </div>
+    </section>
+
+    <section class="fv-credits" aria-labelledby="fv-credits-title">
+      <div class="wrap fv-credits-grid">
+        <div>
+          <span class="eyebrow">Sources &amp; credits</span>
+          <h2 id="fv-credits-title" class="display">Photo and content notes</h2>
+          <p>
+            Travel information changes. Confirm transport hours, reservations, ticket rules
+            and night-view schedules with official notices before you go.
+          </p>
+        </div>
+        <ul>
+          {firstVisitImageCredits.map((credit) => <li>{credit}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <dialog class="fv-lightbox" data-fv-lightbox-dialog aria-label="Image preview">
+      <button class="fv-lightbox-close" type="button" data-fv-lightbox-close aria-label="Close image preview">
+        Close
+      </button>
+      <img src="" alt="Image preview" data-fv-lightbox-image />
+    </dialog>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const dialog = document.querySelector('[data-fv-lightbox-dialog]');
+    const image = document.querySelector('[data-fv-lightbox-image]');
+    const close = document.querySelector('[data-fv-lightbox-close]');
+    const triggers = Array.from(document.querySelectorAll('[data-fv-lightbox]'));
+    if (!dialog || !image || !triggers.length) return;
+
+    triggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        image.src = trigger.dataset.full || '';
+        image.alt = trigger.dataset.alt || '';
+        dialog.showModal();
+      });
+    });
+
+    close?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      image.src = '';
+      image.alt = 'Image preview';
+    });
+  })();
+</script>

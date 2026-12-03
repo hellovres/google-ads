@@ -1,0 +1,105 @@
+---
+import { firstVisitChecklist } from '../../data/first-visit';
+---
+
+<section class="fv-checklist" id="checklist" aria-labelledby="checklist-title">
+  <div class="wrap fv-checklist-grid">
+    <div class="fv-checklist-copy">
+      <figure class="fv-checklist-media">
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/images/first-visit/before-you-go-480.webp 480w, /images/first-visit/before-you-go-960.webp 960w, /images/first-visit/before-you-go-1600.webp 1600w"
+            sizes="(max-width: 860px) 100vw, 34vw"
+          />
+          <img
+            src="/images/first-visit/before-you-go-960.jpg"
+            alt="Stone steps and alley in Shancheng, Chongqing"
+            width="960"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Photo: HoweyYuan, Wikimedia Commons, CC BY-SA 4.0</figcaption>
+      </figure>
+      <span class="eyebrow">Before you go</span>
+      <h2 id="checklist-title" class="display">A 15-minute check</h2>
+      <p>Use this before you leave the hotel. Your progress stays in this browser.</p>
+      <div class="fv-progress" aria-live="polite">
+        <div class="fv-progress-track" aria-hidden="true"><span data-fv-progress-fill></span></div>
+        <span data-fv-progress-text>0 of {firstVisitChecklist.length} complete</span>
+      </div>
+    </div>
+
+    <form class="fv-checklist-form" data-fv-checklist>
+      {firstVisitChecklist.map((item) => (
+        <label class="fv-check-row">
+          <input type="checkbox" value={item.id} />
+          <span>
+            <strong>{item.title}</strong>
+            <small>{item.detail}</small>
+            {item.localText && <small lang="zh-CN">{item.localText}</small>}
+          </span>
+        </label>
+      ))}
+      <button class="fv-text-button" type="button" data-fv-reset-checklist>Reset checklist</button>
+    </form>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const storageKey = 'cq-first-visit-checklist-v1';
+    const form = document.querySelector('[data-fv-checklist]');
+    if (!form) return;
+
+    const boxes = Array.from(form.querySelectorAll('input[type="checkbox"]'));
+    const fill = document.querySelector('[data-fv-progress-fill]');
+    const text = document.querySelector('[data-fv-progress-text]');
+    const reset = document.querySelector('[data-fv-reset-checklist]');
+
+    const read = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    };
+
+    const saved = new Set(read());
+    boxes.forEach((box) => {
+      box.checked = saved.has(box.value);
+    });
+
+    const update = () => {
+      const completed = boxes.filter((box) => box.checked).length;
+      const percent = boxes.length ? (completed / boxes.length) * 100 : 0;
+      if (fill) fill.style.width = `${percent}%`;
+      if (text) text.textContent = `${completed} of ${boxes.length} complete`;
+    };
+
+    const persist = () => {
+      try {
+        localStorage.setItem(
+          storageKey,
+          JSON.stringify(boxes.filter((box) => box.checked).map((box) => box.value)),
+        );
+      } catch {
+        // The checklist still works for the current visit.
+      }
+      update();
+    };
+
+    form.addEventListener('change', persist);
+    reset?.addEventListener('click', () => {
+      boxes.forEach((box) => {
+        box.checked = false;
+      });
+      persist();
+    });
+
+    update();
+  })();
+</script>

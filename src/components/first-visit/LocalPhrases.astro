@@ -1,0 +1,21 @@
+---
+import type { FirstVisitPhrase } from '../../data/first-visit';
+
+interface Props {
+  phrases: FirstVisitPhrase[];
+}
+
+const { phrases } = Astro.props;
+---
+
+<details class="fv-phrases">
+  <summary>Useful Chinese on the ground</summary>
+  <div class:list={['fv-phrase-grid', { 'is-three': phrases.length >= 3 }]}>
+    {phrases.map((phrase) => (
+      <div class="fv-phrase-card">
+        <span>{phrase.english}</span>
+        <strong lang="zh-CN">{phrase.chinese}</strong>
+      </div>
+    ))}
+  </div>
+</details>

@@ -14,6 +14,20 @@ export const GET: APIRoute = async () => {
       url: '/places/',
       keywords: ['Chongqing places', ...places.flatMap((place) => [place.name, place.zh, place.area])],
     },
+    {
+      title: 'Four Guides Before Your First Ride',
+      description:
+        'An English-first visual field guide to Chongqing terrain, transport, food, itinerary pacing, weather and useful Chinese phrases.',
+      categoryName: 'First-time Chongqing',
+      url: '/first-visit/',
+      keywords: [
+        'Chongqing first visit',
+        'Chongqing field guide',
+        'Chongqing transport',
+        'Chongqing food',
+        'Chongqing itinerary',
+      ],
+    },
     ...articles.map((article) => ({
       title: article.data.title,
       description: article.data.description,
