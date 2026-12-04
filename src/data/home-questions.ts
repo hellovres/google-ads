@@ -6,7 +6,9 @@ export type HomeQuestion = {
   href: string;
   imageBase: string;
   imageAlt: string;
+  sourceLabel: string;
   sourceUrl: string;
+  credit?: string;
 };
 
 export const homeQuestions: HomeQuestion[] = [
@@ -17,8 +19,10 @@ export const homeQuestions: HomeQuestion[] = [
     cta: 'Explore trip planning',
     href: '/guides/#decide',
     imageBase: '/images/home-questions/plan',
-    imageAlt: 'Aerial view of the Chongqing riverfront skyline',
-    sourceUrl: 'https://pixabay.com/photos/city-4163006/',
+    imageAlt: 'Chongqing skyline and Hongyadong illuminated at night',
+    sourceLabel: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chongqing_Skyline_At_Night.png',
+    credit: 'Plan image: Maple Doctor, CC BY-SA 4.0',
   },
   {
     label: '02 · Stay',
@@ -27,8 +31,10 @@ export const homeQuestions: HomeQuestion[] = [
     cta: 'Find your base',
     href: '/guides/where-to-stay-chongqing/',
     imageBase: '/images/home-questions/stay',
-    imageAlt: 'Hillside city neighborhoods in Chongqing',
-    sourceUrl: 'https://pixabay.com/photos/chongqing-688643/',
+    imageAlt: 'Jiefangbei plaza and fountain in central Chongqing',
+    sourceLabel: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_31323-Chongqing_(45436205655).jpg',
+    credit: 'Stay image: xiquinhosilva, CC BY 2.0',
   },
   {
     label: '03 · Arrive',
@@ -38,6 +44,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/practical/chongqing-airport-to-city/',
     imageBase: '/images/home-questions/arrive',
     imageAlt: 'Modern airport terminal interior in China',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/china-5094728/',
   },
   {
@@ -48,6 +55,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/guides/chongqing-8d-geography/',
     imageBase: '/images/home-questions/navigate',
     imageAlt: 'Glass escalators inside a modern metro station',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/station-8562496/',
   },
   {
@@ -58,6 +66,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/food/',
     imageBase: '/images/home-questions/eat',
     imageAlt: 'A bubbling Chinese hotpot on a table',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/chengdu-3874136/',
   },
   {
@@ -68,6 +77,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/itineraries/chongqing-3-day-itinerary/',
     imageBase: '/images/home-questions/explore',
     imageAlt: 'Illuminated hillside buildings at night in Chongqing',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/chongqing-7094943/',
   },
   {
@@ -78,6 +88,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/guides/#travel-style',
     imageBase: '/images/home-questions/adapt',
     imageAlt: 'Chongqing skyline in fog and mist',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/china-4637898/',
   },
   {
@@ -88,6 +99,7 @@ export const homeQuestions: HomeQuestion[] = [
     href: '/practical/alipay-wechat-pay-foreigners/',
     imageBase: '/images/home-questions/connect',
     imageAlt: 'A smartphone showing a QR payment screen',
+    sourceLabel: 'Pixabay',
     sourceUrl: 'https://pixabay.com/photos/alipay-5417256/',
   },
 ];

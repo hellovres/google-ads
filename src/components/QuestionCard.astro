@@ -25,7 +25,7 @@ const { question } = Astro.props;
         decoding="async"
       />
     </picture>
-    <span class="question-card__photo">Pixabay</span>
+    <span class="question-card__photo">{question.sourceLabel}</span>
   </div>
   <div class="question-card__body">
     <span class="question-card__label">{question.label}</span>

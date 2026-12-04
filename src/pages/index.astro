@@ -5,6 +5,7 @@ import QuestionCard from '../components/QuestionCard.astro';
 import { homeQuestions } from '../data/home-questions';
 import { site } from '../lib/site';
 
+const questionCredits = homeQuestions.filter((question) => question.credit);
 const cityEssentials = [
   {
     label: 'Visa',
@@ -104,6 +105,13 @@ const organizationJsonLd = {
         <span>Can’t find your answer?</span>
         <a class="text-link" href="/search/">Search all guides <span aria-hidden="true">→</span></a>
       </div>
+      {questionCredits.length > 0 && (
+        <p class="home-question-credits">
+          {questionCredits.map((question) => (
+            <a href={question.sourceUrl}>{question.credit}</a>
+          ))}
+        </p>
+      )}
     </div>
   </section>
 
@@ -246,6 +254,19 @@ const organizationJsonLd = {
     gap: 20px;
     color: var(--muted);
     font-size: 0.84rem;
+  }
+
+  .home-question-credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.68rem;
+  }
+
+  .home-question-credits a {
+    text-underline-offset: 0.16em;
   }
 
   .city-essentials {
