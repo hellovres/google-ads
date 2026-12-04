@@ -27,6 +27,7 @@ const latestUpdate = articles.reduce(
 const firstTimeGuide = guideHubById.get('first-time-chongqing-guide');
 const guideGroupDefinitions = [
   {
+    id: 'decide',
     eyebrow: 'Decide',
     title: 'Choose the right trip',
     description: 'Trip length, season and whether Chongqing fits what you want from China.',
@@ -38,6 +39,7 @@ const guideGroupDefinitions = [
     ],
   },
   {
+    id: 'understand',
     eyebrow: 'Understand',
     title: 'Read the city before you route it',
     description: 'Why the same street can sit on different levels, where to find the real entrance and how to avoid a route full of stairs.',
@@ -49,6 +51,7 @@ const guideGroupDefinitions = [
     ],
   },
   {
+    id: 'stay-arrive',
     eyebrow: 'Stay & arrive',
     title: 'Pick a base and get connected',
     description: 'Choose a useful neighborhood, get in from the airport and set up the transport and payment tools you will use every day.',
@@ -62,6 +65,7 @@ const guideGroupDefinitions = [
     ],
   },
   {
+    id: 'eat-drink',
     eyebrow: 'Eat & drink',
     title: 'Order with a plan',
     description: 'Choose a spice level, understand a hotpot menu and find the right meal at the right hour.',
@@ -73,12 +77,14 @@ const guideGroupDefinitions = [
     ],
   },
   {
+    id: 'travel-style',
     eyebrow: 'Travel style',
     title: 'Choose a route that fits',
     description: 'Adjust the same city for solo travel, families, wet weather and visitors who need step-free planning.',
     articleIds: ['chongqing-solo-travel', 'chongqing-with-kids', 'accessible-chongqing', 'rainy-day-things-to-do-chongqing'],
   },
   {
+    id: 'prepare-leave',
     eyebrow: 'Prepare & leave',
     title: 'Set up, stay safe and depart',
     description: 'The practical details that make the trip work: entry, connectivity, tickets, safety and the final transfer.',
@@ -195,10 +201,10 @@ const jsonLd = {
 
           <div class="guide-group-grid">
             {guideGroups.map((group) => (
-              <section class="guide-group" aria-labelledby={`guide-group-${group.eyebrow.toLowerCase()}`}>
+              <section class="guide-group" id={group.id} aria-labelledby={`${group.id}-title`}>
                 <header>
                   <span class="eyebrow" style="color: var(--terra);">{group.eyebrow}</span>
-                  <h2 id={`guide-group-${group.eyebrow.toLowerCase()}`}>{group.title}</h2>
+                  <h2 id={`${group.id}-title`}>{group.title}</h2>
                   <p>{group.description}</p>
                 </header>
                 <div class="guide-links">
@@ -399,6 +405,7 @@ const jsonLd = {
     align-self: start;
     padding-top: 18px;
     border-top: 1px solid var(--line-strong);
+    scroll-margin-top: 110px;
   }
 
   .guide-group header {

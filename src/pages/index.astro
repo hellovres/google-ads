@@ -1,16 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CityMap from '../components/CityMap.astro';
-import CategoryCard from '../components/CategoryCard.astro';
-import { categories } from '../lib/categories';
+import QuestionCard from '../components/QuestionCard.astro';
+import { homeQuestions } from '../data/home-questions';
 import { site } from '../lib/site';
 
-const homeThemes = [
-  categories.guides,
-  categories.attractions,
-  categories.food,
-  categories.practical,
-];
 const cityEssentials = [
   {
     label: 'Visa',
@@ -96,15 +90,19 @@ const organizationJsonLd = {
     <div class="wrap">
       <header class="home-section-head">
         <div>
-          <span class="home-section-kicker">Explore by theme</span>
+          <span class="home-section-kicker">Find your answer</span>
           <h2 id="home-themes-title">Pick the question you need answered.</h2>
         </div>
-        <a class="text-link" href="/search/">Search every guide <span aria-hidden="true">↗</span></a>
+        <p>Practical answers for every stage of your Chongqing trip. Start with the question you need now.</p>
       </header>
-      <div class="category-grid home-theme-grid">
-        {homeThemes.map((category, index) => (
-          <CategoryCard category={category} index={index} />
+      <div class="home-question-grid">
+        {homeQuestions.map((question) => (
+          <QuestionCard question={question} />
         ))}
+      </div>
+      <div class="home-question-search">
+        <span>Can’t find your answer?</span>
+        <a class="text-link" href="/search/">Search all guides <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -234,12 +232,20 @@ const organizationJsonLd = {
     justify-self: end;
   }
 
-  .home-theme-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .home-question-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
 
-  .home-theme-grid :global(.category-card) {
-    min-height: 330px;
+  .home-question-search {
+    display: flex;
+    margin-top: 26px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 0.84rem;
   }
 
   .city-essentials {
@@ -313,10 +319,6 @@ const organizationJsonLd = {
   }
 
   @media (max-width: 980px) {
-    .home-theme-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .city-essentials__inner {
       grid-template-columns: 1fr;
     }
@@ -350,8 +352,14 @@ const organizationJsonLd = {
       align-self: center;
     }
 
-    .home-theme-grid {
+    .home-question-grid {
       grid-template-columns: 1fr;
+    }
+
+    .home-question-search {
+      display: grid;
+      justify-items: start;
+      gap: 10px;
     }
 
     .city-essentials__list a {

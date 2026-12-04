@@ -1,0 +1,167 @@
+---
+import type { HomeQuestion } from '../data/home-questions';
+
+interface Props {
+  question: HomeQuestion;
+}
+
+const { question } = Astro.props;
+---
+
+<a class="question-card" href={question.href} data-source={question.sourceUrl}>
+  <div class="question-card__media">
+    <picture>
+      <source
+        type="image/webp"
+        srcset={`${question.imageBase}-480.webp 480w, ${question.imageBase}-960.webp 960w`}
+        sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 560px"
+      />
+      <img
+        src={`${question.imageBase}-960.jpg`}
+        alt={question.imageAlt}
+        width="960"
+        height="600"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <span class="question-card__photo">Pixabay</span>
+  </div>
+  <div class="question-card__body">
+    <span class="question-card__label">{question.label}</span>
+    <h3>{question.question}</h3>
+    <p>{question.description}</p>
+    <span class="question-card__cta">
+      {question.cta} <span aria-hidden="true">→</span>
+    </span>
+  </div>
+</a>
+
+<style>
+  .question-card {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--cream);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .question-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .question-card__media {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper-deep);
+    aspect-ratio: 16 / 10;
+  }
+
+  .question-card__media picture,
+  .question-card__media img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .question-card__media img {
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .question-card:hover .question-card__media img {
+    transform: scale(1.035);
+  }
+
+  .question-card__photo {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(21, 35, 29, 0.72);
+    color: rgba(251, 247, 238, 0.9);
+    font-size: 0.56rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .question-card__body {
+    display: flex;
+    flex: 1;
+    padding: 22px 24px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .question-card__label {
+    margin-bottom: 10px;
+    color: var(--terra);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .question-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.03;
+  }
+
+  .question-card p {
+    max-width: 460px;
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .question-card__cta {
+    display: inline-flex;
+    margin-top: auto;
+    align-items: center;
+    gap: 8px;
+    color: var(--terra-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .question-card__cta span {
+    transition: transform 180ms ease;
+  }
+
+  .question-card:hover .question-card__cta span {
+    transform: translateX(4px);
+  }
+
+  @media (max-width: 560px) {
+    .question-card__body {
+      padding: 20px;
+    }
+
+    .question-card h3 {
+      font-size: 1.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .question-card,
+    .question-card__media img,
+    .question-card__cta span {
+      transition-duration: 0.01ms;
+    }
+  }
+</style>
