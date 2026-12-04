@@ -135,4 +135,11 @@ Set up a payment app and a data plan before you fly. Both are easier to troubles
 
 Do not build a schedule from map pins alone. Group stops by district and check the vertical connection between them. A plan that looks compact on a screen can turn into a day of stairs, taxi queues and missed meal times.
 
+## Continue planning
+
+- [How to read Chongqing's 8D geography](/guides/chongqing-8d-geography/)
+- [Your first 24 hours in Chongqing](/guides/first-24-hours-in-chongqing/)
+- [Essential travel tips and safety](/guides/essential-travel-tips-safety/)
+- [Leaving Chongqing](/guides/leaving-chongqing/)
+
 Chongqing rewards curiosity, but it rewards a well-shaped route more.

@@ -17,7 +17,7 @@ export const GET: APIRoute = async () => {
     {
       title: 'Four Guides Before Your First Ride',
       description:
-        'An English-first visual field guide to Chongqing terrain, transport, food, itinerary pacing, weather and useful Chinese phrases.',
+        'Four first-visit decisions for Chongqing terrain, transport, food and pacing, plus a checklist, route planner and useful Chinese phrases.',
       categoryName: 'First-time Chongqing',
       url: '/first-visit/',
       keywords: [

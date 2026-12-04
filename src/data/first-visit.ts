@@ -66,7 +66,7 @@ export const firstVisitUpdated = new Date('2026-12-03');
 export const firstVisitGuides: FirstVisitGuide[] = [
   {
     id: 'understand',
-    kicker: 'Guide 01 / Understand Chongqing',
+    kicker: 'Decision 01 / Understand the terrain',
     title: 'Chongqing is not a flat map',
     lead: 'Distance, floor level, exits, and walking effort have to be read together.',
     imageBase: '/images/first-visit/guide-understand',
@@ -78,8 +78,6 @@ export const firstVisitGuides: FirstVisitGuide[] = [
       'The ground floor on your map may not be the building’s street-level floor. Confirm the exit and level.',
       'One building can have several entrances. Check which level connects to your destination.',
       'Wear shoes with grip. The city is built into slopes and stairways.',
-      'Choose a legal pickup point before calling a ride. Not every roadside spot allows a stop.',
-      'Keep your phone charged. Navigation, payment, and photos all depend on it.',
     ],
     phrases: [
       { english: 'Where is this entrance?', chinese: '这个入口在哪里？' },
@@ -94,7 +92,7 @@ export const firstVisitGuides: FirstVisitGuide[] = [
   },
   {
     id: 'transport',
-    kicker: 'Guide 02 / Master Transportation',
+    kicker: 'Decision 02 / Choose the transport pattern',
     title: 'Metro first. Solve the last mile second.',
     lead: 'A straight line on the map is not the travel time. The connection matters more than the distance.',
     imageBase: '/images/first-visit/guide-transport',
@@ -107,8 +105,6 @@ export const firstVisitGuides: FirstVisitGuide[] = [
       'Check the transfer station and exit before you leave. Do not rely on the attraction name alone.',
       'For night plans, confirm the last train before deciding how long to stay.',
       'Use a licensed ride-hailing platform and choose a legal pickup point.',
-      'Do not walk a long distance without checking the climb.',
-      'Prepare your transit QR code or card before you reach the gate.',
     ],
     phrases: [
       { english: 'Exit 1', chinese: '1号出口' },
@@ -123,7 +119,7 @@ export const firstVisitGuides: FirstVisitGuide[] = [
   },
   {
     id: 'food',
-    kicker: 'Guide 03 / Eat Like a Local',
+    kicker: 'Decision 03 / Set the food boundary',
     title: 'Choose your spice level before you chase “authentic.”',
     lead: 'Comfort matters more than proving you can handle heat.',
     imageBase: '/images/first-visit/guide-food',
@@ -133,10 +129,8 @@ export const firstVisitGuides: FirstVisitGuide[] = [
     tips: [
       'For your first hotpot, choose mild or a divided pot.',
       'Chongqing hotpot is not only spicy. It also has a strong numbing pepper flavor.',
-      'Small noodles, hot and sour noodles, and wontons are easier first steps.',
       'Choose a clean restaurant and ignore street touts.',
-      'Check menu prices and portion units before ordering.',
-      'Tell staff about allergies or dietary restrictions before ordering.',
+      'Tell staff about allergies and check menu prices before ordering.',
     ],
     phrases: [
       { english: 'Mild spice, please.', chinese: '微辣，谢谢。' },
@@ -152,7 +146,7 @@ export const firstVisitGuides: FirstVisitGuide[] = [
   },
   {
     id: 'itinerary',
-    kicker: 'Guide 04 / Plan Your Experience',
+    kicker: 'Decision 04 / Leave itinerary buffer',
     title: 'Leave room between the stops.',
     lead: 'A good day in Chongqing needs buffer, not a longer checklist.',
     imageBase: '/images/first-visit/guide-itinerary',
@@ -164,9 +158,7 @@ export const firstVisitGuides: FirstVisitGuide[] = [
       'Plan 3 to 4 main stops a day, not a full schedule.',
       'Check reservations for museums and popular attractions.',
       'Night lights are not the same as opening hours or transport.',
-      'Check queues and operating notices before heading to the Yangtze River Cableway.',
       'Plan your return before you decide how long to stay at night.',
-      'Adjust the day when weather, traffic, or queues change.',
     ],
     phrases: [
       { english: 'How long is the queue?', chinese: '现在要排多久？' },

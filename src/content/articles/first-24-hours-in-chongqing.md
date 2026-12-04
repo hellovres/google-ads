@@ -44,6 +44,17 @@ Do not try to conquer Chongqing on arrival day. Check in, solve payments and dat
 
 That sequence introduces the city's vertical geography without turning the first day into a race.
 
+## The first two hours, step by step
+
+1. **Follow the arrival signs.** Keep your passport and onward booking accessible until you leave the baggage area.
+2. **Get your internet working.** Enable your eSIM or connect to airport Wi-Fi before you rely on a translation app.
+3. **Test a small mobile payment.** If Alipay or WeChat Pay is not ready, switch to your backup card or cash.
+4. **Save the hotel's Chinese address.** Add the hotel name, street address and front-desk number to your phone.
+5. **Choose metro or road transport.** Use the metro when the route is simple and luggage is manageable. Use a taxi or Didi with heavy bags, an awkward transfer or a late arrival.
+6. **Confirm the final entrance.** A hotel close to the station may still require an elevator, a different exit or a short stair route.
+
+Do not connect a major attraction to the airport arrival. Solve the hotel and the first meal first.
+
 ## Before leaving the airport
 
 Confirm four things:

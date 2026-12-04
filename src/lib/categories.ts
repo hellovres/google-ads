@@ -27,9 +27,9 @@ export const categories: Record<CategorySlug, Category> = {
     shortName: 'Start here',
     eyebrow: 'Plan the trip',
     description:
-      'The decisions that shape a first visit: when to go, how many days to allow, where to stay, how to arrive and which route fits your travel style.',
+      'A complete first-visit path for Chongqing: decide when to go, understand the terrain, choose where to stay, set up transport and payments, order food, plan a route and leave with less friction.',
     intro:
-      'Start with the decisions that come before individual attractions. Choose a season and trip length, understand the neighborhoods and build a first visit that matches your pace.',
+      'Start with the decisions that shape the trip, then move through arrival, food, routes, safety and departure. Each guide solves one practical question and links to the next.',
     art: '/images/art-guides.svg',
     color: '#cf4d2f',
     phrases: [

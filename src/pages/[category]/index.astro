@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import PhraseList from '../../components/PhraseList.astro';
-import { getArticlesByCategory, articlePath } from '../../lib/articles';
+import { getAllArticles, getArticlesByCategory, articlePath } from '../../lib/articles';
 import { categories, categoryOrder, type CategorySlug } from '../../lib/categories';
 import { formatDate, site } from '../../lib/site';
 
@@ -13,7 +13,8 @@ export function getStaticPaths() {
 const category = categories[Astro.params.category as CategorySlug];
 const articles = await getArticlesByCategory(category.slug);
 const isGuideHub = category.slug === 'guides';
-const itineraryArticles = isGuideHub ? await getArticlesByCategory('itineraries') : [];
+const allGuideHubArticles = isGuideHub ? await getAllArticles() : [];
+const guideHubById = new Map(allGuideHubArticles.map((article) => [article.id, article]));
 const canonical = new URL(`/${category.slug}/`, site.url).toString();
 const latestUpdate = articles.reduce(
   (latest, article) => {
@@ -23,9 +24,7 @@ const latestUpdate = articles.reduce(
   new Date(0),
 );
 
-const guideById = new Map(articles.map((article) => [article.id, article]));
-const itineraryById = new Map(itineraryArticles.map((article) => [article.id, article]));
-const firstTimeGuide = guideById.get('first-time-chongqing-guide');
+const firstTimeGuide = guideHubById.get('first-time-chongqing-guide');
 const guideGroupDefinitions = [
   {
     eyebrow: 'Decide',
@@ -39,29 +38,64 @@ const guideGroupDefinitions = [
     ],
   },
   {
-    eyebrow: 'Stay',
-    title: 'Pick a base that works',
-    description: 'Understand the neighborhoods before paying for a river view or an “almost central” hotel.',
-    articleIds: ['where-to-stay-chongqing', 'chongqing-neighborhoods'],
+    eyebrow: 'Understand',
+    title: 'Read the city before you route it',
+    description: 'Why the same street can sit on different levels, where to find the real entrance and how to avoid a route full of stairs.',
+    articleIds: [
+      'chongqing-8d-geography',
+      'chongqing-neighborhoods',
+      'kuixinglou-22-story-drop',
+      'shibati-mountain-trails',
+    ],
   },
   {
-    eyebrow: 'Arrive',
-    title: 'Start without friction',
-    description: 'The first day, realistic costs and the setup that makes the rest of the trip easier.',
-    articleIds: ['first-24-hours-in-chongqing', 'chongqing-travel-budget'],
+    eyebrow: 'Stay & arrive',
+    title: 'Pick a base and get connected',
+    description: 'Choose a useful neighborhood, get in from the airport and set up the transport and payment tools you will use every day.',
+    articleIds: [
+      'where-to-stay-chongqing',
+      'first-24-hours-in-chongqing',
+      'chongqing-travel-budget',
+      'chongqing-airport-to-city',
+      'metro-didi-guide',
+      'alipay-wechat-pay-foreigners',
+    ],
+  },
+  {
+    eyebrow: 'Eat & drink',
+    title: 'Order with a plan',
+    description: 'Choose a spice level, understand a hotpot menu and find the right meal at the right hour.',
+    articleIds: [
+      'chongqing-hotpot-ordering',
+      'hotpot-spice-levels',
+      'best-xiaomian',
+      'breakfast-night-markets',
+    ],
   },
   {
     eyebrow: 'Travel style',
     title: 'Choose a route that fits',
-    description: 'Different pacing for solo travel, families, wet weather and visitors who need step-free planning.',
+    description: 'Adjust the same city for solo travel, families, wet weather and visitors who need step-free planning.',
     articleIds: ['chongqing-solo-travel', 'chongqing-with-kids', 'accessible-chongqing', 'rainy-day-things-to-do-chongqing'],
+  },
+  {
+    eyebrow: 'Prepare & leave',
+    title: 'Set up, stay safe and depart',
+    description: 'The practical details that make the trip work: entry, connectivity, tickets, safety and the final transfer.',
+    articleIds: [
+      'essential-travel-tips-safety',
+      '240-hour-visa-free-transit',
+      'esim-connectivity',
+      'ticket-booking-wechat-mini-programs',
+      'leaving-chongqing',
+    ],
   },
 ];
 const guideGroups = guideGroupDefinitions
   .map((group) => ({
     ...group,
     articles: group.articleIds.flatMap((id) => {
-      const article = guideById.get(id);
+      const article = guideHubById.get(id);
       return article ? [article] : [];
     }),
   }))
@@ -72,29 +106,33 @@ const routeChoices = [
   ['3 days', 'chongqing-3-day-itinerary'],
   ['5 days', 'chongqing-5-day-itinerary'],
 ].flatMap(([label, id]) => {
-  const article = itineraryById.get(id);
+  const article = guideHubById.get(id);
   return article ? [{ label, article }] : [];
 });
-const arrivalLinks = [
+const planningTools = [
   {
-    title: 'Airport to the city',
-    description: 'Metro, taxi and Didi with realistic transfer times.',
-    href: '/practical/chongqing-airport-to-city/',
+    label: 'Checklist',
+    title: 'Check your setup before you leave',
+    description: 'Open the 15-minute first-visit checklist.',
+    href: '/first-visit/#checklist',
   },
   {
-    title: 'Metro and Didi',
-    description: 'QR codes, exits and the quickest way through the core.',
-    href: '/practical/metro-didi-guide/',
+    label: 'Route planner',
+    title: 'Compare classic and rainy routes',
+    description: 'Switch between two route-order plans.',
+    href: '/first-visit/#routes',
   },
   {
-    title: 'Payments that work',
-    description: 'Set up Alipay or WeChat Pay before the first purchase.',
-    href: '/practical/alipay-wechat-pay-foreigners/',
+    label: 'Map',
+    title: 'Browse mapped landmarks',
+    description: 'See places, areas and day trips on the city map.',
+    href: '/places/',
   },
   {
-    title: 'Visa-free transit',
-    description: 'Eligibility, documents and onward-ticket checks.',
-    href: '/practical/240-hour-visa-free-transit/',
+    label: 'Phrasebook',
+    title: 'Save the Mandarin you need',
+    description: 'Keep practical phrases for transport, food and help.',
+    href: '/practical/sichuanese-phrases/',
   },
 ];
 
@@ -138,6 +176,12 @@ const jsonLd = {
     <>
       <section class="section guide-hub">
         <div class="wrap">
+          <a class="guide-shortcut" href="/first-visit/">
+            <span class="eyebrow" style="color: var(--terra);">Prefer the short version?</span>
+            <strong>Open the visual first-visit guide</strong>
+            <span>Four decisions, a checklist and two route options <span aria-hidden="true">→</span></span>
+          </a>
+
           {firstTimeGuide && (
             <a class="guide-feature" href={articlePath(firstTimeGuide)}>
               <span class="eyebrow" style="color: var(--terra);">Start here</span>
@@ -195,18 +239,19 @@ const jsonLd = {
         </section>
       )}
 
-      <section class="section-tight section-rule arrival-planning">
+      <section class="section-tight section-rule planning-tools">
         <div class="wrap">
           <div class="section-head">
             <div>
-              <span class="eyebrow" style="color: var(--terra);">Before you land</span>
-              <h2 style="margin-top: 16px;">Set up the four things that slow people down.</h2>
+              <span class="eyebrow" style="color: var(--terra);">Travel tools</span>
+              <h2 style="margin-top: 16px;">Use the guide, map and phrasebook together.</h2>
             </div>
+            <p>These are the practical shortcuts for planning, checking and using the guide on the ground.</p>
           </div>
-          <div class="arrival-link-grid">
-            {arrivalLinks.map((link, index) => (
+          <div class="planning-tool-grid">
+            {planningTools.map((link) => (
               <a href={link.href}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
+                <span>{link.label}</span>
                 <strong>{link.title}</strong>
                 <small>{link.description}</small>
               </a>
@@ -284,6 +329,35 @@ const jsonLd = {
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
     text-decoration: none;
+  }
+
+  .guide-shortcut {
+    display: grid;
+    max-width: 980px;
+    grid-template-columns: 0.7fr 1.1fr 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 17px 0;
+    border-top: 1px solid var(--line-strong);
+    text-decoration: none;
+  }
+
+  .guide-shortcut strong {
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 400;
+    line-height: 1.12;
+  }
+
+  .guide-shortcut > span:last-child {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  .guide-shortcut:hover strong {
+    color: var(--terra);
   }
 
   .guide-feature h2 {
@@ -437,44 +511,48 @@ const jsonLd = {
     line-height: 1.5;
   }
 
-  .arrival-link-grid {
+  .planning-tool-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
     border-top: 1px solid var(--line-strong);
+    padding-top: 18px;
   }
 
-  .arrival-link-grid a {
+  .planning-tool-grid a {
     display: grid;
-    grid-template-columns: 34px minmax(0, 1fr);
-    gap: 4px 14px;
-    padding: 20px 20px 20px 0;
-    border-bottom: 1px solid var(--line);
+    min-height: 190px;
+    align-content: space-between;
+    gap: 10px;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--cream);
     text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease;
   }
 
-  .arrival-link-grid a:nth-child(odd) {
-    padding-right: 28px;
-    border-right: 1px solid var(--line);
+  .planning-tool-grid a:hover {
+    border-color: var(--terra);
+    transform: translateY(-2px);
   }
 
-  .arrival-link-grid a:nth-child(even) {
-    padding-left: 28px;
-  }
-
-  .arrival-link-grid a > span {
-    grid-row: 1 / 3;
+  .planning-tool-grid a > span {
     color: var(--terra);
-    font-family: var(--serif);
-    font-size: 1rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
   }
 
-  .arrival-link-grid strong {
+  .planning-tool-grid strong {
     font-family: var(--serif);
-    font-size: 1.32rem;
+    font-size: 1.34rem;
     font-weight: 400;
+    line-height: 1.08;
   }
 
-  .arrival-link-grid small {
+  .planning-tool-grid small {
     color: var(--muted);
     font-size: 0.76rem;
     line-height: 1.45;
@@ -490,6 +568,10 @@ const jsonLd = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    .planning-tool-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .route-choice-grid a:nth-child(2) {
       border-right: 0;
     }
@@ -500,6 +582,15 @@ const jsonLd = {
   }
 
   @media (max-width: 600px) {
+    .guide-shortcut {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .guide-shortcut > span:last-child {
+      text-align: left;
+    }
+
     .guide-feature {
       padding-block: 28px;
     }
@@ -526,14 +617,12 @@ const jsonLd = {
       border-bottom: 0;
     }
 
-    .arrival-link-grid {
+    .planning-tool-grid {
       grid-template-columns: 1fr;
     }
 
-    .arrival-link-grid a:nth-child(odd),
-    .arrival-link-grid a:nth-child(even) {
-      padding: 17px 0;
-      border-right: 0;
+    .planning-tool-grid a {
+      min-height: 0;
     }
   }
 </style>

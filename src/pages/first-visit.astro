@@ -16,7 +16,7 @@ import '../styles/first-visit.css';
 
 const canonical = new URL('/first-visit/', site.url).toString();
 const description =
-  'An English-first field guide to Chongqing for first-time visitors: terrain, transport, food, itinerary pacing, weather, safety and useful Chinese phrases.';
+  'Make four first-visit decisions for Chongqing, then use the checklist, route planner and useful Chinese phrases before you build the itinerary.';
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -30,7 +30,7 @@ const articleJsonLd = {
   publisher: { '@type': 'Organization', name: site.name, url: site.url },
   mainEntityOfPage: canonical,
   articleSection: 'First-time Chongqing',
-  keywords: 'Chongqing first visit, Chongqing travel guide, Chongqing transport, Chongqing food, Chongqing itinerary',
+  keywords: 'Chongqing first visit decisions, Chongqing checklist, Chongqing route planner, Chongqing transport, Chongqing food',
 };
 
 const breadcrumbJsonLd = {
@@ -45,7 +45,7 @@ const breadcrumbJsonLd = {
 ---
 
 <BaseLayout
-  title="Four Guides Before Your First Ride"
+  title="Chongqing First-Visit Decisions, Checklist and Route Planner"
   description={description}
   image="/images/first-visit/og-chongqing-guide.jpg"
   type="article"
@@ -69,6 +69,12 @@ const breadcrumbJsonLd = {
     <FieldNotes />
     <Checklist />
     <RouteSwitcher />
+
+    <section class="fv-all-guides" aria-label="Browse all first-time guides">
+      <div class="wrap">
+        <a class="text-link" href="/guides/">Browse all first-time guides <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
 
     <section class="fv-download" aria-labelledby="fv-download-title">
       <div class="wrap fv-download-inner">
