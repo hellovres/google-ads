@@ -1,0 +1,305 @@
+---
+const themes = [
+  {
+    index: '01',
+    title: 'Plan Your Trip',
+    note: 'Decide when to go, where to stay and how many days you need.',
+    href: '/first-visit/',
+    image: 'plan-trip',
+    alt: 'The Yangtze River Cableway crossing toward the lit Chongqing skyline at night',
+  },
+  {
+    index: '02',
+    title: 'See the City',
+    note: 'Landmarks, viewpoints, old streets and the angles worth the climb.',
+    href: '/attractions/',
+    image: 'plan',
+    alt: 'Chongqing skyline and bridge lit up over the river at night',
+  },
+  {
+    index: '03',
+    title: 'Eat Like a Local',
+    note: 'Hotpot, xiaomian and street food, ordered with confidence.',
+    href: '/food/',
+    image: 'eat-theme',
+    alt: 'A slice of tripe lifted from a divided Chongqing hotpot',
+  },
+  {
+    index: '04',
+    title: 'Travel Smart',
+    note: 'Visa, payments, eSIM, maps and the transport details that matter.',
+    href: '/practical/',
+    image: 'connect',
+    alt: 'A hand holding a phone showing a QR payment screen in China',
+  },
+];
+
+const picks = [
+  { label: 'Hongyadong at night', href: '/attractions/hongyadong-night-crowds/' },
+  { label: 'Your first 24 hours', href: '/guides/first-24-hours-in-chongqing/' },
+  { label: 'How to order hotpot', href: '/food/chongqing-hotpot-ordering/' },
+  { label: 'The 2-day itinerary', href: '/itineraries/chongqing-2-day-itinerary/' },
+  { label: 'Airport to the city', href: '/practical/chongqing-airport-to-city/' },
+  { label: 'Ciqikou or Longmenhao?', href: '/attractions/ciqikou-vs-longmenhao/' },
+];
+---
+
+<section class="themes" aria-labelledby="themes-title">
+  <div class="wrap">
+    <header class="section-head themes__head">
+      <div>
+        <span class="kicker">Explore by theme</span>
+        <h2 id="themes-title">Four ways into the city.</h2>
+      </div>
+      <p>Planning, sightseeing, food or practical setup. Start with the question in front of you, then follow the guides deeper.</p>
+    </header>
+
+    <div class="theme-grid">
+      {themes.map((theme) => (
+        <a class="theme-card" href={theme.href}>
+          <span class="theme-card__media">
+            <picture>
+              <source
+                type="image/webp"
+                srcset={`/images/home-questions/${theme.image}-480.webp 480w, /images/home-questions/${theme.image}-960.webp 960w`}
+                sizes="(max-width: 720px) 50vw, 25vw"
+              />
+              <img
+                src={`/images/home-questions/${theme.image}-960.jpg`}
+                alt={theme.alt}
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </span>
+          <span class="theme-card__body">
+            <span class="theme-card__index">{theme.index}</span>
+            <strong>{theme.title}</strong>
+            <span class="theme-card__note">{theme.note}</span>
+            <span class="theme-card__cta">Open the guides <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <nav class="editors-picks" aria-label="Editor's picks">
+      <span class="editors-picks__label">Editor's picks</span>
+      <div class="editors-picks__links">
+        {picks.map((pick) => (
+          <a href={pick.href}>{pick.label}<span aria-hidden="true">↗</span></a>
+        ))}
+      </div>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .themes {
+    padding-block: clamp(54px, 7vw, 96px);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--paper);
+  }
+
+  .kicker {
+    color: var(--terra);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .themes__head {
+    margin-bottom: clamp(24px, 3vw, 38px);
+  }
+
+  .themes__head h2 {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+  }
+
+  .themes__head p {
+    max-width: 430px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .theme-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .theme-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: 0 18px 40px rgba(31, 43, 36, 0.1);
+  }
+
+  .theme-card__media {
+    display: block;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .theme-card__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    filter: saturate(0.92);
+    transition: transform 420ms ease, filter 420ms ease;
+  }
+
+  .theme-card:hover .theme-card__media img {
+    transform: scale(1.035);
+    filter: saturate(1.05);
+  }
+
+  .theme-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 18px 20px;
+  }
+
+  .theme-card__index {
+    color: var(--terra);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .theme-card strong {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
+  }
+
+  .theme-card__note {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .theme-card__cta {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .theme-card:hover .theme-card__cta {
+    color: var(--terra);
+  }
+
+  .editors-picks {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px 28px;
+    align-items: baseline;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .editors-picks__label {
+    color: var(--terra);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .editors-picks__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    align-items: baseline;
+  }
+
+  .editors-picks__links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 1px;
+  }
+
+  .editors-picks__links a span {
+    font-size: 0.68rem;
+    color: var(--muted);
+  }
+
+  .editors-picks__links a:hover {
+    color: var(--terra);
+    border-color: var(--terra);
+  }
+
+  @media (max-width: 1040px) {
+    .theme-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .editors-picks {
+      grid-template-columns: 1fr;
+    }
+
+    .editors-picks__links {
+      gap: 8px 18px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .theme-grid {
+      gap: 12px;
+    }
+
+    .theme-card__body {
+      padding: 14px 14px 16px;
+    }
+
+    .theme-card strong {
+      font-size: 1.16rem;
+    }
+
+    .theme-card__note {
+      font-size: 0.74rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .theme-card,
+    .theme-card__media img {
+      transition: none;
+    }
+  }
+</style>

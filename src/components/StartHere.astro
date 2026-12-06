@@ -1,0 +1,253 @@
+---
+const decisions = [
+  {
+    index: '01',
+    label: 'When to visit',
+    title: 'When should you go?',
+    note: 'Seasons, rain, heat and the crowd calendar that changes a trip.',
+    href: '/guides/best-time-to-visit-chongqing/',
+    image: 'adapt',
+    alt: 'A misty view over Chongqing apartment towers and the river',
+  },
+  {
+    index: '02',
+    label: 'Where to stay',
+    title: 'Where should you stay?',
+    note: 'Jiefangbei, Guanyinqiao or the riverfront, judged by access.',
+    href: '/guides/where-to-stay-chongqing/',
+    image: 'stay',
+    alt: 'A landscaped plaza outside a hotel in central Chongqing',
+  },
+  {
+    index: '03',
+    label: 'Getting around',
+    title: 'How do you get around?',
+    note: 'Metro exits, Didi, transfers and the reality of 8D terrain.',
+    href: '/practical/metro-didi-guide/',
+    image: 'navigate',
+    alt: 'The blue glass roof and escalators of a Chongqing metro station',
+  },
+  {
+    index: '04',
+    label: 'What to eat',
+    title: 'What should you eat?',
+    note: 'Hotpot, xiaomian and how to order without panic.',
+    href: '/food/15-foods-to-try-chongqing/',
+    image: 'eat',
+    alt: 'A bubbling pot of Chongqing hotpot with chopsticks reaching in',
+  },
+];
+---
+
+<section id="start-here" class="start-here" aria-labelledby="start-here-title">
+  <div class="wrap">
+    <header class="section-head start-here__head">
+      <div>
+        <span class="kicker">Start here</span>
+        <h2 id="start-here-title">Four decisions before you book.</h2>
+      </div>
+      <p>Answer these first. Each guide ends with the next practical step, so you can move from deciding to arriving without a dozen open tabs.</p>
+    </header>
+
+    <div class="start-grid">
+      {decisions.map((item) => (
+        <a class="start-card" href={item.href}>
+          <picture class="start-card__media">
+            <source
+              type="image/webp"
+              srcset={`/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
+              sizes="(max-width: 640px) 50vw, (max-width: 1040px) 50vw, 25vw"
+            />
+            <img
+              src={`/images/home-questions/${item.image}-960.jpg`}
+              alt={item.alt}
+              width="960"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="start-card__body">
+            <span class="start-card__meta">{item.index} · {item.label}</span>
+            <strong>{item.title}</strong>
+            <span class="start-card__note">{item.note}</span>
+            <span class="start-card__cta">Read the guide <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      ))}
+    </div>
+
+    <a class="start-here__full" href="/first-visit/">
+      New to Chongqing? Read the complete first-time visitor guide
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .start-here {
+    padding-block: clamp(54px, 7vw, 96px);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--cream);
+    scroll-margin-top: 84px;
+  }
+
+  .kicker {
+    color: var(--terra);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .start-here__head {
+    margin-bottom: clamp(24px, 3vw, 38px);
+  }
+
+  .start-here__head h2 {
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.4vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+  }
+
+  .start-here__head p {
+    max-width: 440px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .start-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .start-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .start-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: 0 18px 40px rgba(31, 43, 36, 0.1);
+  }
+
+  .start-card__media {
+    display: block;
+    overflow: hidden;
+    background: var(--paper-deep);
+  }
+
+  .start-card__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .start-card:hover .start-card__media img {
+    transform: scale(1.035);
+  }
+
+  .start-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    padding: 18px 18px 20px;
+  }
+
+  .start-card__meta {
+    color: var(--terra);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .start-card strong {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+  }
+
+  .start-card__note {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .start-card__cta {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .start-card:hover .start-card__cta {
+    color: var(--terra);
+  }
+
+  .start-here__full {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 26px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 3px;
+  }
+
+  .start-here__full:hover {
+    color: var(--terra);
+    border-color: var(--terra);
+  }
+
+  @media (max-width: 1040px) {
+    .start-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .start-grid {
+      gap: 12px;
+    }
+
+    .start-card__body {
+      padding: 14px 14px 16px;
+    }
+
+    .start-card strong {
+      font-size: 1.12rem;
+    }
+
+    .start-card__note {
+      font-size: 0.74rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .start-card,
+    .start-card__media img {
+      transition: none;
+    }
+  }
+</style>

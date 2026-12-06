@@ -8,35 +8,7 @@ const cityPlaces = places.filter((place) => place.kind === 'city');
 const regionPlaces = places.filter((place) => place.kind === 'region');
 ---
 
-<section class="map-home" aria-labelledby="map-home-title">
-  <header class="map-intro">
-    <div class="map-intro__copy">
-      <span class="map-eyebrow">Chongqing Field Guide · The mountain city, decoded</span>
-      <h1 id="map-home-title">Explore Chongqing with Confidence.</h1>
-      <p>
-        Your practical guide to China's mountain city. Discover where to stay, what to see,
-        what to eat and how to get around without getting lost in the city's 8D terrain.
-      </p>
-      <ul class="map-hero__proof" aria-label="What this guide covers">
-        <li>First-time travel guide</li>
-        <li>Local travel tips</li>
-        <li>Interactive maps</li>
-      </ul>
-    </div>
-
-    <nav class="map-intro__actions" aria-label="Start exploring">
-      <a class="map-cta map-cta--primary" href="/first-visit/">
-        Plan your first visit
-        <span aria-hidden="true">&#8599;</span>
-      </a>
-      <a class="map-cta map-cta--secondary" href="#chongqing-map" data-map-focus="core">
-        Explore the map
-      </a>
-    </nav>
-  </header>
-
-  <slot name="after-hero" />
-
+<div class="map-home">
   <div class="map-stage" data-map-stage>
     <div class="map-preview" aria-hidden="true">
       <picture>
@@ -224,7 +196,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
       </div>
     </noscript>
   </div>
-</section>
+</div>
 
 <script type="application/json" id="chongqing-places" set:html={JSON.stringify(placeCollection)}></script>
 
@@ -1213,87 +1185,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     background: var(--paper);
   }
 
-  .map-intro {
-    width: min(var(--wrap), calc(100% - 48px));
-    margin-inline: auto;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: clamp(24px, 5vw, 72px);
-    align-items: end;
-    padding-block: clamp(24px, 4vw, 40px) clamp(22px, 3vw, 32px);
-  }
-
-  .map-eyebrow {
-    display: inline-block;
-    color: var(--terra);
-    font-size: 0.67rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .map-intro h1 {
-    max-width: 820px;
-    margin-top: 10px;
-    font-family: var(--serif);
-    font-size: clamp(2.4rem, 5.2vw, 5.3rem);
-    font-weight: 400;
-    letter-spacing: -0.05em;
-    line-height: 0.94;
-  }
-
-  .map-intro__copy > p {
-    max-width: 700px;
-    margin-top: 15px;
-    color: var(--muted);
-    font-size: clamp(0.82rem, 1.1vw, 0.95rem);
-    line-height: 1.55;
-  }
-
-  .map-intro__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 8px;
-    padding-bottom: 2px;
-  }
-
-  .map-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 42px;
-    padding: 10px 16px;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.025em;
-    text-decoration: none;
-    transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-  }
-
-  .map-cta--primary {
-    background: var(--ink);
-    color: var(--cream);
-  }
-
-  .map-cta--primary:hover {
-    background: var(--terra-dark);
-    border-color: var(--terra-dark);
-  }
-
-  .map-cta--secondary {
-    background: rgba(251, 247, 238, 0.72);
-    color: var(--ink);
-  }
-
-  .map-cta--secondary:hover {
-    background: rgba(210, 198, 166, 0.3);
-  }
-
-  .map-cta:focus-visible,
   .map-expand:focus-visible,
   .map-close:focus-visible,
   .map-views button:focus-visible {
@@ -2224,7 +2115,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   @keyframes map-spin { to { transform: rotate(360deg); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .map-cta,
     .map-views button,
     .map-preview,
     .map-canvas,
@@ -2233,56 +2123,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     }
   }
 
-  .map-hero__proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 18px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .map-hero__proof li {
-    padding: 5px 10px;
-    border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    background: rgba(251, 247, 238, 0.7);
-    color: var(--ink-soft);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-  }
-
-  .map-hero__proof li::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    margin-right: 6px;
-    border-radius: 50%;
-    background: var(--jade);
-    vertical-align: 0.08em;
-  }
-  @media (max-width: 900px) {
-    .map-intro {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .map-intro__actions { justify-content: flex-start; }
-  }
-
   @media (max-width: 760px) {
-    .map-intro {
-      width: calc(100% - 28px);
-      padding-block: 20px 18px;
-    }
-
-    .map-intro h1 { font-size: clamp(2.15rem, 10.5vw, 3.4rem); }
-    .map-intro__copy > p { margin-top: 11px; font-size: 0.82rem; }
-    .map-intro__actions { gap: 7px; }
-    .map-cta { min-height: 40px; padding: 9px 14px; font-size: 0.67rem; }
-
     .map-stage { height: clamp(480px, 60svh, 620px); }
     .map-views { top: 12px; left: 12px; }
     .map-views button { width: 34px; height: 34px; }
@@ -2375,8 +2216,6 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   }
 
   @media (max-width: 430px) {
-    .map-intro__actions { display: grid; grid-template-columns: 1fr; width: 100%; }
-    .map-cta { justify-content: space-between; }
     .map-key__body > span:nth-child(2) { display: none; }
   }
 </style>

@@ -43,9 +43,66 @@ const year = new Date().getFullYear();
       </div>
     </div>
 
+    <nav class="footer-popular" aria-label="Popular guides">
+      <span>Popular guides</span>
+      <div>
+        <a href="/guides/first-time-chongqing-guide/">First-time guide</a>
+        <a href="/attractions/hongyadong-night-crowds/">Hongyadong at night</a>
+        <a href="/guides/best-time-to-visit-chongqing/">Best time to visit</a>
+        <a href="/guides/where-to-stay-chongqing/">Where to stay</a>
+        <a href="/food/chongqing-hotpot-ordering/">Order hotpot</a>
+        <a href="/itineraries/chongqing-3-day-itinerary/">3-day itinerary</a>
+        <a href="/practical/chongqing-airport-to-city/">Airport to the city</a>
+        <a href="/practical/alipay-wechat-pay-foreigners/">Payments in China</a>
+      </div>
+    </nav>
+
     <div class="footer-bottom">
       <span>© {year} {site.name}. Independent travel publishing from Chongqing.</span>
       <span>Coordinates 29.5630° N, 106.5516° E</span>
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-popular {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px 28px;
+    margin-top: 48px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(251, 247, 238, 0.16);
+  }
+
+  .footer-popular > span {
+    color: var(--gold);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .footer-popular > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+
+  .footer-popular a {
+    color: rgba(251, 247, 238, 0.72);
+    font-size: 0.8rem;
+    text-decoration: none;
+  }
+
+  .footer-popular a:hover {
+    color: var(--cream);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  @media (max-width: 760px) {
+    .footer-popular {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

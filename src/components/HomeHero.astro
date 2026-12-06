@@ -1,0 +1,246 @@
+---
+---
+
+<section class="home-hero" aria-labelledby="home-hero-title">
+  <div class="wrap home-hero__grid">
+    <div class="home-hero__copy">
+      <span class="home-hero__eyebrow">Chongqing Field Guide · The mountain city, decoded</span>
+      <h1 id="home-hero-title">Discover Chongqing, the city built on mountains.</h1>
+      <p class="home-hero__lede">Plan your trip. Find your way. Experience the real Chongqing.</p>
+      <nav class="home-hero__actions" aria-label="Start planning">
+        <a class="home-hero__cta" href="/first-visit/">
+          Plan your first trip
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a class="home-hero__secondary" href="#start-here">Explore the city <span aria-hidden="true">↓</span></a>
+      </nav>
+      <ul class="home-hero__proof" aria-label="What this guide covers">
+        <li>First-time guide</li>
+        <li>Local tips</li>
+        <li>Interactive map</li>
+      </ul>
+    </div>
+
+    <figure class="home-hero__media">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/home-questions/explore-480.webp 480w, /images/home-questions/explore-960.webp 960w"
+          sizes="(max-width: 820px) 100vw, 46vw"
+        />
+        <img
+          src="/images/home-questions/explore-960.jpg"
+          alt="Hongyadong's stilted buildings glowing above the river in Chongqing at night"
+          width="960"
+          height="640"
+          fetchpriority="high"
+        />
+      </picture>
+      <figcaption>Hongyadong, after dark.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .home-hero {
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line-strong);
+    background:
+      radial-gradient(circle at 8% 12%, rgba(210, 166, 76, 0.18), transparent 24rem),
+      radial-gradient(circle at 88% 18%, rgba(39, 99, 84, 0.12), transparent 28rem),
+      var(--paper);
+  }
+
+  .home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(32px, 6vw, 84px);
+    align-items: center;
+    padding-block: clamp(46px, 7vw, 92px);
+  }
+
+  .home-hero__copy {
+    max-width: 640px;
+  }
+
+  .home-hero__eyebrow,
+  .home-kicker {
+    display: inline-block;
+    color: var(--terra);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .home-hero h1 {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-size: clamp(2.9rem, 6.2vw, 5.9rem);
+    font-weight: 400;
+    letter-spacing: -0.055em;
+    line-height: 0.92;
+    text-wrap: balance;
+  }
+
+  .home-hero__lede {
+    max-width: 480px;
+    margin-top: 22px;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.5;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+    margin-top: 32px;
+  }
+
+  .home-hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+  }
+
+  .home-hero__cta:hover {
+    transform: translateY(-2px);
+    background: var(--terra-dark);
+    border-color: var(--terra-dark);
+  }
+
+  .home-hero__secondary {
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 3px;
+  }
+
+  .home-hero__secondary:hover {
+    color: var(--terra);
+    border-color: var(--terra);
+  }
+
+  .home-hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 30px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    list-style: none;
+    text-transform: uppercase;
+  }
+
+  .home-hero__proof li {
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .home-hero__proof li::before {
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terra);
+    content: '';
+  }
+
+  .home-hero__media {
+    position: relative;
+    margin: 0;
+  }
+
+  .home-hero__media picture {
+    display: block;
+  }
+
+  .home-hero__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .home-hero__media::before {
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    z-index: -1;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    content: '';
+  }
+
+  .home-hero__media figcaption {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 820px) {
+    .home-hero__grid {
+      grid-template-columns: 1fr;
+      padding-block: 34px 44px;
+    }
+
+    .home-hero__copy {
+      max-width: 620px;
+    }
+
+    .home-hero__media img {
+      aspect-ratio: 3 / 2;
+    }
+
+    .home-hero__media::before {
+      inset: 12px -12px -12px 12px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .home-hero__grid {
+      padding-block: 28px 36px;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2.5rem, 12vw, 3.4rem);
+    }
+
+    .home-hero__media img {
+      aspect-ratio: 16 / 9;
+    }
+
+    .home-hero__actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .home-hero__proof {
+      margin-top: 18px;
+    }
+  }
+</style>
