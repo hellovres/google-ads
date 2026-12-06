@@ -8,3 +8,4 @@ Thumbs.db
 .ssh/
 *.pem
 *.key
+.tmp/
