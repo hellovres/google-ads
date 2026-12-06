@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-stay.svg"
 heroAlt: "Illustrated Chongqing neighborhoods and river crossings"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Easiest base"
     value: "Jiefangbei"

@@ -20,6 +20,13 @@ export type Place = {
   href?: string;
   linkLabel?: string;
   note: string;
+  travelTime?: string;
+  transport?: string;
+  bestTime?: string;
+  visitDuration?: string;
+  difficulty?: string;
+  nearby?: string;
+  route?: string;
   coordinateSource: string;
   coordinateReferenceSystem: 'WGS84';
   sourceUrl: string;

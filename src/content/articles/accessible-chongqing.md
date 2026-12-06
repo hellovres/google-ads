@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-metro.svg"
 heroAlt: "Illustrated Chongqing metro and accessible route planning"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Key issue"
     value: "Vertical access"

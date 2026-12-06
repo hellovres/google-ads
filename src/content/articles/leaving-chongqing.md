@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-airport.svg"
 heroAlt: "Illustrated airport and rail departure checklist for Chongqing"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Check first"
     value: "Airport or station"

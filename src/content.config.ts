@@ -7,6 +7,28 @@ const phraseSchema = z.object({
   meaning: z.string(),
 });
 
+const sourceSchema = z.object({
+  label: z.string(),
+  url: z.string().default(''),
+  type: z.enum(['official', 'operator', 'field', 'secondary']),
+  checkedAt: z.coerce.date(),
+  note: z.string().default(''),
+});
+
+const factCheckSchema = z.object({
+  fact: z.string(),
+  value: z.string(),
+  sourceUrl: z.string().default(''),
+  checkedAt: z.coerce.date(),
+  nextReview: z.coerce.date().optional(),
+});
+
+const nearbyPlaceSchema = z.object({
+  name: z.string(),
+  href: z.string().optional(),
+  note: z.string().default(''),
+});
+
 const articleSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -22,6 +44,18 @@ const articleSchema = z.object({
   photoSpots: z.array(z.object({ name: z.string(), note: z.string() })).default([]),
   faq: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
   keywords: z.array(z.string()).default([]),
+  verificationStatus: z.enum(['verified', 'updated', 'needs-review']).default('updated'),
+  verificationNote: z.string().default(''),
+  lastVerified: z.coerce.date().optional(),
+  reviewDue: z.coerce.date().optional(),
+  sources: z.array(sourceSchema).default([]),
+  factChecks: z.array(factCheckSchema).default([]),
+  gettingThere: z.array(z.string()).default([]),
+  visitDuration: z.string().default(''),
+  bestTime: z.string().default(''),
+  difficulty: z.string().default(''),
+  combineNearby: z.array(nearbyPlaceSchema).default([]),
+  commonMistakes: z.array(z.string()).default([]),
 });
 
 const articles = defineCollection({

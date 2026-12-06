@@ -8,6 +8,7 @@ readingTime: 6
 heroImage: "/images/art-breakfast.svg"
 heroAlt: "Illustrated Chongqing breakfast table with noodles, soy milk and fried dough"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Breakfast"
     value: "07:00–09:30"

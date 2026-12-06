@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-itineraries.svg"
 heroAlt: "Illustrated Chongqing routes showing one, three and five-day travel options"
 featured: true
+verificationStatus: updated
 quickFacts:
   - label: "Minimum"
     value: "2 nights"

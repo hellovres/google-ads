@@ -8,7 +8,8 @@
     "fetch:districts": "node scripts/fetch-district-boundaries.ts",
     "build:map": "node scripts/build-map-assets.ts",
     "build": "npm run build:map && astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:links": "node scripts/check-internal-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
@@ -21,6 +22,7 @@
     "@turf/bbox": "^7.4.0",
     "@turf/boolean-point-in-polygon": "^7.4.0",
     "@turf/mask": "^7.4.0",
-    "@types/geojson": "^7946.0.16"
+    "@types/geojson": "^7946.0.16",
+    "js-yaml": "^4.3.2"
   }
 }

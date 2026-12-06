@@ -8,6 +8,7 @@ readingTime: 9
 heroImage: "/images/art-five-day.svg"
 heroAlt: "Illustrated five-day route across Chongqing and a day trip"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best for"
     value: "Slow travel"

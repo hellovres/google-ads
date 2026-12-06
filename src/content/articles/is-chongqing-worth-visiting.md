@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-hongyadong.svg"
 heroAlt: "Illustrated Hongyadong stilt houses glowing above the river at night"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best for"
     value: "Urban drama"

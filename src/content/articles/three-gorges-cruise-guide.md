@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-cruise.svg"
 heroAlt: "Illustrated cruise boat between steep Three Gorges cliffs"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Route"
     value: "Chongqing to Yichang"

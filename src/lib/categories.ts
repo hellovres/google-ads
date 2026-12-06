@@ -65,9 +65,9 @@ export const categories: Record<CategorySlug, Category> = {
     shortName: 'Food',
     eyebrow: 'Order with confidence',
     description:
-      'Hotpot without panic, spice levels that mean something, where to find good xiaomian and how to read a Chongqing street-food stall.',
+      'Hotpot without panic, fifteen dishes worth planning around, spice levels that mean something, and practical vegetarian and allergy guides.',
     intro:
-      'The best food in Chongqing is built for people who know what to order. Use these guides to control the heat, understand the menu and find the right meal at the right hour.',
+      'The best food in Chongqing is built for people who know what to order. Use these guides to control the heat, understand the menu, handle dietary needs and find the right meal at the right hour.',
     art: '/images/art-food.svg',
     color: '#b23a2b',
     phrases: [

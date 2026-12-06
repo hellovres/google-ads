@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-compare.svg"
 heroAlt: "Split illustration comparing Chongqing's mountain skyline with a Chengdu teahouse"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Chongqing"
     value: "Vertical + intense"

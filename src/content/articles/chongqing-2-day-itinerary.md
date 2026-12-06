@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-itineraries.svg"
 heroAlt: "Illustrated two-day route across central Chongqing"
 featured: true
+verificationStatus: updated
 quickFacts:
   - label: "Best for"
     value: "Weekends"

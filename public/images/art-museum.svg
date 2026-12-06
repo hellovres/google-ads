@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-label="Stylised Chongqing museum facade beside the river with an ancient bronze artifact">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset="0.6" stop-color="#f0e6d2"/><stop offset="1" stop-color="#e2d1b0"/></linearGradient>
+  <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#276354"/><stop offset="0.6" stop-color="#315b78"/><stop offset="1" stop-color="#15231d"/></linearGradient>
+  <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2a64c"/><stop offset="1" stop-color="#cf4d2f"/></linearGradient>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="0.07"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+</defs>
+  <rect width="800" height="560" fill="url(#sky)"/>
+  <circle cx="660" cy="105" r="64" fill="url(#sun)" opacity="0.9"/>
+  <path d="M0 388c96-51 181-50 258-9 81 43 147 38 223-8 68-41 145-43 219-2 38 21 72 23 100 11v180H0Z" fill="#276354" opacity="0.22"/>
+  <path d="M0 430h800v130H0Z" fill="url(#river)" opacity="0.9"/>
+  <path d="M0 430c89-21 180-22 270-3 98 21 189 17 281-8 89-24 166-22 249 5v49H0Z" fill="#fbf7ee" opacity="0.22"/>
+  <rect x="175" y="147" width="450" height="293" rx="2" fill="#f0e6d2" stroke="#15231d" stroke-width="2"/>
+  <rect x="191" y="165" width="418" height="42" fill="#d2a64c" opacity="0.45"/>
+  <path d="M155 147h490l-42-36H197Z" fill="#cf4d2f"/>
+  <path d="M180 111h440l-30-25H210Z" fill="#fbf7ee" stroke="#15231d" stroke-width="2"/>
+  <g fill="#263b32">
+    <rect x="208" y="224" width="28" height="180"/><rect x="278" y="224" width="28" height="180"/><rect x="348" y="224" width="28" height="180"/><rect x="418" y="224" width="28" height="180"/><rect x="488" y="224" width="28" height="180"/><rect x="558" y="224" width="28" height="180"/>
+  </g>
+  <g fill="none" stroke="#fbf7ee" stroke-width="1.5" opacity="0.45">
+    <path d="M214 246h16M214 272h16M214 298h16M284 246h16M284 272h16M284 298h16M354 246h16M354 272h16M354 298h16M424 246h16M424 272h16M424 298h16M494 246h16M494 272h16M494 298h16M564 246h16M564 272h16M564 298h16"/>
+  </g>
+  <rect x="208" y="404" width="378" height="36" fill="#e2d1b0" stroke="#15231d" stroke-width="2"/>
+  <path d="M188 404h418" stroke="#15231d" stroke-width="3"/>
+  <g transform="translate(625 276)">
+    <circle cx="64" cy="64" r="54" fill="#cf4d2f" opacity="0.16" stroke="#b23a2b" stroke-width="2"/>
+    <path d="M64 24c-18 0-31 13-31 31v18h62V55c0-18-13-31-31-31Z" fill="#d2a64c" stroke="#15231d" stroke-width="2"/>
+    <path d="M38 73h52v13H38ZM45 91h38l-5 18H50Z" fill="#d2a64c" stroke="#15231d" stroke-width="2"/>
+    <path d="M52 49c4-4 9-4 13 0M70 49c4-4 9-4 13 0M60 63h11" fill="none" stroke="#15231d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M31 73 18 55M97 73l13-18" stroke="#15231d" stroke-width="2"/>
+  </g>
+  <path d="M80 451c47-18 94-18 141 0M600 462c43-15 86-15 129 0" fill="none" stroke="#fbf7ee" stroke-width="2" opacity="0.45"/>
+  <text x="48" y="78" fill="#15231d" font-family="Georgia,serif" font-size="22" font-style="italic">river, city, memory</text>
+  <g filter="url(#grain)" opacity="0.38"><rect width="800" height="560" fill="#fbf7ee"/></g>
+</svg>

@@ -8,6 +8,7 @@ readingTime: 6
 heroImage: "/images/art-attractions.svg"
 heroAlt: "Illustrated rainy-day route through Chongqing"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best plan"
     value: "Food + museum"

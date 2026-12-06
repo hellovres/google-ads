@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-stay.svg"
 heroAlt: "Hotel room window overlooking the Chongqing river and skyline"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "First trip"
     value: "Jiefangbei"

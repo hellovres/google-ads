@@ -9,7 +9,7 @@ export const GET: APIRoute = async () => {
     {
       title: 'Places Across Chongqing',
       description:
-        'Browse all 17 mapped landmarks, heritage districts and day trips across Chongqing.',
+        `Browse all ${places.length} mapped landmarks, heritage districts and day trips across Chongqing.`,
       categoryName: 'Places',
       url: '/places/',
       keywords: ['Chongqing places', ...places.flatMap((place) => [place.name, place.zh, place.area])],

@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-practical.svg"
 heroAlt: "Illustrated travel budget notes for a Chongqing trip"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Budget day"
     value: "CNY 350–500"

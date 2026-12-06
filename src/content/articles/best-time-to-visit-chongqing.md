@@ -8,6 +8,7 @@ readingTime: 9
 heroImage: "/images/art-guides.svg"
 heroAlt: "Illustrated Chongqing hills and river through seasonal weather"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best walking"
     value: "Mar–May"

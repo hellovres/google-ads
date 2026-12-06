@@ -8,6 +8,7 @@ readingTime: 10
 heroImage: "/images/art-itineraries.svg"
 heroAlt: "Illustrated route map connecting three days of Chongqing stops"
 featured: true
+verificationStatus: updated
 quickFacts:
   - label: "Best for"
     value: "First visits"

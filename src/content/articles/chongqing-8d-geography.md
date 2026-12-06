@@ -8,6 +8,7 @@ readingTime: 8
 heroImage: "/images/art-guides.svg"
 heroAlt: "Layered illustrated map of a mountain city with stacked streets and metro lines"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Core idea"
     value: "Think in layers"

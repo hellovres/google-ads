@@ -7,6 +7,7 @@ import ArticleLocationMap from '../components/ArticleLocationMap.astro';
 import { places } from '../data/chongqing-places';
 import { getCategoryFor, getRelatedArticles, articlePath, type ArticleEntry } from '../lib/articles';
 import { formatDate, site } from '../lib/site';
+import { getVerificationBadge } from '../lib/verification';
 
 interface Props {
   article: ArticleEntry;
@@ -22,6 +23,23 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 const phrases = article.data.phrases ?? category.phrases;
 const published = article.data.pubDate;
 const modified = article.data.updatedDate ?? article.data.pubDate;
+
+const verification = getVerificationBadge({
+  status: article.data.verificationStatus,
+  lastVerified: article.data.lastVerified,
+  updatedDate: modified,
+  note: article.data.verificationNote,
+});
+
+const hasFieldGuide =
+  article.data.gettingThere.length > 0 ||
+  Boolean(article.data.visitDuration) ||
+  Boolean(article.data.bestTime) ||
+  Boolean(article.data.difficulty) ||
+  article.data.combineNearby.length > 0 ||
+  article.data.commonMistakes.length > 0;
+
+const hasVerificationRecord = article.data.sources.length > 0 || article.data.factChecks.length > 0;
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -84,7 +102,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
         <p class="article-deck">{article.data.description}</p>
         <div class="article-meta">
           <span class="category-pill">{category.name}</span>
-          <span>Updated {formatDate(modified)}</span>
+          <span class={`verification-badge ${verification.className}`} title={verification.title}>{verification.label}</span>
           <span>{article.data.readingTime} min read</span>
           <span>Field guide</span>
         </div>
@@ -120,6 +138,68 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
               </div>
             ))}
           </dl>
+        )}
+
+        {hasFieldGuide && (
+          <section class="field-guide" aria-labelledby="field-guide-title">
+            <div class="field-guide__head">
+              <span class="eyebrow">Field guide</span>
+              <h2 id="field-guide-title">What to know before you go</h2>
+            </div>
+            <div class="field-guide__grid">
+              {article.data.gettingThere.length > 0 && (
+                <div class="field-guide__cell field-guide__cell--wide">
+                  <span>How to get there</span>
+                  <ul>
+                    {article.data.gettingThere.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              )}
+              {article.data.visitDuration && (
+                <div class="field-guide__cell">
+                  <span>Time needed</span>
+                  <strong>{article.data.visitDuration}</strong>
+                </div>
+              )}
+              {article.data.bestTime && (
+                <div class="field-guide__cell">
+                  <span>Best time</span>
+                  <strong>{article.data.bestTime}</strong>
+                </div>
+              )}
+              {article.data.difficulty && (
+                <div class="field-guide__cell">
+                  <span>Difficulty</span>
+                  <strong>{article.data.difficulty}</strong>
+                </div>
+              )}
+            </div>
+            {(article.data.combineNearby.length > 0 || article.data.commonMistakes.length > 0) && (
+              <div class="field-guide__columns">
+                {article.data.combineNearby.length > 0 && (
+                  <div>
+                    <h3>Combine nearby</h3>
+                    <ul>
+                      {article.data.combineNearby.map((place) => (
+                        <li>
+                          {place.href ? <a href={place.href}>{place.name}</a> : <strong>{place.name}</strong>}
+                          {place.note && <span>{place.note}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {article.data.commonMistakes.length > 0 && (
+                  <div>
+                    <h3>Common mistakes</h3>
+                    <ul>
+                      {article.data.commonMistakes.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+          </section>
         )}
 
         {toc.length > 0 && (
@@ -178,6 +258,46 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
                 </details>
               ))}
             </div>
+          </section>
+        )}
+
+        {hasVerificationRecord && (
+          <section class="verification-record" id="verification" aria-labelledby="verification-title">
+            <div class="verification-record__head">
+              <span class="eyebrow">Verification</span>
+              <h2 id="verification-title">What we checked</h2>
+              <p>{verification.label}{article.data.reviewDue ? ` · next review ${formatDate(article.data.reviewDue)}` : ''}</p>
+            </div>
+            {article.data.sources.length > 0 && (
+              <div class="verification-record__group">
+                <h3>Sources</h3>
+                <ul class="source-list">
+                  {article.data.sources.map((source) => (
+                    <li>
+                      <strong>{source.label}</strong>
+                      <span>{source.type} · checked {formatDate(source.checkedAt)}</span>
+                      {source.note && <p>{source.note}</p>}
+                      {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {article.data.factChecks.length > 0 && (
+              <div class="verification-record__group">
+                <h3>Fact checks</h3>
+                <ul class="fact-list">
+                  {article.data.factChecks.map((check) => (
+                    <li>
+                      <strong>{check.fact}</strong>
+                      <span>{check.value}</span>
+                      <small>Checked {formatDate(check.checkedAt)}{check.nextReview ? ` · next ${formatDate(check.nextReview)}` : ''}</small>
+                      {check.sourceUrl && <a href={check.sourceUrl} target="_blank" rel="noopener noreferrer">Source ↗</a>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         )}
       </div>

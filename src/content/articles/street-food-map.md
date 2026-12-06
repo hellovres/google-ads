@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-streetfood.svg"
 heroAlt: "Illustrated skewers at a Chongqing night food stall"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best time"
     value: "After 18:00"

@@ -8,6 +8,7 @@ readingTime: 9
 heroImage: "/images/art-food.svg"
 heroAlt: "Illustrated bubbling Chongqing hotpot with chili and steam"
 featured: true
+verificationStatus: updated
 quickFacts:
   - label: "Cost"
     value: "CNY 80–150 pp"

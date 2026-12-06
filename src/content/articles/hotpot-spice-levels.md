@@ -8,6 +8,7 @@ readingTime: 6
 heroImage: "/images/art-spice.svg"
 heroAlt: "Three hotpot bowls with one, two and three chili heat levels"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Mild"
     value: "Still warm"

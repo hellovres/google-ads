@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-phrases.svg"
 heroAlt: "Illustrated Mandarin phrase bubbles with pinyin"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Level"
     value: "Beginner"

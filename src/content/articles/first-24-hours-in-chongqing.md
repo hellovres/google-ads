@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-one-day.svg"
 heroAlt: "Illustrated first-day route through central Chongqing"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Base"
     value: "Jiefangbei"

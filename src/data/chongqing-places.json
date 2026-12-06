@@ -7,7 +7,17 @@
     "kind": "city",
     "href": "/attractions/hongyadong-night-crowds/",
     "note": "Riverside lights and layered night views.",
-    "coordinates": [106.575415, 29.5649183],
+    "travelTime": "10–15 min walk from Jiefangbei",
+    "transport": "Metro Line 2 to Linjiangmen, then follow signs to the Jialing River waterfront.",
+    "bestTime": "Sunset through blue hour on a weekday; use Qiansimen Bridge for the lights.",
+    "visitDuration": "60–90 min including the bridge and a short walk through the complex.",
+    "difficulty": "Moderate. Crowds, stairs between levels and slippery riverside paving after rain.",
+    "nearby": "Qiansimen Bridge; Jiefangbei; Chaotianmen",
+    "route": "Jiefangbei → Qiansimen Bridge → Hongyadong waterfront → dinner nearby",
+    "coordinates": [
+      106.575415,
+      29.5649183
+    ],
     "coordinateSource": "OpenStreetMap entrance node 11727734309",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/11727734309",
@@ -15,7 +25,10 @@
     "locationPrecision": "entrance",
     "accuracyMeters": 25,
     "precisionNote": "Verified pedestrian entrance. The traditional viewpoint is on the Jialing River side.",
-    "referenceCoordinates": [106.575296, 29.565073],
+    "referenceCoordinates": [
+      106.575296,
+      29.565073
+    ],
     "maxReferenceDistanceMeters": 120,
     "linkLabel": "Hongyadong night-view guide"
   },
@@ -27,7 +40,17 @@
     "kind": "city",
     "href": "/attractions/liziba-monorail-viewpoints/",
     "note": "The monorail that disappears into a building.",
-    "coordinates": [106.5339223, 29.5556616],
+    "travelTime": "15–20 min by Metro Line 2 from Linjiangmen",
+    "transport": "Metro Line 2 to Liziba; use the street-level viewing area north of the station.",
+    "bestTime": "Daylight; avoid weekday commuter peaks if you want space at the railing.",
+    "visitDuration": "30–45 min.",
+    "difficulty": "Easy. Station stairs, lifts and a short street walk; the platform is not a viewing deck.",
+    "nearby": "Eling Park; Jialing River waterfront; Ciqikou",
+    "route": "Liziba viewing area → Metro Line 2 to Eling → Eling Park",
+    "coordinates": [
+      106.5339223,
+      29.5556616
+    ],
     "coordinateSource": "OpenStreetMap Liziba station node 9351362643",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/9351362643",
@@ -35,7 +58,10 @@
     "locationPrecision": "station",
     "accuracyMeters": 20,
     "precisionNote": "Pin marks Liziba monorail station. The street-level viewing platform is about 150 m north.",
-    "referenceCoordinates": [106.53382, 29.55555],
+    "referenceCoordinates": [
+      106.53382,
+      29.55555
+    ],
     "maxReferenceDistanceMeters": 30,
     "linkLabel": "Liziba viewpoint guide"
   },
@@ -47,7 +73,17 @@
     "kind": "city",
     "href": "/attractions/ciqikou-vs-longmenhao/",
     "note": "Old lanes, teahouses and early-morning streets.",
-    "coordinates": [106.4462266, 29.5829555],
+    "travelTime": "25–35 min by Metro Line 1 from Xiaoshizi",
+    "transport": "Metro Line 1 to Ciqikou; follow signs to the old-town gate.",
+    "bestTime": "08:30–10:30 before tour groups; weekdays over weekends.",
+    "visitDuration": "1.5–2.5 hours.",
+    "difficulty": "Easy to moderate. Crowds, uneven paving and some side-lane stairs.",
+    "nearby": "Longmenhao; Shapingba; Jialing River",
+    "route": "Ciqikou main lane → side lanes → teahouse → Longmenhao if time allows",
+    "coordinates": [
+      106.4462266,
+      29.5829555
+    ],
     "coordinateSource": "OpenStreetMap Ciqikou Ancient Town area 1242282393",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/1242282393",
@@ -55,7 +91,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 180,
     "precisionNote": "Area center for the historic district, not a single gate. Use the nearest gate for pickup or navigation.",
-    "referenceCoordinates": [106.4462266, 29.5829555],
+    "referenceCoordinates": [
+      106.4462266,
+      29.5829555
+    ],
     "maxReferenceDistanceMeters": 5,
     "linkLabel": "Ciqikou old-street guide"
   },
@@ -67,7 +106,17 @@
     "kind": "city",
     "href": "/attractions/kuixinglou-22-story-drop/",
     "note": "A dramatic look at the vertical city.",
-    "coordinates": [106.5698261, 29.5631255],
+    "travelTime": "10–15 min walk from Jiefangbei",
+    "transport": "Walk via Minzu Road and Linjiang Road; use the Datang Plaza map pin rather than a street-level address.",
+    "bestTime": "Late afternoon for daylight and blue hour; the drop is hard to read after full dark.",
+    "visitDuration": "30–45 min.",
+    "difficulty": "Easy. A short city walk, but the drop is a real edge: stay behind barriers.",
+    "nearby": "Jiefangbei; Hongyadong; Shibati",
+    "route": "Jiefangbei → Kuixinglou plaza → Linjiang Road → Hongyadong",
+    "coordinates": [
+      106.5698261,
+      29.5631255
+    ],
     "coordinateSource": "OpenStreetMap Datang Plaza / Kuixinglou 20594996",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/relation/20594996",
@@ -75,7 +124,10 @@
     "locationPrecision": "site",
     "accuracyMeters": 40,
     "precisionNote": "Pin marks the Datang Plaza / Kuixinglou entrance area, not the tower deck.",
-    "referenceCoordinates": [106.5698261, 29.5631255],
+    "referenceCoordinates": [
+      106.5698261,
+      29.5631255
+    ],
     "maxReferenceDistanceMeters": 5,
     "linkLabel": "Kuixinglou vertical-city guide"
   },
@@ -87,7 +139,17 @@
     "kind": "city",
     "href": "/attractions/yangtze-river-cableway-queue/",
     "note": "Cross the Yangtze above the river traffic.",
-    "coordinates": [106.5791173, 29.5605806],
+    "travelTime": "15–20 min walk from Jiefangbei to the north station",
+    "transport": "Metro Line 1 or 2 to Xiaoshizi for the north station; Line 6 to Shangxinjie for the south side.",
+    "bestTime": "First hour after opening or after 19:30; check the last crossing before queuing.",
+    "visitDuration": "45–90 min including the queue; the crossing itself is about 5 min.",
+    "difficulty": "Moderate. Queues, a moving cabin and stairs at the stations.",
+    "nearby": "Shibati; Longmenhao; Nanbin Road",
+    "route": "North station → cableway crossing → Longmenhao → Nanbin Road walk",
+    "coordinates": [
+      106.5791173,
+      29.5605806
+    ],
     "coordinateSource": "OpenStreetMap cableway north station endpoint 1499802147",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/1499802147",
@@ -95,7 +157,10 @@
     "locationPrecision": "station",
     "accuracyMeters": 25,
     "precisionNote": "Pin marks the Yuzhong-side station used by most first-time visitors.",
-    "referenceCoordinates": [106.5791173, 29.5605806],
+    "referenceCoordinates": [
+      106.5791173,
+      29.5605806
+    ],
     "maxReferenceDistanceMeters": 5,
     "linkLabel": "Yangtze cableway guide"
   },
@@ -107,7 +172,17 @@
     "kind": "city",
     "href": "/attractions/shibati-mountain-trails/",
     "note": "Stone stairs and old hillside lanes.",
-    "coordinates": [106.5688943, 29.5540472],
+    "travelTime": "10–15 min walk from Jiefangbei",
+    "transport": "Metro Line 1 or 2 to Jiaochangkou, then walk to the Jiefang West Road entrances.",
+    "bestTime": "Morning or late afternoon; avoid midday heat and wet stone steps.",
+    "visitDuration": "1–1.5 hours for Shibati; 2 hours for the extended mountain-city walk.",
+    "difficulty": "Moderate to strenuous. Continuous stairs, uneven surfaces and few shortcuts.",
+    "nearby": "Jiefangbei; Kuixinglou; Yangtze River Cableway",
+    "route": "Shibati upper entrance → stone steps → lower lanes → Jiaochangkou",
+    "coordinates": [
+      106.5688943,
+      29.5540472
+    ],
     "coordinateSource": "OpenStreetMap Shibati pedestrian street 312090247",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/312090247",
@@ -115,7 +190,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 100,
     "precisionNote": "Area center inside the heritage district. Several stair entrances connect from Jiefang West Road.",
-    "referenceCoordinates": [106.5688943, 29.5540472],
+    "referenceCoordinates": [
+      106.5688943,
+      29.5540472
+    ],
     "maxReferenceDistanceMeters": 5,
     "linkLabel": "Shibati walking guide"
   },
@@ -127,7 +205,17 @@
     "kind": "city",
     "href": "/attractions/eling-park-nanbin-road/",
     "note": "A calm city panorama above the rivers.",
-    "coordinates": [106.5317793, 29.5523283],
+    "travelTime": "15–20 min by taxi from Jiefangbei; 25–35 min by metro and walk",
+    "transport": "Metro Line 1 to Eling, then an uphill walk; a taxi to the gate is easier in heat.",
+    "bestTime": "Late afternoon on a clear day; stay for sunset from the ridge.",
+    "visitDuration": "60–90 min.",
+    "difficulty": "Moderate. Park slopes, stairs and a long uphill approach from the metro.",
+    "nearby": "Liziba; Jialing River; Eling restaurant street",
+    "route": "Eling metro → uphill gate → ridge viewpoint → Liziba",
+    "coordinates": [
+      106.5317793,
+      29.5523283
+    ],
     "coordinateSource": "OpenStreetMap Eling Park multipolygon 20086809",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/relation/20086809",
@@ -135,7 +223,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 120,
     "precisionNote": "Park center reference. Enter through the marked gates on Elingzheng Street.",
-    "referenceCoordinates": [106.5317793, 29.5523283],
+    "referenceCoordinates": [
+      106.5317793,
+      29.5523283
+    ],
     "maxReferenceDistanceMeters": 5,
     "linkLabel": "Eling Park viewpoint guide"
   },
@@ -145,9 +236,19 @@
     "zh": "解放碑",
     "area": "Central Chongqing",
     "kind": "city",
-    "href": "/guides/where-to-stay-chongqing/",
-    "note": "A central base for food, hotels and first walks.",
-    "coordinates": [106.5733611, 29.5601667],
+    "href": "/guides/jiefangbei-guide/",
+    "note": "The central monument, food streets and best first base.",
+    "travelTime": "Central base; most central sights are 10–35 min away on foot or by metro.",
+    "transport": "Metro Line 1 or 2 to Jiaochangkou, or Line 2 to Linjiangmen.",
+    "bestTime": "Morning for orientation; evening for lights but expect crowds.",
+    "visitDuration": "45–90 min for the monument, streets and a meal.",
+    "difficulty": "Easy. Pedestrian district with steps and slopes at the edges.",
+    "nearby": "Hongyadong; Kuixinglou; Shibati",
+    "route": "Jiaochangkou → Jiefangbei monument → Minzu Road → Hongyadong",
+    "coordinates": [
+      106.5733611,
+      29.5601667
+    ],
     "coordinateSource": "Wikipedia/Wikidata coordinate for the People's Liberation Monument",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://zh.wikipedia.org/wiki/%E6%8A%97%E6%88%98%E8%83%9C%E5%88%A9%E7%BA%AA%E5%8A%9F%E7%A2%91%E6%9A%A8%E4%BA%BA%E6%B0%91%E8%A7%A3%E6%94%BE%E7%BA%AA%E5%BF%B5%E7%A2%91",
@@ -155,9 +256,45 @@
     "locationPrecision": "monument",
     "accuracyMeters": 20,
     "precisionNote": "Pin marks the monument at the center of the pedestrian district.",
-    "referenceCoordinates": [106.57337, 29.56011],
+    "referenceCoordinates": [
+      106.57337,
+      29.56011
+    ],
     "maxReferenceDistanceMeters": 20,
-    "linkLabel": "Where to stay near Jiefangbei"
+    "linkLabel": "Jiefangbei guide"
+  },
+  {
+    "id": "three-gorges-museum",
+    "name": "Three Gorges Museum",
+    "zh": "重庆中国三峡博物馆",
+    "area": "Central Chongqing",
+    "kind": "city",
+    "href": "/attractions/three-gorges-museum-guide/",
+    "linkLabel": "Three Gorges Museum visitor guide",
+    "note": "Free city history and Three Gorges context beside the Great Hall.",
+    "travelTime": "10–15 min by taxi from Jiefangbei; 20–30 min by metro and walk",
+    "transport": "Metro Line 2 to Zengjiayan or Line 3 to Niujiaotuo; follow Great Hall signs.",
+    "bestTime": "Weekday 09:00–10:30; closed Monday except statutory holidays.",
+    "visitDuration": "2–3 hours; 90 minutes for a highlights-only visit.",
+    "difficulty": "Easy to moderate. Indoor route, security checks and crowded galleries.",
+    "nearby": "Great Hall of the People; Eling Park; Liziba",
+    "route": "Zengjiayan → museum → People's Square → Metro Line 2 to Liziba",
+    "coordinates": [
+      106.5465582,
+      29.5648943
+    ],
+    "coordinateSource": "OpenStreetMap museum way 230584222",
+    "coordinateReferenceSystem": "WGS84",
+    "sourceUrl": "https://www.openstreetmap.org/way/230584222",
+    "verifiedAt": "2026-12-06",
+    "locationPrecision": "site",
+    "accuracyMeters": 40,
+    "precisionNote": "Pin marks the museum building on Renmin Road, not a specific security entrance.",
+    "referenceCoordinates": [
+      106.5465582,
+      29.5648943
+    ],
+    "maxReferenceDistanceMeters": 5
   },
   {
     "id": "wulong",
@@ -165,8 +302,13 @@
     "zh": "武隆喀斯特",
     "area": "Wulong District",
     "kind": "region",
+    "href": "/itineraries/wulong-day-trip/",
+    "linkLabel": "Wulong Karst day-trip guide",
     "note": "Limestone bridges and gorge landscapes east of the city.",
-    "coordinates": [107.7639422, 29.4203599],
+    "coordinates": [
+      107.7639422,
+      29.4203599
+    ],
     "coordinateSource": "OpenStreetMap Wulong Karst visitor center 997094425",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/997094425",
@@ -174,7 +316,10 @@
     "locationPrecision": "visitor-center",
     "accuracyMeters": 25,
     "precisionNote": "Pin marks the Wulong Karst visitor center, not the three separate karst sites.",
-    "referenceCoordinates": [107.7639422, 29.4203599],
+    "referenceCoordinates": [
+      107.7639422,
+      29.4203599
+    ],
     "maxReferenceDistanceMeters": 5
   },
   {
@@ -183,8 +328,13 @@
     "zh": "大足石刻",
     "area": "Dazu District",
     "kind": "region",
+    "href": "/itineraries/dazu-rock-carvings-day-trip/",
+    "linkLabel": "Dazu Rock Carvings visitor guide",
     "note": "A major Buddhist sculpture site west of Chongqing.",
-    "coordinates": [105.7849, 29.7496],
+    "coordinates": [
+      105.7849,
+      29.7496
+    ],
     "coordinateSource": "GMap scenic-area coordinate converted to WGS84",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://gmap.net/scenic/dazushike",
@@ -192,7 +342,10 @@
     "locationPrecision": "visitor-center",
     "accuracyMeters": 60,
     "precisionNote": "Representative Baodingshan entrance area. The UNESCO property includes several separate carving clusters.",
-    "referenceCoordinates": [105.78094, 29.7512],
+    "referenceCoordinates": [
+      105.78094,
+      29.7512
+    ],
     "maxReferenceDistanceMeters": 650
   },
   {
@@ -202,7 +355,10 @@
     "area": "Nanchuan District",
     "kind": "region",
     "note": "Highland forest, cliffs and winter landscapes.",
-    "coordinates": [107.1926863, 29.0344318],
+    "coordinates": [
+      107.1926863,
+      29.0344318
+    ],
     "coordinateSource": "OpenStreetMap Mount Jinfo summit node 3929901978",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/3929901978",
@@ -210,7 +366,10 @@
     "locationPrecision": "summit",
     "accuracyMeters": 25,
     "precisionNote": "Pin marks the summit reference, not a ticket gate or cable-car station.",
-    "referenceCoordinates": [107.1926863, 29.0344318],
+    "referenceCoordinates": [
+      107.1926863,
+      29.0344318
+    ],
     "maxReferenceDistanceMeters": 5
   },
   {
@@ -220,7 +379,10 @@
     "area": "Jiangjin District",
     "kind": "region",
     "note": "Waterfalls and forest trails in the city’s southwest.",
-    "coordinates": [106.405, 28.6535],
+    "coordinates": [
+      106.405,
+      28.6535
+    ],
     "coordinateSource": "Wikidata Q7517768 coordinate",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.wikidata.org/wiki/Q7517768",
@@ -228,7 +390,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 1200,
     "precisionNote": "Broad area center. Trailheads, waterfalls and gates are spread across the mountain.",
-    "referenceCoordinates": [106.405, 28.6535],
+    "referenceCoordinates": [
+      106.405,
+      28.6535
+    ],
     "maxReferenceDistanceMeters": 5
   },
   {
@@ -238,7 +403,10 @@
     "area": "Hechuan District",
     "kind": "region",
     "note": "A hilltop fortress with a long military history.",
-    "coordinates": [106.3121578, 30.0070212],
+    "coordinates": [
+      106.3121578,
+      30.0070212
+    ],
     "coordinateSource": "OpenStreetMap Diaoyu Fortress museum 1583881648",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/1583881648",
@@ -246,7 +414,10 @@
     "locationPrecision": "visitor-center",
     "accuracyMeters": 30,
     "precisionNote": "Pin marks the museum / visitor area inside the fortress site.",
-    "referenceCoordinates": [106.3121578, 30.0070212],
+    "referenceCoordinates": [
+      106.3121578,
+      30.0070212
+    ],
     "maxReferenceDistanceMeters": 5
   },
   {
@@ -256,7 +427,10 @@
     "area": "Fengjie County",
     "kind": "region",
     "note": "A Three Gorges landmark east of Chongqing.",
-    "coordinates": [109.5704942, 31.0434098],
+    "coordinates": [
+      109.5704942,
+      31.0434098
+    ],
     "coordinateSource": "OpenStreetMap Baidi City attraction node 2411108613",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/2411108613",
@@ -264,7 +438,10 @@
     "locationPrecision": "entrance",
     "accuracyMeters": 30,
     "precisionNote": "Pin marks the attraction locality rather than the county center.",
-    "referenceCoordinates": [109.5705414, 31.04349],
+    "referenceCoordinates": [
+      109.5705414,
+      31.04349
+    ],
     "maxReferenceDistanceMeters": 20
   },
   {
@@ -274,7 +451,10 @@
     "area": "Youyang County",
     "kind": "region",
     "note": "A river town beside the Wujiang Gorge.",
-    "coordinates": [108.35156, 28.9299234],
+    "coordinates": [
+      108.35156,
+      28.9299234
+    ],
     "coordinateSource": "OpenStreetMap Gongtan locality node 2886574248",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/2886574248",
@@ -282,7 +462,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 1200,
     "precisionNote": "Regional center reference. Confirm the riverside old-town gate locally before navigating.",
-    "referenceCoordinates": [108.35156, 28.9299234],
+    "referenceCoordinates": [
+      108.35156,
+      28.9299234
+    ],
     "maxReferenceDistanceMeters": 5
   },
   {
@@ -291,8 +474,13 @@
     "zh": "涪陵816工程",
     "area": "Fuling District",
     "kind": "region",
+    "href": "/itineraries/fuling-816-day-trip/",
+    "linkLabel": "Fuling 816 visitor guide",
     "note": "A subterranean Cold War era engineering site.",
-    "coordinates": [107.5074325, 29.5567298],
+    "coordinates": [
+      107.5074325,
+      29.5567298
+    ],
     "coordinateSource": "OpenStreetMap 816 underground plant attraction 9670908998",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/node/9670908998",
@@ -300,7 +488,10 @@
     "locationPrecision": "entrance",
     "accuracyMeters": 25,
     "precisionNote": "Pin marks the attraction entrance area rather than the Fuling city center.",
-    "referenceCoordinates": [107.507, 29.5569],
+    "referenceCoordinates": [
+      107.507,
+      29.5569
+    ],
     "maxReferenceDistanceMeters": 60
   },
   {
@@ -310,7 +501,10 @@
     "area": "Wushan County",
     "kind": "region",
     "note": "River cliffs and narrow gorges at the eastern edge.",
-    "coordinates": [109.8949799, 31.2348757],
+    "coordinates": [
+      109.8949799,
+      31.2348757
+    ],
     "coordinateSource": "OpenStreetMap Small Three Gorges nature reserve 1199745894",
     "coordinateReferenceSystem": "WGS84",
     "sourceUrl": "https://www.openstreetmap.org/way/1199745894",
@@ -318,7 +512,10 @@
     "locationPrecision": "area-center",
     "accuracyMeters": 1200,
     "precisionNote": "Area center for the river gorge landscape. Boat departure points are separate.",
-    "referenceCoordinates": [109.8949799, 31.2348757],
+    "referenceCoordinates": [
+      109.8949799,
+      31.2348757
+    ],
     "maxReferenceDistanceMeters": 5
   }
 ]

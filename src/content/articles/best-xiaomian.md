@@ -8,6 +8,7 @@ readingTime: 6
 heroImage: "/images/art-xiaomian.svg"
 heroAlt: "Illustrated bowl of Chongqing xiaomian noodles with chopsticks"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Cost"
     value: "CNY 7–15"

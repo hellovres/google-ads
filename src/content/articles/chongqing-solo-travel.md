@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-guides.svg"
 heroAlt: "Illustrated solo route through Chongqing"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best base"
     value: "Jiefangbei"

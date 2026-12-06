@@ -8,6 +8,7 @@ readingTime: 7
 heroImage: "/images/art-one-day.svg"
 heroAlt: "Illustrated one-day loop through central Chongqing"
 featured: false
+verificationStatus: updated
 quickFacts:
   - label: "Best for"
     value: "Layovers"

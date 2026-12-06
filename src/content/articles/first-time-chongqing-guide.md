@@ -8,6 +8,7 @@ readingTime: 11
 heroImage: "/images/art-guides.svg"
 heroAlt: "Folded illustrated map of Chongqing with a dashed route through the city"
 featured: true
+verificationStatus: updated
 quickFacts:
   - label: "Best length"
     value: "3 nights"
