@@ -86,7 +86,6 @@ const picks = [
           class:list={[
             'theme-card',
             index === 0 && 'theme-card--lead',
-            index === themes.length - 1 && 'theme-card--wide',
           ]}
           href={theme.href}
         >
@@ -192,7 +191,7 @@ const picks = [
   .theme-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 230px 230px 176px;
+    grid-template-rows: repeat(3, minmax(160px, 1fr));
     gap: 18px;
   }
 
@@ -211,11 +210,7 @@ const picks = [
 
   .theme-card--lead {
     grid-column: span 7;
-    grid-row: span 2;
-  }
-
-  .theme-card--wide {
-    grid-column: 1 / -1;
+    grid-row: span 3;
   }
 
   .theme-card:hover {
@@ -278,21 +273,6 @@ const picks = [
     max-width: 560px;
     font-size: clamp(2.6rem, 5vw, 4.4rem);
     letter-spacing: -0.04em;
-  }
-
-  .theme-card--wide {
-    min-height: 176px;
-  }
-
-  .theme-card--wide .theme-card__media::after {
-    inset: 0 42% 0 0;
-    background: linear-gradient(90deg, transparent 15%, rgba(15, 21, 17, 0.88) 70%, rgba(15, 21, 17, 0.97));
-  }
-
-  .theme-card--wide .theme-card__body {
-    width: min(500px, 50%);
-    margin-left: auto;
-    padding: 30px;
   }
 
   .theme-card__note {
@@ -432,7 +412,7 @@ const picks = [
 
   @media (max-width: 1040px) {
     .theme-grid {
-      grid-template-rows: 220px 220px 190px;
+      grid-template-rows: repeat(3, minmax(170px, 1fr));
     }
 
     .theme-card__body {
@@ -476,21 +456,6 @@ const picks = [
       min-height: 390px;
     }
 
-    .theme-card--wide {
-      min-height: 220px;
-    }
-
-    .theme-card--wide .theme-card__media::after {
-      inset: 15% 0 0;
-      background: linear-gradient(180deg, transparent, rgba(15, 21, 17, 0.92));
-    }
-
-    .theme-card--wide .theme-card__body {
-      width: auto;
-      margin-left: 0;
-      padding: 22px;
-    }
-
     .theme-card--lead strong {
       font-size: clamp(2.5rem, 10vw, 3.6rem);
     }
@@ -505,8 +470,7 @@ const picks = [
       gap: 12px;
     }
 
-    .theme-card__body,
-    .theme-card--wide .theme-card__body {
+    .theme-card__body {
       padding: 18px;
     }
 

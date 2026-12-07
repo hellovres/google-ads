@@ -76,14 +76,21 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
         <div class="food-showcase-grid">
           {foodDishes.map((dish) => (
             <a href={foodFeature ? articlePath(foodFeature) : '/food/'}>
-              <img
-                src={`${dish.imageBase}-960.jpg`}
-                alt={dish.alt}
-                width="960"
-                height="640"
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${dish.imageBase}-480.webp 480w, ${dish.imageBase}-960.webp 960w`}
+                  sizes="(max-width: 520px) 50vw, (max-width: 1000px) 33vw, 17vw"
+                />
+                <img
+                  src={`${dish.imageBase}-960.jpg`}
+                  alt={dish.alt}
+                  width="960"
+                  height="640"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <span>
                 <strong>{dish.name}</strong>
                 <small>{dish.spiceLabel}</small>
@@ -300,6 +307,12 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
     height: 100%;
     object-fit: cover;
     transition: transform 380ms ease;
+  }
+
+  .food-showcase-grid picture {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .food-showcase-grid a::after {

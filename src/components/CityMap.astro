@@ -1279,8 +1279,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   .map-views button {
     display: grid;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     place-items: center;
     border: 0;
@@ -1335,7 +1335,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   .map-expand {
     top: 68px;
     left: clamp(14px, 3vw, 36px);
-    min-height: 34px;
+    min-height: 44px;
     padding: 7px 11px;
     border-radius: 10px;
     font-size: 0.63rem;
@@ -1357,8 +1357,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     top: 16px;
     right: 16px;
     z-index: 9;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 50%;
   }
@@ -1388,6 +1388,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
 
   .map-key summary {
     display: flex;
+    min-height: 44px;
     align-items: center;
     gap: 6px;
     padding: 7px 10px;
@@ -1510,7 +1511,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     flex: 0 0 auto;
     align-items: center;
     gap: 4px;
-    min-height: 32px;
+    min-width: 44px;
+    min-height: 44px;
     padding: 6px 8px;
     border: 1px solid rgba(21, 35, 29, 0.14);
     border-radius: 999px;
@@ -1548,8 +1550,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   .map-place-drawer.is-collapsed {
     top: 50%;
     bottom: auto;
-    width: 44px;
-    height: 92px;
+    width: 48px;
+    height: 96px;
     transform: translateY(-50%);
     border-radius: 999px;
   }
@@ -1557,7 +1559,7 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
   .map-place-drawer.is-collapsed .map-place-drawer__head {
     height: 100%;
     justify-content: center;
-    padding: 6px;
+    padding: 0;
     border-bottom: 0;
   }
 
@@ -2167,8 +2169,8 @@ const regionPlaces = places.filter((place) => place.kind === 'region');
     .map-place-drawer.is-collapsed {
       right: 10px;
       left: auto;
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
     }
 
     .map-place-drawer__head {

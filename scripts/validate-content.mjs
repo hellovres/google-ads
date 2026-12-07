@@ -8,6 +8,13 @@ const today = new Date();
 today.setHours(0, 0, 0, 0);
 const strict = process.argv.includes('--strict');
 const warnings = [];
+const notices = [];
+const reviewSoon = new Date(today);
+reviewSoon.setDate(reviewSoon.getDate() + 30);
+let articleCount = 0;
+let verifiedCount = 0;
+let sourceBackedCount = 0;
+let reviewQueueCount = 0;
 
 function warn(file, message) {
   warnings.push(`${relative(root, file)}: ${message}`);
@@ -31,8 +38,25 @@ for (const name of readdirSync(articlesDir).filter((entry) => entry.endsWith('.m
     continue;
   }
 
+  articleCount += 1;
+
   if (!['verified', 'updated', 'needs-review'].includes(data.verificationStatus)) {
     warn(file, 'verificationStatus must be verified, updated or needs-review');
+  }
+
+  if (data.verificationStatus === 'verified') verifiedCount += 1;
+  if (data.verificationStatus === 'needs-review') reviewQueueCount += 1;
+
+  if (Array.isArray(data.sources) && data.sources.length > 0) {
+    sourceBackedCount += 1;
+    for (const source of data.sources) {
+      const checkedAt = source?.checkedAt ? new Date(source.checkedAt) : null;
+      if (!checkedAt || Number.isNaN(checkedAt.valueOf())) {
+        warn(file, `source "${source?.label || 'untitled'}" has an invalid checkedAt date`);
+      } else if (checkedAt > today) {
+        warn(file, `source "${source.label}" has a future checkedAt date`);
+      }
+    }
   }
 
   if (data.verificationStatus === 'verified') {
@@ -53,12 +77,26 @@ for (const name of readdirSync(articlesDir).filter((entry) => entry.endsWith('.m
     }
   }
 
-  if (data.reviewDue && data.verificationStatus !== 'needs-review') {
+  if (data.reviewDue) {
     const due = new Date(data.reviewDue);
     if (!Number.isNaN(due.valueOf()) && due < today) {
       warn(file, `reviewDue ${data.reviewDue.toISOString().slice(0, 10)} has passed`);
+    } else if (!Number.isNaN(due.valueOf()) && due <= reviewSoon) {
+      notices.push(
+        `${relative(root, file)}: reviewDue ${due.toISOString().slice(0, 10)} is within 30 days`,
+      );
     }
   }
+}
+
+console.log(
+  `[content] Coverage: ${verifiedCount}/${articleCount} verified, ` +
+    `${sourceBackedCount} source-backed, ${reviewQueueCount} awaiting review.`,
+);
+
+if (notices.length > 0) {
+  console.log(`[content] ${notices.length} upcoming review(s):`);
+  for (const message of notices) console.log(`[content]   - ${message}`);
 }
 
 if (warnings.length > 0) {

@@ -337,6 +337,9 @@ import { transportModes } from '../../../data/decision-pages';
   }
 
   .transport-tip a {
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
     color: var(--terra-dark);
     font-size: 0.72rem;
     font-weight: 700;
@@ -371,6 +374,12 @@ import { transportModes } from '../../../data/decision-pages';
   @media (prefers-reduced-motion: reduce) {
     .transport-tabs button {
       transition: none;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .transport-tip a {
+      min-height: 44px;
     }
   }
 </style>

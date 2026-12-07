@@ -34,7 +34,7 @@ const plan = itineraryPlans[articleId];
                 <ol class="itinerary-timeline">
                   {day.stops.map((stop) => (
                     <li>
-                      <time>{stop.time}</time>
+                      <span class="itinerary-timeline__time">{stop.time}</span>
                       <div>
                         <strong>{stop.title}</strong>
                         <p>{stop.note}</p>
@@ -204,7 +204,7 @@ const plan = itineraryPlans[articleId];
     content: '';
   }
 
-  .itinerary-timeline time {
+  .itinerary-timeline__time {
     color: #9b6a2f;
     font-size: 0.65rem;
     font-weight: 700;

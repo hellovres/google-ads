@@ -225,8 +225,8 @@ ul, ol { padding-left: 1.25rem; }
 .search-link {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--line-strong);
   border-radius: 50%;
   background: transparent;
@@ -894,7 +894,7 @@ ul, ol { padding-left: 1.25rem; }
 @media (max-width: 860px) {
   .wrap { width: min(100% - 34px, var(--wrap)); }
   .main-nav { display: none; }
-  .mobile-toggle { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; }
+  .mobile-toggle { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; background: transparent; }
   .mobile-panel { display: none; border-top: 1px solid var(--line); padding: 12px 0 20px; }
   .mobile-panel.is-open { display: block; }
   .mobile-panel a { display: block; padding: 10px 0; font-family: var(--serif); font-size: 1.35rem; text-decoration: none; border-bottom: 1px solid var(--line); }

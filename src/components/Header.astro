@@ -38,9 +38,11 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 
   <nav class="mobile-panel" id="mobile-panel" aria-label="Mobile navigation">
     <div class="wrap">
-      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-      <a href="/search/">Search</a>
-      <a href="/about/">About</a>
+      {site.nav.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a href="/search/" aria-current={isActive('/search/') ? 'page' : undefined}>Search</a>
+      <a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>About</a>
     </div>
   </nav>
 </header>
@@ -56,5 +58,12 @@ const isActive = (href: string) => path === href || path.startsWith(href);
     const open = panel?.classList.toggle('is-open');
     toggle.setAttribute('aria-expanded', String(Boolean(open)));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !panel?.classList.contains('is-open')) return;
+    panel.classList.remove('is-open');
+    toggle?.setAttribute('aria-expanded', 'false');
+    toggle?.setAttribute('aria-label', 'Open menu');
+    toggle?.focus();
   });
 </script>

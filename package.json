@@ -9,7 +9,9 @@
     "build:map": "node scripts/build-map-assets.ts",
     "build": "npm run build:map && astro build",
     "preview": "astro preview",
-    "check:links": "node scripts/check-internal-links.mjs"
+    "check:links": "node scripts/check-internal-links.mjs",
+    "check:content": "node scripts/validate-content.mjs --strict",
+    "check:qa": "npm run check:content && npm run check:links"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
