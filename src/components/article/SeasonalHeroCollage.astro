@@ -1,0 +1,123 @@
+---
+import { seasons } from '../../data/decision-pages';
+---
+
+<figure class="seasonal-hero-collage" aria-labelledby="seasonal-collage-caption">
+  <div class="seasonal-hero-collage__grid">
+    {seasons.map((season, index) => (
+      <div class:list={['seasonal-hero-collage__tile', `seasonal-hero-collage__tile--${season.id}`]}>
+        <picture>
+          <source
+            type="image/webp"
+            srcset={`${season.image.replace('-960.jpg', '-480.webp')} 480w, ${season.image.replace('-960.jpg', '-960.webp')} 960w`}
+            sizes="(max-width: 860px) 50vw, 25vw"
+          />
+          <img
+            src={season.image}
+            alt={season.alt}
+            width="960"
+            height="640"
+            loading="eager"
+            decoding="async"
+            fetchpriority={index === 0 ? 'high' : 'auto'}
+          />
+        </picture>
+        <span>
+          <strong>{season.name}</strong>
+          <small>{season.months}</small>
+        </span>
+      </div>
+    ))}
+  </div>
+  <figcaption id="seasonal-collage-caption">Chongqing through four seasons · Spring to winter</figcaption>
+</figure>
+
+<style>
+  .seasonal-hero-collage {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--cream);
+  }
+
+  .seasonal-hero-collage__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    background: var(--paper-deep);
+  }
+
+  .seasonal-hero-collage__tile {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .seasonal-hero-collage__tile picture,
+  .seasonal-hero-collage__tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .seasonal-hero-collage__tile img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 420ms ease;
+  }
+
+  .seasonal-hero-collage__tile::after {
+    position: absolute;
+    inset: 38% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(15, 21, 17, 0.84));
+    content: '';
+  }
+
+  .seasonal-hero-collage__tile > span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 13px;
+    color: var(--cream);
+  }
+
+  .seasonal-hero-collage__tile strong {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  .seasonal-hero-collage__tile small {
+    color: rgba(251, 247, 238, 0.72);
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .seasonal-hero-collage__tile:hover img {
+    transform: scale(1.025);
+  }
+
+  figcaption {
+    padding: 9px 13px;
+    color: var(--muted);
+    font-size: 0.63rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-hero-collage__tile img {
+      transition: none;
+    }
+  }
+</style>

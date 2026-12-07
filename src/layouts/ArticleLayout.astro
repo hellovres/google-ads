@@ -22,15 +22,28 @@ const category = getCategoryFor(article);
 const related = await getRelatedArticles(article);
 const mapPlace = places.find((place) => place.href === articlePath(article));
 const canonical = new URL(articlePath(article), site.url);
-const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
-const phrases = article.data.phrases ?? category.phrases;
-const published = article.data.pubDate;
-const modified = article.data.updatedDate ?? article.data.pubDate;
 const layout = resolveArticleLayout({
   id: article.id,
   category: article.data.category,
   layout: article.data.layout,
 });
+const toc = layout === 'seasonal'
+  ? []
+  : headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const tocSections: Array<{
+  heading: (typeof toc)[number];
+  children: Array<(typeof toc)[number]>;
+}> = [];
+for (const heading of toc) {
+  if (heading.depth === 2) {
+    tocSections.push({ heading, children: [] });
+  } else if (heading.depth === 3 && tocSections.length > 0) {
+    tocSections[tocSections.length - 1].children.push(heading);
+  }
+}
+const phrases = article.data.phrases ?? category.phrases;
+const published = article.data.pubDate;
+const modified = article.data.updatedDate ?? article.data.pubDate;
 const layoutMeta = articleLayoutMeta[layout];
 const quickFactsInBand = layoutMeta.quickFactsPlacement === 'band' && article.data.quickFacts.length > 0;
 
@@ -114,15 +127,37 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
 
     <DecisionPageModules layout={layout} article={article} />
 
-    <div class:list={['wrap', 'article-shell', `article-shell--${layout}`]}>
+    <div class:list={['wrap', 'article-shell', `article-shell--${layout}`, toc.length === 0 && 'article-shell--no-toc']}>
       {toc.length > 0 && (
-        <aside class="toc" aria-label="On this page">
-          <strong>On this page</strong>
-          <ol>
-            {toc.map((heading) => (
-              <li class={`depth-${heading.depth}`}><a href={`#${heading.slug}`}>{heading.text}</a></li>
-            ))}
-          </ol>
+        <aside class="toc" aria-label="On this page" data-toc>
+          <div class="toc__head">
+            <strong>On this page</strong>
+            <span>{tocSections.length} sections</span>
+          </div>
+          <div class="toc__progress" aria-hidden="true">
+            <span data-toc-progress></span>
+          </div>
+          <nav aria-label="Article sections">
+            <ol class="toc__sections">
+              {tocSections.map((section, index) => (
+                <li class="toc__section">
+                  <a href={`#${section.heading.slug}`} data-toc-link>
+                    <span class="toc__number">{String(index + 1).padStart(2, '0')}</span>
+                    <span>{section.heading.text}</span>
+                  </a>
+                  {section.children.length > 0 && (
+                    <ol class="toc__children">
+                      {section.children.map((heading) => (
+                        <li>
+                          <a href={`#${heading.slug}`} data-toc-link>{heading.text}</a>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </nav>
         </aside>
       )}
 
@@ -195,34 +230,59 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
 
         {toc.length > 0 && (
           <details class="toc-mobile">
-            <summary>On this page</summary>
-            <ol>
-              {toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}
-            </ol>
+            <summary>
+              <span>On this page</span>
+              <small>{tocSections.length} sections</small>
+            </summary>
+            <nav aria-label="Mobile article sections">
+              <ol class="toc-mobile__sections">
+                {tocSections.map((section, index) => (
+                  <li>
+                    <a href={`#${section.heading.slug}`} data-toc-link>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <strong>{section.heading.text}</strong>
+                    </a>
+                    {section.children.length > 0 && (
+                      <ol>
+                        {section.children.map((heading) => (
+                          <li><a href={`#${heading.slug}`} data-toc-link>{heading.text}</a></li>
+                        ))}
+                      </ol>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
           </details>
         )}
 
-        <div class="prose" style="margin-top: 38px;">
-          <slot />
-        </div>
-
-        <div class="affiliate-note">
-          <span aria-hidden="true">↗</span>
-          <div>
-            <strong>Booking links</strong>
-            Some guides may include affiliate links to hotels, tours or eSIM providers. They cost you nothing extra and never change the route advice. <a href="/affiliate-disclosure/">Read the disclosure</a>.
+        {layout !== 'seasonal' && (
+          <div class="prose" style="margin-top: 38px;">
+            <slot />
           </div>
-        </div>
+        )}
+
+        {layout !== 'seasonal' && (
+          <div class="affiliate-note">
+            <span aria-hidden="true">↗</span>
+            <div>
+              <strong>Booking links</strong>
+              Some guides may include affiliate links to hotels, tours or eSIM providers. They cost you nothing extra and never change the route advice. <a href="/affiliate-disclosure/">Read the disclosure</a>.
+            </div>
+          </div>
+        )}
 
         {mapPlace && <ArticleLocationMap place={mapPlace} />}
 
-        <section class="article-block" id="phrases">
-          <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">What to say</span>
-          <h2>Five phrases for this stop</h2>
-          <PhraseList phrases={phrases} />
-        </section>
+        {layout !== 'seasonal' && (
+          <section class="article-block" id="phrases">
+            <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">What to say</span>
+            <h2>Five phrases for this stop</h2>
+            <PhraseList phrases={phrases} />
+          </section>
+        )}
 
-        {article.data.photoSpots.length > 0 && (
+        {layout !== 'seasonal' && article.data.photoSpots.length > 0 && (
           <section class="article-block">
             <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">Camera</span>
             <h2>Photo spots that work</h2>
@@ -314,18 +374,62 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
 </BaseLayout>
 
 <script is:inline>
-  const links = Array.from(document.querySelectorAll('.toc a'));
+  const links = Array.from(document.querySelectorAll('[data-toc-link]'));
   const headings = links
     .map((link) => {
       const href = link.getAttribute('href');
       return href?.startsWith('#') ? document.getElementById(href.slice(1)) : null;
     })
     .filter(Boolean);
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      links.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === '#' + entry.target.id));
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const active = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.toc__section').forEach((section) => {
+      section.classList.toggle('is-current', Boolean(section.querySelector(`a[href="#${CSS.escape(id)}"]`)));
+    });
+  };
+  let activeHeadingId = '';
+  const updateActive = () => {
+    const readingLine = 170;
+    let current = headings[0];
+    for (const heading of headings) {
+      if (heading.getBoundingClientRect().top <= readingLine) current = heading;
+      else break;
     }
-  }, { rootMargin: '-15% 0px -70% 0px' });
-  headings.forEach((heading) => observer.observe(heading));
+    if (current && current.id !== activeHeadingId) {
+      activeHeadingId = current.id;
+      setActive(current.id);
+    }
+  };
+  updateActive();
+
+  const prose = document.querySelector('.prose');
+  const progress = document.querySelector('[data-toc-progress]');
+  let progressFrame = 0;
+  const updateProgress = () => {
+    progressFrame = 0;
+    updateActive();
+    if (!prose || !progress) return;
+    const rect = prose.getBoundingClientRect();
+    const distance = Math.max(1, rect.height - window.innerHeight * 0.35);
+    const travelled = Math.min(distance, Math.max(0, window.innerHeight * 0.2 - rect.top));
+    progress.style.transform = `scaleX(${travelled / distance})`;
+  };
+  const requestProgress = () => {
+    if (progressFrame) return;
+    progressFrame = window.requestAnimationFrame(updateProgress);
+  };
+  window.addEventListener('scroll', requestProgress, { passive: true });
+  window.addEventListener('resize', requestProgress, { passive: true });
+  updateProgress();
+
+  document.querySelector('.toc-mobile')?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+    const details = event.currentTarget;
+    if (details instanceof HTMLDetailsElement) details.open = false;
+  });
 </script>

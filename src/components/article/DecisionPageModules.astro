@@ -2,7 +2,7 @@
 import FoodDecision from './decisions/FoodDecision.astro';
 import ItineraryDecision from './decisions/ItineraryDecision.astro';
 import PlaceDecision from './decisions/PlaceDecision.astro';
-import SeasonDecision from './decisions/SeasonDecision.astro';
+import SeasonMagazine from './decisions/SeasonMagazine.astro';
 import StayDecision from './decisions/StayDecision.astro';
 import TransportDecision from './decisions/TransportDecision.astro';
 import type { ResolvedArticleLayout } from '../../lib/article-layouts';
@@ -16,7 +16,7 @@ interface Props {
 const { layout, article } = Astro.props;
 ---
 
-{layout === 'seasonal' && <SeasonDecision />}
+{layout === 'seasonal' && <SeasonMagazine />}
 {layout === 'stay' && <StayDecision />}
 {layout === 'transport' && <TransportDecision />}
 {layout === 'food' && <FoodDecision />}

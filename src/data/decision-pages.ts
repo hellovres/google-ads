@@ -8,6 +8,8 @@ export type SeasonDecision = {
   conditions: string;
   crowds: string;
   bestFor: string;
+  clothing: string;
+  activities: string;
   note: string;
   href: string;
 };
@@ -23,6 +25,8 @@ export const seasons: SeasonDecision[] = [
     conditions: 'Green hills, rain and haze',
     crowds: 'Moderate',
     bestFor: 'Walking and blossoms',
+    clothing: 'Light layers and a compact rain shell',
+    activities: 'City walks, park viewpoints and blossom viewing',
     note: 'The easiest balance of temperature and greenery, with a rain layer always worth carrying.',
     href: '#spring-march-to-may',
   },
@@ -36,6 +40,8 @@ export const seasons: SeasonDecision[] = [
     conditions: 'Hot, humid and stormy',
     crowds: 'High in holiday windows',
     bestFor: 'Early mornings and late nights',
+    clothing: 'Breathable clothes, sun protection and a spare shirt',
+    activities: 'Early sightseeing, indoor breaks and night views',
     note: 'Plan indoor breaks at midday and avoid stair-heavy routes during the hottest hours.',
     href: '#summer-june-to-august',
   },
@@ -49,6 +55,8 @@ export const seasons: SeasonDecision[] = [
     conditions: 'Clearer air and comfortable walking',
     crowds: 'Heavy around National Day',
     bestFor: 'First trips and photography',
+    clothing: 'Light layers and comfortable walking shoes',
+    activities: 'Photography, long walks and day trips',
     note: 'The strongest overall season for a first visit, especially late September through November.',
     href: '#autumn-september-to-november',
   },
@@ -62,6 +70,8 @@ export const seasons: SeasonDecision[] = [
     conditions: 'Cool, grey and sometimes foggy',
     crowds: 'Lower outside Spring Festival',
     bestFor: 'Food trips and quiet hotels',
+    clothing: 'Warm layers and rain-resistant shoes',
+    activities: 'Hotpot, museums and quieter city routes',
     note: 'Fewer crowds and excellent hotpot weather, but keep skyline plans flexible when fog sets in.',
     href: '#winter-december-to-february',
   },

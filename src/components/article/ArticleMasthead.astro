@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '../Breadcrumbs.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
+import SeasonalHeroCollage from './SeasonalHeroCollage.astro';
 import { articleLayoutMeta, type ResolvedArticleLayout } from '../../lib/article-layouts';
 import type { ArticleEntry } from '../../lib/articles';
 import type { Category } from '../../lib/categories';
@@ -54,17 +55,21 @@ const showLayoutLabel = layout !== 'standard';
         </div>
       </div>
 
-      <figure class="article-hero">
-        <ResponsiveImage
-          src={article.data.heroImage}
-          alt={article.data.heroAlt}
-          width={heroSpec.width}
-          height={heroSpec.height}
-          priority
-          objectPosition="center"
-        />
-        <figcaption>{article.data.heroAlt} · Hero image</figcaption>
-      </figure>
+      {layout === 'seasonal' ? (
+        <SeasonalHeroCollage />
+      ) : (
+        <figure class="article-hero">
+          <ResponsiveImage
+            src={article.data.heroImage}
+            alt={article.data.heroAlt}
+            width={heroSpec.width}
+            height={heroSpec.height}
+            priority
+            objectPosition="center"
+          />
+          <figcaption>{article.data.heroAlt} · Hero image</figcaption>
+        </figure>
+      )}
     </div>
   </div>
 </header>

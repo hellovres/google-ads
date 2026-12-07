@@ -1,13 +1,13 @@
 ---
-title: "Best Time to Visit Chongqing: A Season and Month Guide"
+title: "The Best Time to Visit Chongqing"
 description: "Compare Chongqing weather, crowds, river views and walking conditions by season, with practical advice for each month."
 category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 9
 layout: "seasonal"
-heroImage: "/images/art-guides.svg"
-heroAlt: "Illustrated Chongqing hills and river through seasonal weather"
+heroImage: "/images/home-questions/book-when-960.jpg"
+heroAlt: "A Chongqing monorail passing through spring blossoms above the river"
 featured: false
 verificationStatus: updated
 quickFacts:

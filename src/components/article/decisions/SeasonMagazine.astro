@@ -1,0 +1,454 @@
+---
+import { seasons } from '../../../data/decision-pages';
+import {
+  crowdCalendar,
+  finalSeasonRules,
+  packingCapsules,
+  photographyNotes,
+  seasonMagazineSections,
+  seasonMonths,
+  seasonQuickAnswer,
+  seasonTravelStyles,
+  weatherRealities,
+} from '../../../data/season-page';
+---
+
+<div class="season-magazine">
+  <nav class="season-jump" aria-label="On this page">
+    <div class="wrap season-jump__inner">
+      {seasonMagazineSections.map((section, index) => (
+        <a href={`#${section.id}`}>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {section.label}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <section class="season-answer" id="season-quick-answer" aria-labelledby="season-answer-title">
+    <div class="wrap season-answer__grid">
+      <div>
+        <span class="season-kicker">{seasonQuickAnswer.eyebrow}</span>
+        <h2 id="season-answer-title">{seasonQuickAnswer.title}</h2>
+      </div>
+      <div class="season-answer__copy">
+        <p>{seasonQuickAnswer.body}</p>
+        <p>{seasonQuickAnswer.secondary}</p>
+      </div>
+      <dl class="season-answer__points">
+        {seasonQuickAnswer.points.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="season-stories" id="season-by-season" aria-labelledby="season-stories-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Four seasons, four trips</span>
+          <h2 id="season-stories-title">The same city feels different by season.</h2>
+        </div>
+        <p>Use the season that matches your walking tolerance, appetite for rain and reason for visiting.</p>
+      </header>
+
+      <div class="season-story-list">
+        {seasons.map((season, index) => (
+          <article class:list={['season-story', index % 2 === 1 && 'season-story--reverse']}>
+            <figure>
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${season.image.replace('-960.jpg', '-480.webp')} 480w, ${season.image.replace('-960.jpg', '-960.webp')} 960w`}
+                  sizes="(max-width: 760px) 100vw, 52vw"
+                />
+                <img src={season.image} alt={season.alt} width="960" height="640" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>{season.name} · {season.months}</figcaption>
+            </figure>
+            <div class="season-story__copy">
+              <span class="season-story__index">0{index + 1} / {season.months}</span>
+              <h3>{season.name}</h3>
+              <strong>{season.note}</strong>
+              <p>{season.activities}.</p>
+              <dl>
+                <div><dt>Temperature</dt><dd>{season.temperature}</dd></div>
+                <div><dt>Weather</dt><dd>{season.conditions}</dd></div>
+                <div><dt>Crowds</dt><dd>{season.crowds}</dd></div>
+                <div><dt>Pack</dt><dd>{season.clothing}</dd></div>
+              </dl>
+              <a href={season.href}>Open the detailed month notes <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-style" id="season-travel-style" aria-labelledby="season-style-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Choose by travel style</span>
+          <h2 id="season-style-title">Start with how you want to travel.</h2>
+        </div>
+      </header>
+      <div class="season-style__grid">
+        {seasonTravelStyles.map((style, index) => (
+          <article>
+            <span>0{index + 1}</span>
+            <h3>{style.label}</h3>
+            <strong>{style.months}</strong>
+            <p>{style.reason}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-months-section" id="season-months" aria-labelledby="season-months-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Month by month</span>
+          <h2 id="season-months-title">Find your travel window.</h2>
+        </div>
+        <p>Scroll horizontally to compare conditions, crowds and the one planning note that matters.</p>
+      </header>
+      <div class="month-rail">
+        {seasonMonths.map((month) => (
+          <article class:list={['month-card', ['Oct', 'Nov'].includes(month.month) && 'is-highlighted']}>
+            <span>{month.month}</span>
+            <strong>{month.temp}</strong>
+            <p>{month.weather}</p>
+            <dl>
+              <div><dt>Crowds</dt><dd>{month.crowd}</dd></div>
+              <div><dt>Plan</dt><dd>{month.note}</dd></div>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-weather-section" id="season-weather" aria-labelledby="season-weather-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Weather realities</span>
+          <h2 id="season-weather-title">Heat, rain and fog change the route.</h2>
+        </div>
+      </header>
+      <div class="weather-grid">
+        {weatherRealities.map((item) => (
+          <article class={`weather-card weather-card--${item.id}`}>
+            <span>{item.eyebrow}</span>
+            <h3>{item.title}</h3>
+            <p>{item.impact}</p>
+            <strong>{item.advice}</strong>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-crowd-section" id="season-crowds" aria-labelledby="season-crowd-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Crowd calendar</span>
+          <h2 id="season-crowd-title">Know when the city gets expensive.</h2>
+        </div>
+      </header>
+      <div class="crowd-calendar">
+        {crowdCalendar.map((event, index) => (
+          <article>
+            <span>0{index + 1}</span>
+            <h3>{event.period}</h3>
+            <strong>{event.level}</strong>
+            <p>{event.advice}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-packing-section" id="season-packing" aria-labelledby="season-packing-title">
+    <div class="wrap">
+      <header class="season-section-head">
+        <div>
+          <span class="season-kicker">Pack by season</span>
+          <h2 id="season-packing-title">A small wardrobe makes the hills easier.</h2>
+        </div>
+      </header>
+      <div class="packing-grid">
+        {packingCapsules.map((capsule) => (
+          <article>
+            <h3>{capsule.season}</h3>
+            <ul>{capsule.items.map((item) => <li>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="season-photography-section" id="season-photography" aria-labelledby="season-photography-title">
+    <div class="wrap season-photography">
+      <div>
+        <span class="season-kicker">Photography field notes</span>
+        <h2 id="season-photography-title">Plan the light, not just the location.</h2>
+      </div>
+      <ol>
+        {photographyNotes.map((note) => (
+          <li>
+            <strong>{note.title}</strong>
+            <p>{note.note}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="season-final" id="season-planning-rule" aria-labelledby="season-final-title">
+    <div class="wrap">
+      <header>
+        <span class="season-kicker">The planning rule</span>
+        <h2 id="season-final-title">Choose the month that changes the least.</h2>
+      </header>
+      <div class="season-final__grid">
+        {finalSeasonRules.map((rule) => (
+          <div>
+            <span>{rule.label}</span>
+            <strong>{rule.value}</strong>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .season-magazine { background: var(--paper); }
+  .season-kicker {
+    color: var(--terra);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .season-jump {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--cream);
+  }
+  .season-jump__inner {
+    display: flex;
+    gap: 8px 22px;
+    padding-block: 13px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .season-jump a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: baseline;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 0.66rem;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .season-jump a span { color: var(--terra); font-family: var(--serif); font-size: 0.62rem; }
+  .season-jump a:hover { color: var(--ink); }
+
+  .season-answer { padding-block: clamp(52px, 7vw, 88px); }
+  .season-answer__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.65fr);
+    gap: 26px 56px;
+    align-items: end;
+  }
+  .season-answer h2,
+  .season-section-head h2,
+  .season-photography h2,
+  .season-final h2 {
+    margin-top: 9px;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 4.7vw, 4.1rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+  .season-answer__copy { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+  .season-answer__copy p + p { margin-top: 12px; }
+  .season-answer__points {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 12px 0 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .season-answer__points div { padding: 15px 16px 16px 0; border-right: 1px solid var(--line); }
+  .season-answer__points div:not(:first-child) { padding-left: 16px; }
+  .season-answer__points div:last-child { border-right: 0; }
+  .season-answer__points dt { color: var(--muted); font-size: 0.56rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .season-answer__points dd { margin: 5px 0 0; font-family: var(--serif); font-size: 1.08rem; }
+
+  .season-stories,
+  .season-style,
+  .season-months-section,
+  .season-weather-section,
+  .season-crowd-section,
+  .season-packing-section,
+  .season-photography-section {
+    padding-block: clamp(52px, 7vw, 86px);
+    border-top: 1px solid var(--line-strong);
+  }
+  .season-section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.58fr);
+    gap: 24px 54px;
+    align-items: end;
+    margin-bottom: clamp(26px, 4vw, 42px);
+  }
+  .season-section-head > p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+  .season-story-list { display: grid; gap: 38px; }
+  .season-story {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 5vw, 70px);
+    align-items: center;
+  }
+  .season-story--reverse figure { order: 2; }
+  .season-story figure { margin: 0; overflow: hidden; border-radius: 4px; background: var(--paper-deep); }
+  .season-story figure picture,
+  .season-story figure img { display: block; width: 100%; }
+  .season-story figure img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .season-story figcaption { padding: 8px 12px; color: var(--muted); font-size: 0.6rem; }
+  .season-story__copy { display: grid; gap: 9px; }
+  .season-story__index { color: var(--terra); font-size: 0.61rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+  .season-story__copy h3 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1; }
+  .season-story__copy > strong { max-width: 620px; font-size: 0.9rem; line-height: 1.55; }
+  .season-story__copy > p { max-width: 600px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
+  .season-story__copy dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin-top: 5px; border-top: 1px solid var(--line); }
+  .season-story__copy dl div { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .season-story__copy dt { color: var(--muted); font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .season-story__copy dd { margin: 3px 0 0; font-size: 0.72rem; line-height: 1.4; }
+  .season-story__copy > a { width: fit-content; margin-top: 5px; color: var(--terra-dark); font-size: 0.7rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
+
+  .season-style__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .season-style__grid article { display: grid; align-content: start; gap: 8px; padding: 22px 20px; border-right: 1px solid var(--line); }
+  .season-style__grid article:last-child { border-right: 0; }
+  .season-style__grid article > span { color: var(--terra); font-family: var(--serif); font-size: 0.7rem; }
+  .season-style__grid h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; line-height: 1; }
+  .season-style__grid strong { color: var(--ink-soft); font-size: 0.72rem; }
+  .season-style__grid p { color: var(--muted); font-size: 0.72rem; line-height: 1.5; }
+
+  .month-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(152px, 1fr); gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; }
+  .month-card { display: grid; align-content: start; gap: 5px; padding: 15px; border: 1px solid var(--line); border-top: 3px solid var(--line-strong); background: var(--white); }
+  .month-card.is-highlighted { border-top-color: var(--gold); background: color-mix(in srgb, var(--gold-soft) 45%, var(--white)); }
+  .month-card > span { color: var(--terra); font-family: var(--serif); font-size: 1.25rem; }
+  .month-card > strong { font-size: 0.8rem; }
+  .month-card > p { color: var(--muted); font-size: 0.68rem; line-height: 1.4; }
+  .month-card dl { display: grid; gap: 0; margin-top: 5px; border-top: 1px solid var(--line); }
+  .month-card dl div { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .month-card dt { color: var(--muted); font-size: 0.51rem; text-transform: uppercase; }
+  .month-card dd { margin: 2px 0 0; font-size: 0.62rem; line-height: 1.35; }
+
+  .weather-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-strong); }
+  .weather-card { display: grid; align-content: start; gap: 8px; padding: 24px 24px 26px 0; border-right: 1px solid var(--line); }
+  .weather-card:not(:first-child) { padding-left: 24px; }
+  .weather-card:last-child { border-right: 0; }
+  .weather-card > span { color: var(--terra); font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .weather-card h3 { font-family: var(--serif); font-size: 2rem; font-weight: 400; line-height: 1; }
+  .weather-card p { color: var(--muted); font-size: 0.78rem; line-height: 1.55; }
+  .weather-card strong { padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.72rem; line-height: 1.5; }
+
+  .crowd-calendar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+  .crowd-calendar article { display: grid; align-content: start; gap: 6px; padding: 22px 20px 22px 0; border-right: 1px solid var(--line); }
+  .crowd-calendar article:not(:first-child) { padding-left: 20px; }
+  .crowd-calendar article:last-child { border-right: 0; }
+  .crowd-calendar article > span { color: var(--terra); font-family: var(--serif); font-size: 0.7rem; }
+  .crowd-calendar h3 { font-family: var(--serif); font-size: 1.35rem; font-weight: 400; line-height: 1.05; }
+  .crowd-calendar strong { color: var(--terra-dark); font-size: 0.63rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  .crowd-calendar p { color: var(--muted); font-size: 0.72rem; line-height: 1.5; }
+
+  .packing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+  .packing-grid article { padding: 22px 20px 20px 0; border-right: 1px solid var(--line); }
+  .packing-grid article:not(:first-child) { padding-left: 20px; }
+  .packing-grid article:last-child { border-right: 0; }
+  .packing-grid h3 { font-family: var(--serif); font-size: 1.55rem; font-weight: 400; }
+  .packing-grid ul { display: grid; gap: 7px; margin: 12px 0 0; padding-left: 1rem; color: var(--ink-soft); font-size: 0.73rem; line-height: 1.45; }
+
+  .season-photography { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 42px; align-items: start; }
+  .season-photography ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .season-photography li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .season-photography li strong { font-family: var(--serif); font-size: 1.1rem; font-weight: 400; }
+  .season-photography li p { color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
+
+  .season-final { padding-block: clamp(52px, 7vw, 86px); background: var(--ink); color: var(--cream); }
+  .season-final .season-kicker { color: var(--gold); }
+  .season-final header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 0.52fr); gap: 20px 50px; align-items: end; }
+  .season-final__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 30px; border-top: 1px solid rgba(251, 247, 238, 0.24); border-bottom: 1px solid rgba(251, 247, 238, 0.24); }
+  .season-final__grid div { display: grid; gap: 7px; padding: 18px 20px 20px 0; border-right: 1px solid rgba(251, 247, 238, 0.2); }
+  .season-final__grid div:not(:first-child) { padding-left: 20px; }
+  .season-final__grid div:last-child { border-right: 0; }
+  .season-final__grid span { color: rgba(251, 247, 238, 0.55); font-size: 0.56rem; letter-spacing: 0.07em; text-transform: uppercase; }
+  .season-final__grid strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 400; line-height: 1.25; }
+
+  @media (max-width: 900px) {
+    .season-answer__grid,
+    .season-section-head,
+    .season-photography,
+    .season-final header { grid-template-columns: 1fr; }
+    .season-answer__points,
+    .season-style__grid,
+    .weather-grid,
+    .crowd-calendar,
+    .packing-grid,
+    .season-final__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .season-style__grid article:nth-child(2),
+    .weather-card:nth-child(2),
+    .crowd-calendar article:nth-child(2),
+    .packing-grid article:nth-child(2),
+    .season-final__grid div:nth-child(2) { border-right: 0; }
+    .season-style__grid article:nth-child(n+3),
+    .weather-card:nth-child(3),
+    .crowd-calendar article:nth-child(n+3),
+    .packing-grid article:nth-child(n+3),
+    .season-final__grid div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .weather-card:nth-child(3) { grid-column: 1 / -1; padding-left: 0; border-right: 0; }
+    .season-story,
+    .season-story--reverse { grid-template-columns: 1fr; }
+    .season-story--reverse figure { order: 0; }
+  }
+  @media (max-width: 620px) {
+    .season-answer__points,
+    .season-style__grid,
+    .weather-grid,
+    .crowd-calendar,
+    .packing-grid,
+    .season-final__grid { grid-template-columns: 1fr; }
+    .season-style__grid article,
+    .weather-card,
+    .crowd-calendar article,
+    .packing-grid article,
+    .season-final__grid div { padding: 18px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+    .season-style__grid article:not(:first-child),
+    .weather-card:not(:first-child),
+    .crowd-calendar article:not(:first-child),
+    .packing-grid article:not(:first-child),
+    .season-final__grid div:not(:first-child) { padding-left: 0; }
+    .weather-card:nth-child(3) { grid-column: auto; }
+    .season-story__copy dl { grid-template-columns: 1fr; }
+    .season-photography li { grid-template-columns: 1fr; gap: 5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .season-jump { scroll-behavior: auto; }
+  }
+</style>
