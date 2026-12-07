@@ -536,6 +536,22 @@ ul, ol { padding-left: 1.25rem; }
   margin-top: 0;
 }
 
+.article-facts-band--stay-hub {
+  padding-bottom: 14px;
+}
+
+.article-facts-band--stay-hub .quick-facts div {
+  padding-block: 10px 11px;
+}
+
+.article-facts-band--stay-hub .quick-facts dt {
+  font-size: 0.56rem;
+}
+
+.article-facts-band--stay-hub .quick-facts dd {
+  font-size: 0.98rem;
+}
+
 .article-layout--seasonal .field-guide,
 .article-layout--stay .field-guide,
 .article-layout--transport .field-guide,

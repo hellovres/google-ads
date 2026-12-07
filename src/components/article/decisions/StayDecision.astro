@@ -1,20 +1,31 @@
 ---
 import { stayAreas } from '../../../data/decision-pages';
+
+interface Props {
+  pageId: string;
+}
+
+const { pageId } = Astro.props;
+const isStayHub = pageId === 'where-to-stay-chongqing';
 ---
 
-<section class="decision-module stay-module" aria-labelledby="stay-decision-title" data-stay-explorer>
+<section
+  class:list={['decision-module', 'stay-module', isStayHub && 'stay-module--lead']}
+  aria-labelledby="stay-decision-title"
+  data-stay-explorer
+>
   <div class="wrap">
     <header class="decision-module__head">
       <div>
         <span class="decision-module__kicker">Choose a base</span>
-        <h2 id="stay-decision-title">Stay where the day starts and ends easily.</h2>
+        <h2 id="stay-decision-title">Choose your base.</h2>
       </div>
       <p>For a first trip, Jiefangbei removes the most friction. Choose Nan’an for the river, Guanyinqiao for value and Shapingba for rail departures.</p>
     </header>
 
     <div class="stay-explorer">
       <div class="stay-map-panel">
-        <div class="stay-map" aria-label="Schematic map of Chongqing hotel areas">
+        <div class="stay-map" role="group" aria-label="Schematic map of Chongqing hotel areas" aria-describedby="stay-map-note">
           <div class="stay-map__river stay-map__river--jialing">
             <span>Jialing River</span>
           </div>
@@ -34,31 +45,67 @@ import { stayAreas } from '../../../data/decision-pages';
             </button>
           ))}
         </div>
-        <p class="stay-map__note">Schematic base map, not to scale. Positions show the useful comparison, not hotel coordinates.</p>
+        <p class="stay-map__note" id="stay-map-note">Schematic base map, not to scale. Positions show the useful comparison, not hotel coordinates.</p>
       </div>
 
       <div class="stay-detail" aria-live="polite">
         {stayAreas.map((area) => (
           <article data-stay-panel={area.id} hidden={area.id !== 'jiefangbei'}>
-            <span class="stay-detail__zh" lang="zh-CN">{area.zh}</span>
-            <h3>{area.name}</h3>
-            <strong>{area.verdict}</strong>
-            <p>{area.bestFor}.</p>
-            <dl>
-              <div>
-                <dt>Why choose it</dt>
-                <dd>{area.strengths}.</dd>
+            <figure class="stay-detail__media">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`${area.image.replace('-960.jpg', '-480.webp')} 480w, ${area.image.replace('-960.jpg', '-960.webp')} 960w`}
+                  sizes="(max-width: 960px) 100vw, 46vw"
+                />
+                <img src={area.image} alt={area.alt} width="960" height="540" loading="lazy" decoding="async" />
+              </picture>
+              <figcaption>
+                Photo:
+                <a href={area.creditUrl} target="_blank" rel="noopener noreferrer">{area.credit}</a>
+              </figcaption>
+            </figure>
+
+            <div class="stay-detail__body">
+              <div class="stay-detail__heading">
+                <span class="stay-detail__zh" lang="zh-CN">{area.zh}</span>
+                <h3>{area.name}</h3>
               </div>
-              <div>
-                <dt>Main tradeoff</dt>
-                <dd>{area.tradeoff}.</dd>
+              <strong class="stay-detail__verdict">{area.verdict}</strong>
+              <p class="stay-detail__character">{area.character}.</p>
+
+              <div class="stay-detail__facts">
+                <div>
+                  <span>Transit</span>
+                  <strong>{area.transitRating}</strong>
+                  <small>{area.transport}.</small>
+                </div>
+                <div>
+                  <span>Best for</span>
+                  <strong>{area.bestFor}</strong>
+                  <small>{area.bookingTip}</small>
+                </div>
               </div>
-              <div>
-                <dt>Getting around</dt>
-                <dd>{area.transport}.</dd>
+
+              <div class="stay-detail__balance">
+                <div>
+                  <span>Strengths</span>
+                  <p>{area.strengths}.</p>
+                </div>
+                <div>
+                  <span>Watch out</span>
+                  <p>{area.tradeoff}.</p>
+                </div>
               </div>
-            </dl>
-            <a href={area.href}>Read the full area notes <span aria-hidden="true">→</span></a>
+
+              <div class="stay-detail__who">
+                <h4>Who should stay here?</h4>
+                <p>{area.whoFor}.</p>
+                <p class="stay-detail__skip"><strong>Skip it if</strong> {area.skipIf}.</p>
+              </div>
+
+              <a href={area.href}>Read the full area notes <span aria-hidden="true">→</span></a>
+            </div>
           </article>
         ))}
       </div>
@@ -70,23 +117,40 @@ import { stayAreas } from '../../../data/decision-pages';
         <thead>
           <tr>
             <th scope="col">Area</th>
-            <th scope="col">Best for</th>
-            <th scope="col">Transport</th>
-            <th scope="col">Tradeoff</th>
+            <th scope="col">Lodging style</th>
+            <th scope="col">Transit</th>
+            <th scope="col">Watch out</th>
           </tr>
         </thead>
         <tbody>
           {stayAreas.map((area) => (
             <tr>
               <th scope="row">{area.name}</th>
-              <td>{area.bestFor}</td>
-              <td>{area.transport}</td>
+              <td>{area.character}</td>
+              <td><strong>{area.transitRating}</strong><br />{area.transport}</td>
               <td>{area.tradeoff}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+
+    <aside class="stay-recommendation" aria-labelledby="stay-recommendation-title">
+      <div class="stay-recommendation__intro">
+        <span>First-time recommendation</span>
+        <h3 id="stay-recommendation-title">Stay in Jiefangbei. Book for access, not the view.</h3>
+      </div>
+      <div class="stay-recommendation__body">
+        <p>For a first trip of two to four nights, Jiefangbei removes the most friction: dinner, metro, Hongyadong and the riverfront are all within a short walk.</p>
+        <ul>
+          <li><strong>Book within 5–10 minutes of a Line 1 or Line 2 entrance</strong> and choose a room set back from the main road.</li>
+          <li><strong>Choose Nan’an instead</strong> only when a river view is the point of the stay and you are comfortable using Didi after dark.</li>
+          <li><strong>Use Guanyinqiao for a layover or a tighter budget</strong>, especially if Line 3 to the airport matters.</li>
+          <li><strong>Use Shapingba only when rail departures drive the plan</strong>, such as an early Dazu or Wulong trip.</li>
+        </ul>
+        <a href="/guides/first-time-chongqing-guide/">Continue to the first-time Chongqing guide <span aria-hidden="true">→</span></a>
+      </div>
+    </aside>
   </div>
 </section>
 
@@ -126,6 +190,30 @@ import { stayAreas } from '../../../data/decision-pages';
       var(--paper-deep);
   }
 
+  .stay-module--lead {
+    padding-block: clamp(24px, 3vw, 34px) clamp(48px, 6vw, 76px);
+  }
+
+  .stay-module--lead .decision-module__head {
+    gap: 18px 44px;
+    margin-bottom: 18px;
+  }
+
+  .stay-module--lead .decision-module__head h2 {
+    margin-top: 6px;
+    font-size: clamp(1.9rem, 3vw, 2.65rem);
+    line-height: 1;
+  }
+
+  .stay-module--lead .decision-module__head p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .stay-module--lead .stay-map {
+    min-height: 390px;
+  }
+
   .decision-module__head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
@@ -162,7 +250,7 @@ import { stayAreas } from '../../../data/decision-pages';
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
     gap: 18px;
-    align-items: stretch;
+    align-items: start;
   }
 
   .stay-map-panel,
@@ -174,11 +262,14 @@ import { stayAreas } from '../../../data/decision-pages';
   }
 
   .stay-map-panel {
+    display: flex;
+    flex-direction: column;
     padding: 14px;
   }
 
   .stay-map {
     position: relative;
+    flex: none;
     min-height: 430px;
     overflow: hidden;
     border-radius: 3px;
@@ -296,11 +387,48 @@ import { stayAreas } from '../../../data/decision-pages';
   }
 
   .stay-detail {
-    padding: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
   }
 
   .stay-detail article[hidden] {
     display: none;
+  }
+
+  .stay-detail__media {
+    margin: 0;
+    background: var(--paper-deep);
+  }
+
+  .stay-detail__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .stay-detail__media figcaption {
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 0.56rem;
+    line-height: 1.4;
+  }
+
+  .stay-detail__media figcaption a {
+    color: inherit;
+    text-underline-offset: 0.15em;
+  }
+
+  .stay-detail__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(22px, 3vw, 34px);
   }
 
   .stay-detail__zh {
@@ -311,7 +439,7 @@ import { stayAreas } from '../../../data/decision-pages';
   }
 
   .stay-detail h3 {
-    margin-top: 5px;
+    margin-top: 3px;
     font-family: var(--serif);
     font-size: clamp(2.2rem, 4vw, 3.4rem);
     font-weight: 400;
@@ -319,14 +447,14 @@ import { stayAreas } from '../../../data/decision-pages';
     line-height: 0.98;
   }
 
-  .stay-detail article > strong {
+  .stay-detail__verdict {
     display: block;
     margin-top: 16px;
     color: var(--jade);
     font-size: 0.82rem;
   }
 
-  .stay-detail article > p {
+  .stay-detail__character {
     max-width: 560px;
     margin-top: 7px;
     color: var(--muted);
@@ -334,22 +462,25 @@ import { stayAreas } from '../../../data/decision-pages';
     line-height: 1.55;
   }
 
-  .stay-detail dl {
+  .stay-detail__facts {
     display: grid;
-    gap: 0;
-    margin-top: 22px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 20px;
     border-top: 1px solid var(--line);
-  }
-
-  .stay-detail dl div {
-    display: grid;
-    grid-template-columns: 116px minmax(0, 1fr);
-    gap: 16px;
-    padding: 12px 0;
     border-bottom: 1px solid var(--line);
   }
 
-  .stay-detail dt {
+  .stay-detail__facts > div {
+    padding: 12px 0;
+  }
+
+  .stay-detail__facts > div + div {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+
+  .stay-detail__facts span {
+    display: block;
     color: var(--muted);
     font-size: 0.59rem;
     font-weight: 700;
@@ -357,14 +488,76 @@ import { stayAreas } from '../../../data/decision-pages';
     text-transform: uppercase;
   }
 
-  .stay-detail dd {
-    margin: 0;
+  .stay-detail__facts strong {
+    display: block;
+    margin-top: 3px;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  .stay-detail__facts small {
+    display: block;
+    margin-top: 4px;
     color: var(--ink-soft);
-    font-size: 0.76rem;
+    font-size: 0.68rem;
     line-height: 1.45;
   }
 
-  .stay-detail article > a {
+  .stay-detail__balance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .stay-detail__balance span {
+    color: var(--jade);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stay-detail__balance p {
+    margin-top: 5px;
+    color: var(--ink-soft);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .stay-detail__who {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stay-detail__who h4 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .stay-detail__who p {
+    margin-top: 6px;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .stay-detail__skip strong {
+    color: var(--terra-dark);
+  }
+
+  .stay-detail__body > a {
     display: inline-flex;
     margin-top: 20px;
     color: var(--terra-dark);
@@ -385,7 +578,7 @@ import { stayAreas } from '../../../data/decision-pages';
 
   .stay-compare table {
     width: 100%;
-    min-width: 860px;
+    min-width: 960px;
     border-collapse: collapse;
     font-size: 0.72rem;
     line-height: 1.45;
@@ -427,6 +620,85 @@ import { stayAreas } from '../../../data/decision-pages';
     font-weight: 400;
   }
 
+  .stay-compare tbody td strong {
+    color: var(--jade);
+    font-size: 0.7rem;
+  }
+
+  .stay-recommendation {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    gap: 28px 56px;
+    margin-top: 18px;
+    padding: clamp(26px, 4vw, 44px);
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .stay-recommendation__intro span {
+    color: var(--gold);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stay-recommendation h3 {
+    max-width: 430px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 2.8vw, 2.7rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .stay-recommendation__body > p {
+    max-width: 560px;
+    color: rgba(251, 247, 238, 0.7);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+
+  .stay-recommendation ul {
+    display: grid;
+    gap: 0;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stay-recommendation li {
+    padding: 10px 0;
+    border-top: 1px solid rgba(251, 247, 238, 0.16);
+    color: rgba(251, 247, 238, 0.68);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .stay-recommendation li strong {
+    color: var(--cream);
+  }
+
+  .stay-recommendation__body > a {
+    display: inline-flex;
+    margin-top: 16px;
+    color: var(--gold);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(210, 166, 76, 0.55);
+    padding-bottom: 2px;
+  }
+
+  @media (min-width: 961px) {
+    .stay-module--lead .stay-map-panel {
+      position: sticky;
+      top: 104px;
+    }
+  }
+
   @media (max-width: 960px) {
     .stay-explorer {
       grid-template-columns: 1fr;
@@ -434,6 +706,14 @@ import { stayAreas } from '../../../data/decision-pages';
 
     .stay-map {
       min-height: 360px;
+    }
+
+    .stay-module--lead .stay-map {
+      min-height: 350px;
+    }
+
+    .stay-recommendation {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -458,15 +738,42 @@ import { stayAreas } from '../../../data/decision-pages';
       white-space: nowrap;
     }
 
-    .stay-detail dl div {
+    .stay-detail__facts {
       grid-template-columns: 1fr;
-      gap: 4px;
+    }
+
+    .stay-detail__facts > div + div {
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stay-module--lead {
+      padding-top: 18px;
+    }
+
+    .stay-module--lead .decision-module__head {
+      gap: 0;
+    }
+
+    .stay-module--lead .decision-module__head p {
+      display: none;
+    }
+
+    .stay-detail__balance {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 520px) {
     .stay-map {
       min-height: 290px;
+    }
+
+    .stay-module--lead .stay-map {
+      min-height: 300px;
     }
 
     .stay-pin {

@@ -118,7 +118,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
     <ArticleMasthead article={article} category={category} verification={verification} layout={layout} />
 
     {quickFactsInBand && (
-      <div class="article-facts-band">
+      <div class:list={['article-facts-band', article.id === 'where-to-stay-chongqing' && 'article-facts-band--stay-hub']}>
         <div class="wrap">
           <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
         </div>

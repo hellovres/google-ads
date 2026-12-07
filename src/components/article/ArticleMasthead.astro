@@ -24,10 +24,11 @@ const { article, category, verification, layout } = Astro.props;
 const layoutMeta = articleLayoutMeta[layout];
 const heroSpec = mediaSpecs.articleHero;
 const showLayoutLabel = layout !== 'standard';
+const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
 ---
 
 <header
-  class:list={['article-header', `article-header--${layout}`]}
+  class:list={['article-header', `article-header--${layout}`, isStayHub && 'article-header--stay-hub']}
   data-layout={layout}
   style={`--article-hero-aspect: ${layoutMeta.heroAspect};`}
 >
@@ -57,7 +58,7 @@ const showLayoutLabel = layout !== 'standard';
 
       {layout === 'seasonal' ? (
         <SeasonalHeroCollage />
-      ) : (
+      ) : isStayHub ? null : (
         <figure class="article-hero">
           <ResponsiveImage
             src={article.data.heroImage}
@@ -148,6 +149,38 @@ const showLayoutLabel = layout !== 'standard';
     font-size: clamp(2.8rem, 5.5vw, 5.4rem);
   }
 
+  .article-header--stay-hub {
+    padding: 18px 0 14px;
+  }
+
+  .article-header--stay-hub .article-header__grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 10px;
+  }
+
+  .article-header--stay-hub .article-header__tag {
+    margin-bottom: 8px;
+  }
+
+  .article-header--stay-hub .article-title {
+    max-width: 1100px;
+    margin: 0 0 12px;
+    font-size: clamp(2.45rem, 4.1vw, 4.15rem);
+    line-height: 0.95;
+  }
+
+  .article-header--stay-hub .article-deck {
+    max-width: 840px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .article-header--stay-hub .article-meta {
+    gap: 8px 20px;
+    margin-top: 14px;
+  }
+
   .article-header--transport {
     padding-bottom: 46px;
   }
@@ -211,6 +244,19 @@ const showLayoutLabel = layout !== 'standard';
     .article-header--practical .article-title {
       font-size: clamp(2.7rem, 10vw, 4.4rem);
     }
+
+    .article-header--stay-hub {
+      padding: 16px 0 12px;
+    }
+
+    .article-header--stay-hub .article-header__grid {
+      gap: 0;
+      margin-top: 8px;
+    }
+
+    .article-header--stay-hub .article-title {
+      font-size: clamp(2.2rem, 10vw, 3.4rem);
+    }
   }
 
   @media (max-width: 560px) {
@@ -224,6 +270,25 @@ const showLayoutLabel = layout !== 'standard';
 
     .article-hero :global(img) {
       aspect-ratio: 4 / 3;
+    }
+
+    .article-header--stay-hub {
+      padding-top: 14px;
+    }
+
+    .article-header--stay-hub .article-title {
+      font-size: clamp(1.95rem, 8.2vw, 2.6rem);
+      line-height: 0.96;
+    }
+
+    .article-header--stay-hub .article-deck {
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .article-header--stay-hub .article-meta {
+      margin-top: 12px;
+      gap: 7px 16px;
     }
   }
 </style>

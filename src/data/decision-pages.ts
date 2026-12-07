@@ -82,8 +82,17 @@ export type StayArea = {
   name: string;
   zh: string;
   position: { x: number; y: number };
+  image: string;
+  alt: string;
+  credit: string;
+  creditUrl: string;
   verdict: string;
   bestFor: string;
+  character: string;
+  transitRating: string;
+  whoFor: string;
+  skipIf: string;
+  bookingTip: string;
   strengths: string;
   tradeoff: string;
   transport: string;
@@ -96,11 +105,20 @@ export const stayAreas: StayArea[] = [
     name: 'Jiefangbei',
     zh: '解放碑',
     position: { x: 55, y: 54 },
+    image: '/images/articles/stay/jiefangbei-960.jpg',
+    alt: 'Pedestrians walking through the Jiefangbei pedestrian district beneath Chongqing towers',
+    credit: 'HoweyYuan / Wikimedia Commons, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg',
     verdict: 'The easiest first base',
-    bestFor: 'First trips, short stays and travellers who want to walk out to dinner',
+    bestFor: 'First trips and short stays',
+    character: 'International chains, business hotels and serviced apartments above the pedestrian core',
+    transitRating: 'Best overall',
+    whoFor: 'First-time visitors, short trips and anyone who wants dinner, metro and the river within a short walk',
+    skipIf: 'You need quiet nights or a guaranteed river view; the busiest blocks stay loud late',
+    bookingTip: 'Confirm the room is set back from the main road.',
     strengths: 'Central hotels, Hongyadong, the cableway and multiple metro lines',
     tradeoff: 'Higher prices, traffic and noise around the busiest streets',
-    transport: 'Metro Lines 1 and 2 nearby, with easy access to central sights',
+    transport: 'Lines 1 and 2 are close, with easy access to the central sights',
     href: '#jiefangbei',
   },
   {
@@ -108,11 +126,20 @@ export const stayAreas: StayArea[] = [
     name: 'Nan’an / Nanbin',
     zh: '南岸 / 南滨路',
     position: { x: 43, y: 73 },
+    image: '/images/articles/stay/nanbin-960.jpg',
+    alt: 'High-rise hotels and the riverside road along Nanbin Road in Nan’an',
+    credit: '重庆轨交18 / Wikimedia Commons, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg',
     verdict: 'Choose the view over convenience',
-    bestFor: 'Couples, photographers and travellers staying more than two nights',
+    bestFor: 'Views and slower trips',
+    character: 'River-view rooms, boutique stays and quieter residential streets along the south bank',
+    transitRating: 'Taxi-first',
+    whoFor: 'Couples, photographers and slower trips where the skyline view is part of the stay',
+    skipIf: 'You want to step out of the hotel into the main sights or rely on the metro for every trip',
+    bookingTip: 'Confirm the view direction and plan on taxis after dark.',
     strengths: 'River-view hotels, skyline panoramas and a quieter evening atmosphere',
     tradeoff: 'More cross-river trips and fewer useful metro options by the waterfront',
-    transport: 'Taxis and Didi are often practical for hillside hotels and late dinners',
+    transport: 'Didi and taxis are often the practical choice for hillside hotels and late dinners',
     href: '#nanan',
   },
   {
@@ -120,11 +147,20 @@ export const stayAreas: StayArea[] = [
     name: 'Guanyinqiao',
     zh: '观音桥',
     position: { x: 36, y: 34 },
+    image: '/images/articles/stay/guanyinqiao-960.jpg',
+    alt: 'The Paradise Walk mall entrance in Guanyinqiao at night',
+    credit: 'ZFGTO / Wikimedia Commons, CC BY-SA 3.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:%E8%A7%82%E9%9F%B3%E6%A1%A5%E6%AD%A5%E8%A1%8C%E8%A1%97.jpg',
     verdict: 'Best value and airport access',
-    bestFor: 'Food-focused trips, nightlife and travellers using Line 3',
+    bestFor: 'Value, food and airport access',
+    character: 'Modern malls, mid-range chains and a dense late-night food scene',
+    transitRating: 'Best for the airport',
+    whoFor: 'Value-focused travellers, night owls and one-night layovers',
+    skipIf: 'This is your only Chongqing trip and you want the classic peninsula atmosphere',
+    bookingTip: 'Check the walk to Line 3 before booking.',
     strengths: 'Malls, restaurants, hotels at several price points and direct airport rail access',
     tradeoff: 'Less atmospheric for a first visit and farther from the classic riverfront sights',
-    transport: 'Metro Line 3 is useful for the airport and cross-city movements',
+    transport: 'Line 3 is direct to the airport and useful for cross-city movements',
     href: '#guanyinqiao',
   },
   {
@@ -132,11 +168,20 @@ export const stayAreas: StayArea[] = [
     name: 'Shapingba',
     zh: '沙坪坝',
     position: { x: 24, y: 25 },
+    image: '/images/articles/stay/shapingba-960.jpg',
+    alt: 'The north facade of Shapingba Railway Station in Chongqing',
+    credit: 'N509FZ / Wikimedia Commons, CC BY-SA 4.0',
+    creditUrl: 'https://commons.wikimedia.org/wiki/File:North_fa%C3%A7ade_of_Shapingba_Railway_Station_(20180217105430).jpg',
     verdict: 'Put rail departures first',
-    bestFor: 'Day trips, university visits and early departures from Shapingba station',
+    bestFor: 'Rail departures and day trips',
+    character: 'University-area hotels, budget rooms and fast rail links to the west',
+    transitRating: 'Rail-first',
+    whoFor: 'Early train departures, day trips to Dazu or Wulong and repeat visitors',
+    skipIf: 'Your itinerary is built around Hongyadong, the cableway and Jiefangbei',
+    bookingTip: 'Confirm which station entrance is closest to the hotel.',
     strengths: 'Rail connections, student food and lower hotel prices',
     tradeoff: 'A longer trip to the central peninsula and fewer first-night sights nearby',
-    transport: 'Metro Line 1 and regional rail make departures straightforward',
+    transport: 'Line 1 and regional rail make departures straightforward',
     href: '#shapingba',
   },
 ];

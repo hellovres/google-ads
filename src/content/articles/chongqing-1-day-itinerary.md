@@ -3,7 +3,7 @@ title: "One Day in Chongqing: The Compact Route That Still Feels Full"
 description: "A one-day Chongqing itinerary for a layover or short stay, linking Liziba, Jiefangbei, the cableway and Hongyadong."
 category: "itineraries"
 pubDate: 2026-11-19
-updatedDate: 2026-11-22
+updatedDate: 2026-12-07
 readingTime: 7
 heroImage: "/images/art-one-day.svg"
 heroAlt: "Illustrated one-day loop through central Chongqing"
@@ -17,7 +17,7 @@ quickFacts:
   - label: "Walking"
     value: "Moderate"
   - label: "End"
-    value: "Hongyadong"
+    value: "Qiansimen"
 photoSpots:
   - name: "Liziba"
     note: "Morning light and fewer people on the viewing platform."

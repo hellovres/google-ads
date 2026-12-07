@@ -3,6 +3,15 @@ export type ItineraryStop = {
   title: string;
   note: string;
   transport?: string;
+  phase?: string;
+  duration?: string;
+  walking?: string;
+  walkingNote?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  imageCreditUrl?: string;
+  mapPosition?: { x: number; y: number };
 };
 
 export type ItineraryDay = {
@@ -29,30 +38,96 @@ export const itineraryPlans: Record<string, ItineraryPlan> = {
         stops: [
           {
             time: '08:00',
-            title: 'Liziba monorail view',
-            note: 'Watch two or three trains, then walk downhill for the wider angle.',
+            phase: 'Morning',
+            title: 'Liziba monorail crossing',
+            note: 'Watch two or three trains from the street-level platform, then walk downhill for the wider angle.',
             transport: 'Metro Line 2',
+            duration: '45–60 min',
+            walking: 'Easy',
+            walkingNote: '10–15 min · station stairs or lifts',
+            image: '/images/articles/itinerary/liziba-960.jpg',
+            imageAlt: 'A monorail passing through the Liziba apartment building in Chongqing',
+            imageCredit: 'David290 / Wikimedia Commons, CC BY-SA 4.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:%E6%9D%8E%E5%AD%90%E5%9D%9D%E7%AB%99%E8%BD%BB%E8%BD%A8%E7%A9%BF%E6%A5%BC_0023.png',
+            mapPosition: { x: 23, y: 55 },
           },
           {
-            time: '10:30',
-            title: 'Jiefangbei and noodle breakfast',
-            note: 'Use the pedestrian core for orientation, coffee and a short food stop.',
+            time: '09:45',
+            phase: 'Morning',
+            title: 'Breakfast and Jiefangbei',
+            note: 'Eat xiaomian near Linjiangmen, walk the square and stepped lanes, then keep lunch light before the river crossing.',
             transport: 'Metro + walking',
+            duration: '2–2.5 h',
+            walking: 'Moderate',
+            walkingNote: '20–30 min · slopes and stairs',
+            image: '/images/articles/stay/jiefangbei-960.jpg',
+            imageAlt: 'Pedestrians walking through the Jiefangbei pedestrian district beneath Chongqing towers',
+            imageCredit: 'HoweyYuan / Wikimedia Commons, CC BY-SA 4.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Jiefangbei_CBD_20240721.jpg',
+            mapPosition: { x: 54, y: 45 },
           },
           {
             time: '13:30',
+            phase: 'Afternoon',
             title: 'Yangtze River Cableway',
-            note: 'Cross one way, then walk a short section of Nanbin Road.',
+            note: 'Cross one way from Yuzhong to Nan’an. Book ahead when possible and treat the queue as part of the stop.',
             transport: 'Taxi + cableway',
+            duration: '60–90 min',
+            walking: 'Low',
+            walkingNote: '5–10 min · station stairs or lifts',
+            image: '/images/articles/itinerary/cableway-960.jpg',
+            imageAlt: 'A Yangtze River Cableway cabin crossing the river with Chongqing behind it',
+            imageCredit: '慕尼黑啤酒 / Wikimedia Commons, CC BY 3.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Chongqing_Changjiang_Cableway.jpg',
+            mapPosition: { x: 64, y: 61 },
           },
           {
-            time: '19:30',
-            title: 'Hongyadong and Qiansimen Bridge',
-            note: 'Arrive before blue hour and leave before the narrow lanes peak.',
+            time: '15:15',
+            phase: 'Afternoon',
+            title: 'Nanbin Road riverfront',
+            note: 'Walk a short section of the promenade or stop for a drink. Do not try to cover the whole road before dinner.',
+            transport: 'Walking + taxi',
+            duration: '60–75 min',
+            walking: 'Easy',
+            walkingNote: '10–20 min · mostly flat promenade',
+            image: '/images/articles/stay/nanbin-960.jpg',
+            imageAlt: 'High-rise hotels and the riverside road along Nanbin Road in Nan’an',
+            imageCredit: '重庆轨交18 / Wikimedia Commons, CC BY-SA 4.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:%E5%8D%97%E6%BB%A8%E8%B7%AF.jpg',
+            mapPosition: { x: 79, y: 74 },
+          },
+          {
+            time: '19:00',
+            phase: 'Evening',
+            title: 'Hongyadong at blue hour',
+            note: 'Eat near Jiefangbei, then arrive before the lights peak. Stay outside the complex if the narrow lanes are packed.',
+            transport: 'Metro + walking',
+            duration: '60–90 min',
+            walking: 'Moderate',
+            walkingNote: '15–25 min · stairs and crowds',
+            image: '/images/first-visit/night-hongyadong-960.jpg',
+            imageAlt: 'Hongyadong stilt buildings illuminated at night in Chongqing',
+            imageCredit: 'Yumeto / Wikimedia Commons, CC BY-SA 4.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:20250521_Hongyadong_(223429).jpg',
+            mapPosition: { x: 56, y: 30 },
+          },
+          {
+            time: '20:15',
+            phase: 'Evening',
+            title: 'Qiansimen Bridge view',
+            note: 'Walk onto the bridge for the classic Hongyadong frame, then return through Jiefangbei at an easy pace.',
             transport: 'Walking',
+            duration: '30–45 min',
+            walking: 'Moderate',
+            walkingNote: '15–20 min · bridge approach and stairs',
+            image: '/images/articles/itinerary/qiansimen-960.jpg',
+            imageAlt: 'Qiansimen Bridge lit above the Jialing River at night in Chongqing',
+            imageCredit: 'HoweyYuan / Wikimedia Commons, CC BY-SA 4.0',
+            imageCreditUrl: 'https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge.jpg',
+            mapPosition: { x: 70, y: 22 },
           },
         ],
-        route: ['Liziba', 'Jiefangbei', 'Cableway', 'Nanbin Road', 'Hongyadong'],
+        route: ['Liziba', 'Jiefangbei', 'Cableway', 'Nanbin Road', 'Hongyadong', 'Qiansimen Bridge'],
       },
     ],
   },

@@ -17,7 +17,7 @@ const { layout, article } = Astro.props;
 ---
 
 {layout === 'seasonal' && <SeasonMagazine />}
-{layout === 'stay' && <StayDecision />}
+{layout === 'stay' && <StayDecision pageId={article.id} />}
 {layout === 'transport' && <TransportDecision />}
 {layout === 'food' && <FoodDecision />}
 {layout === 'itinerary' && <ItineraryDecision articleId={article.id} />}
