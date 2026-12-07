@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ArticleCard from '../../components/ArticleCard.astro';
+import CategoryHubShowcase from '../../components/CategoryHubShowcase.astro';
 import PhraseList from '../../components/PhraseList.astro';
 import { getAllArticles, getArticlesByCategory, articlePath } from '../../lib/articles';
 import { categories, categoryOrder, type CategorySlug } from '../../lib/categories';
@@ -285,20 +285,7 @@ const jsonLd = {
     </>
   ) : (
     <>
-      <section class="section">
-        <div class="wrap">
-          <div class="article-list">
-            {articles.map((article, index) => (
-              <a class="list-row" href={articlePath(article)}>
-                <span class="list-num">{String(index + 1).padStart(2, '0')}</span>
-                <span class="list-title">{article.data.title}</span>
-                <span class="list-desc">{article.data.description}</span>
-                <span class="list-meta">{article.data.readingTime} min read</span>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CategoryHubShowcase category={category} articles={articles} />
 
       <section class="section-tight section-rule">
         <div class="wrap phrase-panel">
@@ -308,20 +295,6 @@ const jsonLd = {
             <p>{category.description}</p>
           </div>
           <PhraseList phrases={category.phrases} />
-        </div>
-      </section>
-
-      <section class="section section-rule">
-        <div class="wrap">
-          <div class="section-head">
-            <div>
-              <span class="eyebrow" style="color: var(--terra);">Go deeper</span>
-              <h2 style="margin-top: 16px;">Selected guides.</h2>
-            </div>
-          </div>
-          <div class="card-grid">
-            {articles.slice(0, 3).map((article) => <ArticleCard article={article} />)}
-          </div>
         </div>
       </section>
     </>

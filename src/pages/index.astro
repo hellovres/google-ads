@@ -35,54 +35,81 @@ const popularPlaces = [
   },
 ];
 
-const essentials = [
+const essentialGroups = [
   {
-    label: 'Arrival',
-    title: 'Airport to the city',
-    note: 'Metro, the K01 express, taxi and realistic transfer times.',
-    href: '/practical/chongqing-airport-to-city/',
+    id: 'prepare',
+    index: '01',
+    label: 'Before you fly',
+    title: 'Set up the trip before the airport.',
+    note: 'The three checks that prevent most first-day friction.',
+    items: [
+      {
+        label: 'Entry',
+        title: 'Visa and entry rules',
+        note: '240-hour transit, eligibility and onward-ticket checks.',
+        href: '/practical/240-hour-visa-free-transit/',
+      },
+      {
+        label: 'Payments',
+        title: 'Alipay and WeChat Pay',
+        note: 'Set up a foreign card before your first purchase.',
+        href: '/practical/alipay-wechat-pay-foreigners/',
+      },
+      {
+        label: 'Internet',
+        title: 'eSIM and connectivity',
+        note: 'Choose and test data before you land.',
+        href: '/practical/esim-connectivity/',
+      },
+    ],
   },
   {
-    label: 'Payments',
-    title: 'Alipay and WeChat Pay',
-    note: 'Set up a foreign card before your first purchase.',
-    href: '/practical/alipay-wechat-pay-foreigners/',
+    id: 'arrive',
+    index: '02',
+    label: 'First 24 hours',
+    title: 'Land, check in and find your bearings.',
+    note: 'Airport transfers, hotel registration and maps that work in China.',
+    items: [
+      {
+        label: 'Arrival',
+        title: 'Airport to the city',
+        note: 'Metro, the K01 express, taxi and realistic transfer times.',
+        href: '/practical/chongqing-airport-to-city/',
+      },
+      {
+        label: 'Hotels',
+        title: 'Check in with a foreign passport',
+        note: 'Registration, deposits and the booking details that matter.',
+        href: '/practical/hotels-foreign-passport/',
+      },
+      {
+        label: 'Maps',
+        title: 'Navigate in English',
+        note: 'Amap, Baidu and Apple Maps, plus a Chinese-address backup.',
+        href: '/practical/maps-in-china/',
+      },
+    ],
   },
   {
-    label: 'Transport',
-    title: 'Metro, taxi and Didi',
-    note: 'QR codes, exits, fares and the fastest way through the city.',
-    href: '/practical/metro-didi-guide/',
-  },
-  {
-    label: 'Entry',
-    title: 'Visa and entry rules',
-    note: '240-hour transit, eligibility and onward-ticket checks.',
-    href: '/practical/240-hour-visa-free-transit/',
-  },
-  {
-    label: 'Internet',
-    title: 'eSIM and connectivity',
-    note: 'Choose and test data before you land.',
-    href: '/practical/esim-connectivity/',
-  },
-  {
-    label: 'Maps',
-    title: 'Navigate in English',
-    note: 'Amap, Baidu and Apple Maps, plus a Chinese-address backup.',
-    href: '/practical/maps-in-china/',
-  },
-  {
-    label: 'Hotels',
-    title: 'Book with a foreign passport',
-    note: 'Registration, deposits and the platforms that work.',
-    href: '/practical/hotels-foreign-passport/',
-  },
-  {
-    label: 'Tickets',
-    title: 'Book timed entry',
-    note: 'Official mini programs, passport fields and counter fallbacks.',
-    href: '/practical/ticket-booking-wechat-mini-programs/',
+    id: 'road',
+    index: '03',
+    label: 'On the road',
+    title: 'Move through the city without losing time.',
+    note: 'Everyday transport and the bookings that need advance planning.',
+    items: [
+      {
+        label: 'Transport',
+        title: 'Metro, taxi and Didi',
+        note: 'QR codes, exits, fares and the fastest way through the city.',
+        href: '/practical/metro-didi-guide/',
+      },
+      {
+        label: 'Tickets',
+        title: 'Book timed entry',
+        note: 'Official mini programs, passport fields and counter fallbacks.',
+        href: '/practical/ticket-booking-wechat-mini-programs/',
+      },
+    ],
   },
 ];
 
@@ -155,17 +182,28 @@ const organizationJsonLd = {
           <span class="kicker">Essential travel information</span>
           <h2 id="essentials-title">Set up the practical details.</h2>
         </div>
-        <p>Visa, payments, data, maps and transport. The small decisions that make the rest of the trip feel simple.</p>
+        <p>Use the guide in the order the trip happens: before you fly, during your first 24 hours and on the road.</p>
       </header>
 
-      <div class="essentials-grid">
-        {essentials.map((item, index) => (
-          <a href={item.href}>
-            <span class="essentials-grid__index">{String(index + 1).padStart(2, '0')} / {item.label}</span>
-            <strong>{item.title}</strong>
-            <span class="essentials-grid__note">{item.note}</span>
-            <span class="essentials-grid__arrow" aria-hidden="true">↗</span>
-          </a>
+      <div class="essentials-groups">
+        {essentialGroups.map((group) => (
+          <section class:list={['essentials-group', `essentials-group--${group.id}`]} aria-labelledby={`essential-${group.id}`}>
+            <header class="essentials-group__head">
+              <span class="essentials-group__index">{group.index} / {group.label}</span>
+              <h3 id={`essential-${group.id}`}>{group.title}</h3>
+              <p>{group.note}</p>
+            </header>
+            <div class="essential-links">
+              {group.items.map((item) => (
+                <a href={item.href}>
+                  <span class="essential-links__label">{item.label}</span>
+                  <strong>{item.title}</strong>
+                  <span class="essential-links__note">{item.note}</span>
+                  <span class="essential-links__arrow" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </section>
         ))}
       </div>
     </div>
@@ -317,73 +355,118 @@ const organizationJsonLd = {
     line-height: 1.6;
   }
 
-  .essentials-grid {
+  .essentials-groups {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line-strong);
   }
 
-  .essentials-grid a {
+  .essentials-group {
+    --group-accent: var(--terra);
+    display: grid;
+    align-content: start;
+    gap: 22px;
+    padding: 26px 30px 20px 0;
+    border-top: 3px solid var(--group-accent);
+    border-right: 1px solid var(--line);
+    margin-top: -1px;
+  }
+
+  .essentials-group:nth-child(2) {
+    padding-left: 30px;
+  }
+
+  .essentials-group:last-child {
+    padding-right: 0;
+    padding-left: 30px;
+    border-right: 0;
+  }
+
+  .essentials-group--prepare { --group-accent: var(--gold); }
+  .essentials-group--arrive { --group-accent: var(--jade); }
+  .essentials-group--road { --group-accent: #315b78; }
+
+  .essentials-group__head {
+    display: grid;
+    gap: 7px;
+  }
+
+  .essentials-group__index {
+    color: var(--group-accent);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .essentials-group__head h3 {
+    max-width: 330px;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 2.3vw, 2.1rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.03;
+  }
+
+  .essentials-group__head p {
+    max-width: 340px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .essential-links {
+    display: grid;
+  }
+
+  .essential-links a {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 22px;
-    gap: 5px 18px;
-    padding: 22px 18px 22px 0;
-    border-bottom: 1px solid var(--line);
+    grid-template-columns: minmax(0, 1fr) 18px;
+    gap: 4px 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
     text-decoration: none;
     transition: padding-left 180ms ease, color 180ms ease;
   }
 
-  .essentials-grid a:nth-child(odd) {
-    padding-right: 34px;
-    border-right: 1px solid var(--line);
-  }
-
-  .essentials-grid a:nth-child(even) {
-    padding-left: 34px;
-  }
-
-  .essentials-grid a:hover {
-    padding-left: 8px;
+  .essential-links a:hover {
+    padding-left: 6px;
     color: var(--terra);
   }
 
-  .essentials-grid a:nth-child(even):hover {
-    padding-left: 42px;
-  }
-
-  .essentials-grid__index {
+  .essential-links__label {
     grid-column: 1;
-    color: var(--terra);
-    font-size: 0.6rem;
+    color: var(--group-accent);
+    font-size: 0.58rem;
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
 
-  .essentials-grid strong {
+  .essential-links strong {
     grid-column: 1;
     font-family: var(--serif);
-    font-size: 1.4rem;
+    font-size: 1.24rem;
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.05;
   }
 
-  .essentials-grid__note {
+  .essential-links__note {
     grid-column: 1;
-    max-width: 420px;
     color: var(--muted);
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     line-height: 1.5;
   }
 
-  .essentials-grid__arrow {
+  .essential-links__arrow {
     grid-column: 2;
     grid-row: 1 / 4;
     align-self: center;
     justify-self: end;
-    font-size: 1.05rem;
+    color: var(--group-accent);
+    font-size: 0.94rem;
   }
 
   .home-trust {
@@ -426,6 +509,23 @@ const organizationJsonLd = {
     .map-popular__links {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
+
+    .essentials-groups {
+      grid-template-columns: 1fr;
+    }
+
+    .essentials-group,
+    .essentials-group:nth-child(2),
+    .essentials-group:last-child {
+      padding: 24px 0 22px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .essential-links {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0 24px;
+    }
   }
 
   @media (max-width: 860px) {
@@ -448,21 +548,8 @@ const organizationJsonLd = {
   }
 
   @media (max-width: 640px) {
-    .essentials-grid {
+    .essential-links {
       grid-template-columns: 1fr;
-    }
-
-    .essentials-grid a:nth-child(odd) {
-      padding-right: 0;
-      border-right: 0;
-    }
-
-    .essentials-grid a:nth-child(even) {
-      padding-left: 0;
-    }
-
-    .essentials-grid a:nth-child(even):hover {
-      padding-left: 8px;
     }
 
     .map-popular__links {
@@ -477,6 +564,6 @@ const organizationJsonLd = {
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .essentials-grid a { transition: none; }
+    .essential-links a { transition: none; }
   }
 </style>

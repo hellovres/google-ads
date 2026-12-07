@@ -1,0 +1,45 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  class?: string;
+  sizes?: string;
+  srcset?: string;
+  priority?: boolean;
+  objectPosition?: string;
+  style?: string;
+}
+
+const {
+  src,
+  alt,
+  width,
+  height,
+  class: className,
+  sizes,
+  srcset,
+  priority = false,
+  objectPosition,
+  style,
+} = Astro.props;
+
+const imageStyle = [objectPosition ? `object-position: ${objectPosition};` : '', style ?? '']
+  .filter(Boolean)
+  .join(' ');
+---
+
+<img
+  class={className}
+  src={src}
+  srcset={srcset}
+  sizes={sizes}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={priority ? 'high' : 'auto'}
+  style={imageStyle || undefined}
+/>

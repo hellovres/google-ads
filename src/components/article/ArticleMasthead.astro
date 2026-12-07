@@ -1,0 +1,224 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { articleLayoutMeta, type ResolvedArticleLayout } from '../../lib/article-layouts';
+import type { ArticleEntry } from '../../lib/articles';
+import type { Category } from '../../lib/categories';
+import { mediaSpecs } from '../../lib/media-specs';
+
+interface Verification {
+  className: string;
+  title: string;
+  label: string;
+}
+
+interface Props {
+  article: ArticleEntry;
+  category: Category;
+  verification: Verification;
+  layout: ResolvedArticleLayout;
+}
+
+const { article, category, verification, layout } = Astro.props;
+const layoutMeta = articleLayoutMeta[layout];
+const heroSpec = mediaSpecs.articleHero;
+const showLayoutLabel = layout !== 'standard';
+---
+
+<header
+  class:list={['article-header', `article-header--${layout}`]}
+  data-layout={layout}
+  style={`--article-hero-aspect: ${layoutMeta.heroAspect};`}
+>
+  <div class="wrap">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: category.name, href: `/${category.slug}/` },
+        { label: article.data.title },
+      ]}
+    />
+
+    <div class="article-header__grid">
+      <div class="article-header__copy">
+        {showLayoutLabel && <span class="article-header__tag">{layoutMeta.label}</span>}
+        <h1 class="display article-title">{article.data.title}</h1>
+        <p class="article-deck">{article.data.description}</p>
+        <div class="article-meta">
+          <span class="category-pill">{category.name}</span>
+          <span class={`verification-badge ${verification.className}`} title={verification.title}>
+            {verification.label}
+          </span>
+          <span>{article.data.readingTime} min read</span>
+          <span>Field guide</span>
+        </div>
+      </div>
+
+      <figure class="article-hero">
+        <ResponsiveImage
+          src={article.data.heroImage}
+          alt={article.data.heroAlt}
+          width={heroSpec.width}
+          height={heroSpec.height}
+          priority
+          objectPosition="center"
+        />
+        <figcaption>{article.data.heroAlt} · Hero image</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<style>
+  .article-header {
+    padding: 52px 0 36px;
+  }
+
+  .article-header__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+    margin-top: 25px;
+  }
+
+  .article-header__copy {
+    min-width: 0;
+  }
+
+  .article-header__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--terra);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .article-header__tag::before {
+    width: 22px;
+    height: 1px;
+    background: currentColor;
+    content: '';
+  }
+
+  .article-title {
+    margin-top: 0;
+  }
+
+  .article-hero {
+    min-width: 0;
+    margin: 0;
+  }
+
+  .article-hero :global(img) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--article-hero-aspect);
+    object-fit: cover;
+  }
+
+  .article-header--seasonal,
+  .article-header--stay,
+  .article-header--food,
+  .article-header--itinerary {
+    padding-bottom: 46px;
+  }
+
+  .article-header--seasonal .article-header__grid,
+  .article-header--stay .article-header__grid,
+  .article-header--food .article-header__grid,
+  .article-header--itinerary .article-header__grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.82fr);
+    align-items: end;
+    gap: clamp(30px, 5vw, 64px);
+  }
+
+  .article-header--seasonal .article-title,
+  .article-header--stay .article-title,
+  .article-header--food .article-title,
+  .article-header--itinerary .article-title {
+    font-size: clamp(2.8rem, 5.5vw, 5.4rem);
+  }
+
+  .article-header--transport {
+    padding-bottom: 46px;
+  }
+
+  .article-header--transport .article-header__grid {
+    grid-template-columns: minmax(280px, 0.68fr) minmax(0, 1.32fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 62px);
+  }
+
+  .article-header--transport .article-hero {
+    order: -1;
+  }
+
+  .article-header--transport .article-title {
+    font-size: clamp(2.8rem, 5vw, 4.9rem);
+  }
+
+  .article-header--place {
+    padding-bottom: 42px;
+  }
+
+  .article-header--place .article-header__grid {
+    gap: 24px;
+  }
+
+  .article-header--practical .article-header__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.82fr);
+    align-items: center;
+  }
+
+  .article-header--practical .article-title {
+    font-size: clamp(2.8rem, 5.2vw, 5rem);
+  }
+
+  @media (max-width: 860px) {
+    .article-header {
+      padding-top: 38px;
+    }
+
+    .article-header__grid,
+    .article-header--seasonal .article-header__grid,
+    .article-header--stay .article-header__grid,
+    .article-header--food .article-header__grid,
+    .article-header--itinerary .article-header__grid,
+    .article-header--transport .article-header__grid,
+    .article-header--practical .article-header__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .article-header--transport .article-hero {
+      order: 0;
+    }
+
+    .article-header--seasonal .article-title,
+    .article-header--stay .article-title,
+    .article-header--food .article-title,
+    .article-header--itinerary .article-title,
+    .article-header--transport .article-title,
+    .article-header--practical .article-title {
+      font-size: clamp(2.7rem, 10vw, 4.4rem);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .article-header {
+      padding-top: 30px;
+    }
+
+    .article-header__grid {
+      margin-top: 18px;
+    }
+
+    .article-hero :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

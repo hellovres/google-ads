@@ -1,0 +1,86 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import type { ResolvedArticleLayout } from '../../lib/article-layouts';
+
+interface Props {
+  facts: ArticleEntry['data']['quickFacts'];
+  layout: ResolvedArticleLayout;
+}
+
+const { facts, layout } = Astro.props;
+---
+
+{
+  facts.length > 0 && (
+    <dl class={`quick-facts quick-facts--${layout}`} aria-label="Decision summary">
+      {facts.map((fact) => (
+        <div>
+          <dt>{fact.label}</dt>
+          <dd>{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+<style>
+  .quick-facts--seasonal,
+  .quick-facts--stay,
+  .quick-facts--transport,
+  .quick-facts--food,
+  .quick-facts--itinerary,
+  .quick-facts--practical {
+    position: relative;
+    margin: 0;
+    padding-inline: 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+  }
+
+  .quick-facts--seasonal::before,
+  .quick-facts--stay::before,
+  .quick-facts--transport::before,
+  .quick-facts--food::before,
+  .quick-facts--itinerary::before,
+  .quick-facts--practical::before {
+    position: absolute;
+    inset: -1px auto -1px -1px;
+    width: 4px;
+    border-radius: 12px 0 0 12px;
+    background: var(--layout-accent, var(--terra));
+    content: '';
+  }
+
+  .quick-facts--seasonal { --layout-accent: var(--gold); }
+  .quick-facts--stay { --layout-accent: var(--jade); }
+  .quick-facts--transport { --layout-accent: #315b78; }
+  .quick-facts--food { --layout-accent: var(--terra); }
+  .quick-facts--itinerary { --layout-accent: #9b6a2f; }
+  .quick-facts--practical { --layout-accent: #315b78; }
+
+  .quick-facts--itinerary {
+    counter-reset: decision;
+  }
+
+  .quick-facts--itinerary div {
+    counter-increment: decision;
+  }
+
+  .quick-facts--itinerary dt::before {
+    margin-right: 6px;
+    color: var(--layout-accent);
+    content: counter(decision, decimal-leading-zero);
+  }
+
+  @media (max-width: 760px) {
+    .quick-facts--seasonal,
+    .quick-facts--stay,
+    .quick-facts--transport,
+    .quick-facts--food,
+    .quick-facts--itinerary,
+    .quick-facts--practical {
+      padding-inline: 14px;
+    }
+  }
+</style>

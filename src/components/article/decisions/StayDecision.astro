@@ -1,0 +1,493 @@
+---
+import { stayAreas } from '../../../data/decision-pages';
+---
+
+<section class="decision-module stay-module" aria-labelledby="stay-decision-title" data-stay-explorer>
+  <div class="wrap">
+    <header class="decision-module__head">
+      <div>
+        <span class="decision-module__kicker">Choose a base</span>
+        <h2 id="stay-decision-title">Stay where the day starts and ends easily.</h2>
+      </div>
+      <p>For a first trip, Jiefangbei removes the most friction. Choose Nan’an for the river, Guanyinqiao for value and Shapingba for rail departures.</p>
+    </header>
+
+    <div class="stay-explorer">
+      <div class="stay-map-panel">
+        <div class="stay-map" aria-label="Schematic map of Chongqing hotel areas">
+          <div class="stay-map__river stay-map__river--jialing">
+            <span>Jialing River</span>
+          </div>
+          <div class="stay-map__river stay-map__river--yangtze">
+            <span>Yangtze River</span>
+          </div>
+          <span class="stay-map__core">Central peninsula</span>
+          {stayAreas.map((area) => (
+            <button
+              class:list={['stay-pin', area.id === 'jiefangbei' && 'is-active']}
+              type="button"
+              data-stay-id={area.id}
+              aria-pressed={area.id === 'jiefangbei' ? 'true' : 'false'}
+              style={`--pin-x:${area.position.x}%;--pin-y:${area.position.y}%;`}
+            >
+              <span>{area.name}</span>
+            </button>
+          ))}
+        </div>
+        <p class="stay-map__note">Schematic base map, not to scale. Positions show the useful comparison, not hotel coordinates.</p>
+      </div>
+
+      <div class="stay-detail" aria-live="polite">
+        {stayAreas.map((area) => (
+          <article data-stay-panel={area.id} hidden={area.id !== 'jiefangbei'}>
+            <span class="stay-detail__zh" lang="zh-CN">{area.zh}</span>
+            <h3>{area.name}</h3>
+            <strong>{area.verdict}</strong>
+            <p>{area.bestFor}.</p>
+            <dl>
+              <div>
+                <dt>Why choose it</dt>
+                <dd>{area.strengths}.</dd>
+              </div>
+              <div>
+                <dt>Main tradeoff</dt>
+                <dd>{area.tradeoff}.</dd>
+              </div>
+              <div>
+                <dt>Getting around</dt>
+                <dd>{area.transport}.</dd>
+              </div>
+            </dl>
+            <a href={area.href}>Read the full area notes <span aria-hidden="true">→</span></a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="stay-compare">
+      <table>
+        <caption>Quick base comparison</caption>
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Best for</th>
+            <th scope="col">Transport</th>
+            <th scope="col">Tradeoff</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stayAreas.map((area) => (
+            <tr>
+              <th scope="row">{area.name}</th>
+              <td>{area.bestFor}</td>
+              <td>{area.transport}</td>
+              <td>{area.tradeoff}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stay-explorer]').forEach((explorer) => {
+    const buttons = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-stay-id]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-stay-panel]'));
+
+    const selectArea = (areaId: string) => {
+      buttons.forEach((button) => {
+        const active = button.dataset.stayId === areaId;
+        button.classList.toggle('is-active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.stayPanel !== areaId;
+      });
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (button.dataset.stayId) selectArea(button.dataset.stayId);
+      });
+    });
+  });
+</script>
+
+<style>
+  .decision-module {
+    padding-block: clamp(54px, 7vw, 92px);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .stay-module {
+    background:
+      linear-gradient(145deg, rgba(39, 99, 84, 0.09), transparent 48%),
+      var(--paper-deep);
+  }
+
+  .decision-module__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
+    gap: 24px 56px;
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .decision-module__kicker {
+    color: var(--jade);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .decision-module__head h2 {
+    max-width: 760px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .decision-module__head p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .stay-explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .stay-map-panel,
+  .stay-detail {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+  }
+
+  .stay-map-panel {
+    padding: 14px;
+  }
+
+  .stay-map {
+    position: relative;
+    min-height: 430px;
+    overflow: hidden;
+    border-radius: 3px;
+    background:
+      repeating-linear-gradient(0deg, rgba(21, 35, 29, 0.035) 0 1px, transparent 1px 44px),
+      repeating-linear-gradient(90deg, rgba(21, 35, 29, 0.035) 0 1px, transparent 1px 44px),
+      #e8eee7;
+  }
+
+  .stay-map__river {
+    position: absolute;
+    width: 78%;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(113, 166, 181, 0.32);
+    transform-origin: center;
+  }
+
+  .stay-map__river span {
+    position: absolute;
+    color: rgba(32, 82, 94, 0.68);
+    font-size: 0.57rem;
+    font-style: italic;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stay-map__river--jialing {
+    top: 24%;
+    left: -8%;
+    transform: rotate(19deg);
+  }
+
+  .stay-map__river--jialing span {
+    top: 8px;
+    left: 30%;
+  }
+
+  .stay-map__river--yangtze {
+    right: -13%;
+    bottom: 17%;
+    transform: rotate(12deg);
+  }
+
+  .stay-map__river--yangtze span {
+    right: 24%;
+    bottom: 7px;
+  }
+
+  .stay-map__core {
+    position: absolute;
+    top: 44%;
+    left: 48%;
+    padding: 4px 8px;
+    border: 1px dashed rgba(21, 35, 29, 0.28);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transform: translate(-50%, -50%);
+  }
+
+  .stay-pin {
+    position: absolute;
+    top: var(--pin-y);
+    left: var(--pin-x);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px 8px 8px;
+    border: 1px solid rgba(21, 35, 29, 0.18);
+    border-radius: 999px;
+    background: rgba(251, 247, 238, 0.94);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 7px 18px rgba(21, 35, 29, 0.08);
+    cursor: pointer;
+    transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+
+  .stay-pin::before {
+    display: block;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--jade);
+    border-radius: 50%;
+    background: var(--white);
+    content: '';
+  }
+
+  .stay-pin:hover,
+  .stay-pin.is-active {
+    border-color: var(--jade);
+    background: var(--jade);
+    color: var(--cream);
+    transform: translate(-50%, -50%) scale(1.03);
+  }
+
+  .stay-pin.is-active::before {
+    background: var(--gold);
+    border-color: var(--cream);
+  }
+
+  .stay-map__note {
+    padding: 10px 4px 0;
+    color: var(--muted);
+    font-size: 0.62rem;
+    line-height: 1.4;
+  }
+
+  .stay-detail {
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .stay-detail article[hidden] {
+    display: none;
+  }
+
+  .stay-detail__zh {
+    display: inline-block;
+    color: var(--jade);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+  }
+
+  .stay-detail h3 {
+    margin-top: 5px;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
+
+  .stay-detail article > strong {
+    display: block;
+    margin-top: 16px;
+    color: var(--jade);
+    font-size: 0.82rem;
+  }
+
+  .stay-detail article > p {
+    max-width: 560px;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .stay-detail dl {
+    display: grid;
+    gap: 0;
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stay-detail dl div {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stay-detail dt {
+    color: var(--muted);
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .stay-detail dd {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .stay-detail article > a {
+    display: inline-flex;
+    margin-top: 20px;
+    color: var(--terra-dark);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+  }
+
+  .stay-compare {
+    margin-top: 18px;
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+  }
+
+  .stay-compare table {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .stay-compare caption {
+    padding: 14px 16px;
+    color: var(--muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .stay-compare th,
+  .stay-compare td {
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .stay-compare tr > :last-child {
+    border-right: 0;
+  }
+
+  .stay-compare thead th {
+    color: var(--muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .stay-compare tbody th {
+    color: var(--jade);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  @media (max-width: 960px) {
+    .stay-explorer {
+      grid-template-columns: 1fr;
+    }
+
+    .stay-map {
+      min-height: 360px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .decision-module__head {
+      grid-template-columns: 1fr;
+    }
+
+    .stay-map {
+      min-height: 320px;
+    }
+
+    .stay-pin {
+      padding: 7px;
+      font-size: 0.6rem;
+    }
+
+    .stay-pin span {
+      max-width: 90px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stay-detail dl div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stay-map {
+      min-height: 290px;
+    }
+
+    .stay-pin {
+      gap: 4px;
+      width: auto;
+      height: auto;
+      padding: 6px 8px;
+      font-size: 0.56rem;
+    }
+
+    .stay-pin span {
+      display: block;
+      max-width: 68px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stay-pin {
+      transition: none;
+    }
+  }
+</style>

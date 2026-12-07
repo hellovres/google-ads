@@ -1,11 +1,14 @@
 ---
 import BaseLayout from './BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PhraseList from '../components/PhraseList.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import ArticleLocationMap from '../components/ArticleLocationMap.astro';
+import ArticleMasthead from '../components/article/ArticleMasthead.astro';
+import ArticleQuickFacts from '../components/article/ArticleQuickFacts.astro';
+import DecisionPageModules from '../components/article/DecisionPageModules.astro';
 import { places } from '../data/chongqing-places';
 import { getCategoryFor, getRelatedArticles, articlePath, type ArticleEntry } from '../lib/articles';
+import { articleLayoutMeta, resolveArticleLayout } from '../lib/article-layouts';
 import { formatDate, site } from '../lib/site';
 import { getVerificationBadge } from '../lib/verification';
 
@@ -23,6 +26,13 @@ const toc = headings.filter((heading) => heading.depth === 2 || heading.depth ==
 const phrases = article.data.phrases ?? category.phrases;
 const published = article.data.pubDate;
 const modified = article.data.updatedDate ?? article.data.pubDate;
+const layout = resolveArticleLayout({
+  id: article.id,
+  category: article.data.category,
+  layout: article.data.layout,
+});
+const layoutMeta = articleLayoutMeta[layout];
+const quickFactsInBand = layoutMeta.quickFactsPlacement === 'band' && article.data.quickFacts.length > 0;
 
 const verification = getVerificationBadge({
   status: article.data.verificationStatus,
@@ -38,6 +48,7 @@ const hasFieldGuide =
   Boolean(article.data.difficulty) ||
   article.data.combineNearby.length > 0 ||
   article.data.commonMistakes.length > 0;
+const showFieldGuide = hasFieldGuide && layout !== 'place';
 
 const hasVerificationRecord = article.data.sources.length > 0 || article.data.factChecks.length > 0;
 
@@ -90,33 +101,20 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
   modifiedTime={modified}
   jsonLd={jsonLd}
 >
-  <article>
-    <header class="article-header">
-      <div class="wrap">
-        <Breadcrumbs items={[
-          { label: 'Home', href: '/' },
-          { label: category.name, href: `/${category.slug}/` },
-          { label: article.data.title },
-        ]} />
-        <h1 class="display article-title">{article.data.title}</h1>
-        <p class="article-deck">{article.data.description}</p>
-        <div class="article-meta">
-          <span class="category-pill">{category.name}</span>
-          <span class={`verification-badge ${verification.className}`} title={verification.title}>{verification.label}</span>
-          <span>{article.data.readingTime} min read</span>
-          <span>Field guide</span>
+  <article class:list={['article-page', `article-layout--${layout}`]} data-layout={layout}>
+    <ArticleMasthead article={article} category={category} verification={verification} layout={layout} />
+
+    {quickFactsInBand && (
+      <div class="article-facts-band">
+        <div class="wrap">
+          <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
         </div>
       </div>
+    )}
 
-      <div class="wrap">
-        <figure class="article-hero">
-          <img src={article.data.heroImage} alt={article.data.heroAlt} width="1600" height="760" fetchpriority="high" />
-          <figcaption>{article.data.heroAlt} · Original illustration for {site.name}</figcaption>
-        </figure>
-      </div>
-    </header>
+    <DecisionPageModules layout={layout} article={article} />
 
-    <div class="wrap article-shell">
+    <div class:list={['wrap', 'article-shell', `article-shell--${layout}`]}>
       {toc.length > 0 && (
         <aside class="toc" aria-label="On this page">
           <strong>On this page</strong>
@@ -129,18 +127,11 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
       )}
 
       <div>
-        {article.data.quickFacts.length > 0 && (
-          <dl class="quick-facts">
-            {article.data.quickFacts.map((fact) => (
-              <div>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+        {!quickFactsInBand && (
+          <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
         )}
 
-        {hasFieldGuide && (
+        {showFieldGuide && (
           <section class="field-guide" aria-labelledby="field-guide-title">
             <div class="field-guide__head">
               <span class="eyebrow">Field guide</span>

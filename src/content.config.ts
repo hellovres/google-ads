@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { articleLayoutIds } from './lib/article-layouts';
 
 const phraseSchema = z.object({
   chinese: z.string(),
@@ -36,6 +37,7 @@ const articleSchema = z.object({
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
   readingTime: z.number().int().positive(),
+  layout: z.enum(articleLayoutIds).default('auto'),
   heroImage: z.string(),
   heroAlt: z.string(),
   featured: z.boolean().default(false),

@@ -5,6 +5,7 @@ category: "practical"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 9
+layout: "transport"
 heroImage: "/images/art-metro.svg"
 heroAlt: "Illustrated Chongqing metro map with a monorail crossing the river"
 featured: false

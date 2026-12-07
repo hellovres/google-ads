@@ -5,6 +5,7 @@ category: "food"
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
 readingTime: 11
+layout: "food"
 heroImage: "/images/art-food.svg"
 heroAlt: "Illustrated table of Chongqing dishes with hotpot, noodles and small plates"
 featured: true

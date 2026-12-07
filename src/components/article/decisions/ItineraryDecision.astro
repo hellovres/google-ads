@@ -1,0 +1,360 @@
+---
+import { itineraryPlans } from '../../../data/itinerary-plans';
+
+interface Props {
+  articleId: string;
+}
+
+const { articleId } = Astro.props;
+const plan = itineraryPlans[articleId];
+---
+
+{
+  plan && (
+    <section class="decision-module itinerary-module" aria-labelledby="itinerary-decision-title">
+      <div class="wrap">
+        <header class="decision-module__head">
+          <div>
+            <span class="decision-module__kicker">Route at a glance</span>
+            <h2 id="itinerary-decision-title">Build the day around movement, not a checklist.</h2>
+          </div>
+          <p>{plan.summary}</p>
+        </header>
+
+        <div class="itinerary-days">
+          {plan.days.map((day) => (
+            <article class="itinerary-day">
+              <header class="itinerary-day__head">
+                <span>{day.label}</span>
+                <h3>{day.title}</h3>
+                <small>{day.pace}</small>
+              </header>
+
+              <div class="itinerary-day__body">
+                <ol class="itinerary-timeline">
+                  {day.stops.map((stop) => (
+                    <li>
+                      <time>{stop.time}</time>
+                      <div>
+                        <strong>{stop.title}</strong>
+                        <p>{stop.note}</p>
+                        {stop.transport && <span>{stop.transport}</span>}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <aside class="route-sketch" aria-label={`${day.label} route order`}>
+                  <img
+                    src="/images/chongqing-map-preview.svg"
+                    alt=""
+                    width="1800"
+                    height="760"
+                    loading="lazy"
+                    decoding="async"
+                    aria-hidden="true"
+                  />
+                  <div class="route-sketch__content">
+                    <span>Route order</span>
+                    <ol>
+                      {day.route.map((stop, index) => (
+                        <li>
+                          <i>{String(index + 1).padStart(2, '0')}</i>
+                          <strong>{stop}</strong>
+                        </li>
+                      ))}
+                    </ol>
+                    <p>Schematic route, not to scale.</p>
+                    <a href="/places/">Open the interactive map <span aria-hidden="true">→</span></a>
+                  </div>
+                </aside>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .decision-module {
+    padding-block: clamp(54px, 7vw, 92px);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .itinerary-module {
+    background:
+      linear-gradient(135deg, rgba(155, 106, 47, 0.09), transparent 52%),
+      var(--paper);
+  }
+
+  .decision-module__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
+    gap: 24px 56px;
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .decision-module__kicker {
+    color: #9b6a2f;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .decision-module__head h2 {
+    max-width: 760px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .decision-module__head p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .itinerary-days {
+    display: grid;
+    gap: 18px;
+  }
+
+  .itinerary-day {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+  }
+
+  .itinerary-day__head {
+    display: grid;
+    grid-template-columns: 90px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: baseline;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper-deep) 58%, var(--white));
+  }
+
+  .itinerary-day__head > span {
+    color: #9b6a2f;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .itinerary-day__head h3 {
+    font-family: var(--serif);
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .itinerary-day__head small {
+    color: var(--muted);
+    font-size: 0.66rem;
+  }
+
+  .itinerary-day__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.88fr);
+    gap: 36px;
+    padding: clamp(22px, 4vw, 36px);
+  }
+
+  .itinerary-timeline {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--line-strong);
+  }
+
+  .itinerary-timeline li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 18px;
+    padding: 0 0 24px 24px;
+  }
+
+  .itinerary-timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  .itinerary-timeline li::before {
+    position: absolute;
+    top: 4px;
+    left: -6px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    background: #9b6a2f;
+    box-shadow: 0 0 0 1px #9b6a2f;
+    content: '';
+  }
+
+  .itinerary-timeline time {
+    color: #9b6a2f;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .itinerary-timeline strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  .itinerary-timeline p {
+    max-width: 620px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .itinerary-timeline li > div > span {
+    display: inline-block;
+    margin-top: 7px;
+    color: var(--ink-soft);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .route-sketch {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #e8eee7;
+  }
+
+  .route-sketch > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.14;
+    filter: grayscale(1);
+  }
+
+  .route-sketch__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(251, 247, 238, 0.45), rgba(251, 247, 238, 0.94));
+  }
+
+  .route-sketch__content > span {
+    color: #9b6a2f;
+    font-size: 0.59rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .route-sketch__content ol {
+    display: grid;
+    gap: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .route-sketch__content li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 9px;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(21, 35, 29, 0.12);
+  }
+
+  .route-sketch__content li i {
+    color: #9b6a2f;
+    font-size: 0.58rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .route-sketch__content li strong {
+    font-family: var(--serif);
+    font-size: 0.98rem;
+    font-weight: 400;
+  }
+
+  .route-sketch__content p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 0.59rem;
+  }
+
+  .route-sketch__content a {
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 12px;
+    color: var(--terra-dark);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .itinerary-day__body {
+      grid-template-columns: 1fr;
+    }
+
+    .route-sketch {
+      min-height: 250px;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .decision-module__head {
+      grid-template-columns: 1fr;
+    }
+
+    .itinerary-day__head {
+      grid-template-columns: 1fr;
+      gap: 6px;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .itinerary-day__head {
+      padding: 16px;
+    }
+
+    .itinerary-day__body {
+      gap: 24px;
+      padding: 18px 16px 20px;
+    }
+
+    .itinerary-timeline li {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

@@ -5,6 +5,7 @@ category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 9
+layout: "seasonal"
 heroImage: "/images/art-guides.svg"
 heroAlt: "Illustrated Chongqing hills and river through seasonal weather"
 featured: false

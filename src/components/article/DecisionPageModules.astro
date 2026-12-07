@@ -1,0 +1,24 @@
+---
+import FoodDecision from './decisions/FoodDecision.astro';
+import ItineraryDecision from './decisions/ItineraryDecision.astro';
+import PlaceDecision from './decisions/PlaceDecision.astro';
+import SeasonDecision from './decisions/SeasonDecision.astro';
+import StayDecision from './decisions/StayDecision.astro';
+import TransportDecision from './decisions/TransportDecision.astro';
+import type { ResolvedArticleLayout } from '../../lib/article-layouts';
+import type { ArticleEntry } from '../../lib/articles';
+
+interface Props {
+  layout: ResolvedArticleLayout;
+  article: ArticleEntry;
+}
+
+const { layout, article } = Astro.props;
+---
+
+{layout === 'seasonal' && <SeasonDecision />}
+{layout === 'stay' && <StayDecision />}
+{layout === 'transport' && <TransportDecision />}
+{layout === 'food' && <FoodDecision />}
+{layout === 'itinerary' && <ItineraryDecision articleId={article.id} />}
+{layout === 'place' && <PlaceDecision article={article} />}

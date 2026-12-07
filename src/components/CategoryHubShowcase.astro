@@ -1,0 +1,705 @@
+---
+import { articlePath, type ArticleEntry } from '../lib/articles';
+import type { Category } from '../lib/categories';
+import { places } from '../data/chongqing-places';
+import { foodDishes } from '../data/decision-pages';
+
+interface Props {
+  category: Category;
+  articles: ArticleEntry[];
+}
+
+const { category, articles } = Astro.props;
+const articleById = new Map(articles.map((article) => [article.id, article]));
+const foodFeature = articleById.get('15-foods-to-try-chongqing') ?? articles[0];
+
+const mappedAttractions = articles
+  .map((article) => ({
+    article,
+    place: places.find((place) => place.href === articlePath(article)),
+  }))
+  .filter((item) => item.place)
+  .slice(0, 4);
+
+const routeIds = [
+  ['1 day', 'chongqing-1-day-itinerary'],
+  ['2 days', 'chongqing-2-day-itinerary'],
+  ['3 days', 'chongqing-3-day-itinerary'],
+  ['5 days', 'chongqing-5-day-itinerary'],
+] as const;
+const routeArticles = routeIds.flatMap(([days, id]) => {
+  const article = articleById.get(id);
+  return article ? [{ days, article }] : [];
+});
+const routeArticleIds = new Set(routeArticles.map((item) => item.article.id));
+const otherItineraries = articles.filter((article) => !routeArticleIds.has(article.id));
+
+const practicalGroups = [
+  {
+    id: 'prepare',
+    label: 'Before you fly',
+    ids: ['240-hour-visa-free-transit', 'alipay-wechat-pay-foreigners', 'esim-connectivity'],
+  },
+  {
+    id: 'arrive',
+    label: 'First 24 hours',
+    ids: ['chongqing-airport-to-city', 'hotels-foreign-passport', 'maps-in-china'],
+  },
+  {
+    id: 'road',
+    label: 'On the road',
+    ids: ['metro-didi-guide', 'ticket-booking-wechat-mini-programs', 'essential-travel-tips-safety'],
+  },
+].map((group) => ({
+  ...group,
+  articles: group.ids.flatMap((id) => {
+    const article = articleById.get(id);
+    return article ? [article] : [];
+  }),
+}));
+const groupedPracticalIds = new Set(practicalGroups.flatMap((group) => group.articles.map((article) => article.id)));
+const otherPractical = articles.filter((article) => !groupedPracticalIds.has(article.id));
+---
+
+<section class:list={['category-showcase', `category-showcase--${category.slug}`]} aria-labelledby="category-showcase-title">
+  <div class="wrap">
+    {category.slug === 'food' && (
+      <>
+        <header class="showcase-head">
+          <div>
+            <span>Eat by heat level</span>
+            <h2 id="category-showcase-title">Start with the six dishes people remember.</h2>
+          </div>
+          <p>Use the images to recognise what to order, then open the guides for prices, spice levels and safe choices.</p>
+        </header>
+
+        <div class="food-showcase-grid">
+          {foodDishes.map((dish) => (
+            <a href={foodFeature ? articlePath(foodFeature) : '/food/'}>
+              <img
+                src={`${dish.imageBase}-960.jpg`}
+                alt={dish.alt}
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>
+                <strong>{dish.name}</strong>
+                <small>{dish.spiceLabel}</small>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div class="hub-index">
+          {articles.map((article, index) => (
+            <a href={articlePath(article)}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{article.data.title}</strong>
+                <small>{article.data.description}</small>
+              </div>
+              <em>{article.data.readingTime} min</em>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+
+    {category.slug === 'attractions' && (
+      <>
+        <header class="showcase-head">
+          <div>
+            <span>See the city by place</span>
+            <h2 id="category-showcase-title">Find the angle, entrance and hour that work.</h2>
+          </div>
+          <p>Open a mapped place for location context, or use the full index below to compare viewpoints, old streets and crowd strategies.</p>
+        </header>
+
+        <div class="place-showcase-grid">
+          {mappedAttractions.map(({ article, place }) => (
+            <a href={articlePath(article)}>
+              <img
+                src={`/images/location-maps/${place!.id}.svg`}
+                alt={`Location of ${place!.name} in Chongqing`}
+                width="960"
+                height="480"
+                loading="lazy"
+                decoding="async"
+              />
+              <span>
+                <small>{place!.area}</small>
+                <strong>{place!.name}</strong>
+                <em>{place!.note}</em>
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <div class="hub-index hub-index--attractions">
+          {articles.map((article, index) => (
+            <a href={articlePath(article)}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{article.data.title}</strong>
+                <small>{article.data.description}</small>
+              </div>
+              <em>{article.data.readingTime} min</em>
+            </a>
+          ))}
+        </div>
+      </>
+    )}
+
+    {category.slug === 'itineraries' && (
+      <>
+        <header class="showcase-head">
+          <div>
+            <span>Choose by trip length</span>
+            <h2 id="category-showcase-title">One route. Three different days.</h2>
+          </div>
+          <p>Every city route groups stops by district and elevation. Day trips are separated below so the main plan stays realistic.</p>
+        </header>
+
+        <div class="route-showcase">
+          {routeArticles.map(({ days, article }) => (
+            <a href={articlePath(article)}>
+              <span>{days}</span>
+              <strong>{article.data.title}</strong>
+              <small>{article.data.description}</small>
+              <em>{article.data.readingTime} min read</em>
+            </a>
+          ))}
+        </div>
+
+        {otherItineraries.length > 0 && (
+          <div class="trip-index">
+            <span>Day trips and longer routes</span>
+            <div>
+              {otherItineraries.map((article) => (
+                <a href={articlePath(article)}>
+                  <strong>{article.data.title}</strong>
+                  <small>{article.data.description}</small>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+      </>
+    )}
+
+    {category.slug === 'practical' && (
+      <>
+        <header class="showcase-head">
+          <div>
+            <span>Use the setup in order</span>
+            <h2 id="category-showcase-title">Prepare, arrive, then move.</h2>
+          </div>
+          <p>These guides are grouped by the moment you need them, so the practical setup stays usable instead of becoming a second article list.</p>
+        </header>
+
+        <div class="practical-showcase">
+          {practicalGroups.map((group, index) => (
+            <section class:list={['practical-group', `practical-group--${group.id}`]}>
+              <header>
+                <span>{String(index + 1).padStart(2, '0')} / {group.label}</span>
+              </header>
+              <div>
+                {group.articles.map((article) => (
+                  <a href={articlePath(article)}>
+                    <strong>{article.data.title}</strong>
+                    <small>{article.data.description}</small>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        {otherPractical.length > 0 && (
+          <div class="hub-index hub-index--compact">
+            {otherPractical.map((article, index) => (
+              <a href={articlePath(article)}>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <strong>{article.data.title}</strong>
+                  <small>{article.data.description}</small>
+                </div>
+                <em>{article.data.readingTime} min</em>
+              </a>
+            ))}
+          </div>
+        )}
+      </>
+    )}
+  </div>
+</section>
+
+<style>
+  .category-showcase {
+    padding-block: clamp(54px, 7vw, 92px);
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .category-showcase--food { background: var(--cream); }
+  .category-showcase--attractions { background: var(--paper-deep); }
+  .category-showcase--itineraries { background: var(--paper); }
+  .category-showcase--practical { background: var(--cream); }
+
+  .showcase-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.56fr);
+    gap: 24px 56px;
+    align-items: end;
+    margin-bottom: clamp(28px, 4vw, 44px);
+  }
+
+  .showcase-head > div > span {
+    color: var(--terra);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .showcase-head h2 {
+    max-width: 800px;
+    margin-top: 10px;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+  }
+
+  .showcase-head p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .food-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .food-showcase-grid a {
+    position: relative;
+    min-height: 160px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .food-showcase-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 380ms ease;
+  }
+
+  .food-showcase-grid a::after {
+    position: absolute;
+    inset: 35% 0 0;
+    background: linear-gradient(180deg, transparent, rgba(15, 21, 17, 0.9));
+    content: '';
+  }
+
+  .food-showcase-grid a > span {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    gap: 2px;
+    padding: 13px;
+  }
+
+  .food-showcase-grid strong {
+    font-family: var(--serif);
+    font-size: 1.03rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .food-showcase-grid small {
+    color: rgba(251, 247, 238, 0.62);
+    font-size: 0.55rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .food-showcase-grid a:hover img {
+    transform: scale(1.035);
+  }
+
+  .hub-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 30px;
+    margin-top: 30px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .hub-index > a {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: start;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .hub-index > a > span {
+    color: var(--terra);
+    font-family: var(--serif);
+    font-size: 0.95rem;
+  }
+
+  .hub-index > a > div {
+    display: grid;
+    gap: 3px;
+  }
+
+  .hub-index strong {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  .hub-index small {
+    color: var(--muted);
+    font-size: 0.69rem;
+    line-height: 1.4;
+  }
+
+  .hub-index em {
+    color: var(--muted);
+    font-size: 0.58rem;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .hub-index > a:hover strong {
+    color: var(--terra);
+  }
+
+  .place-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .place-showcase-grid a {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: var(--white);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .place-showcase-grid img {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    background: #e8eee7;
+  }
+
+  .place-showcase-grid a > span {
+    display: grid;
+    gap: 4px;
+    padding: 15px;
+  }
+
+  .place-showcase-grid small {
+    color: var(--jade);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .place-showcase-grid strong {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .place-showcase-grid em {
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-style: normal;
+    line-height: 1.4;
+  }
+
+  .hub-index--attractions {
+    margin-top: 22px;
+  }
+
+  .route-showcase {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .route-showcase a {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-height: 280px;
+    padding: 24px 22px;
+    border-right: 1px solid var(--line-strong);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .route-showcase a:last-child {
+    border-right: 0;
+  }
+
+  .route-showcase a:hover {
+    background: var(--gold-soft);
+  }
+
+  .route-showcase > a > span {
+    color: #9b6a2f;
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+
+  .route-showcase strong {
+    margin-top: 12px;
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .route-showcase small {
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .route-showcase em {
+    margin-top: auto;
+    color: #9b6a2f;
+    font-size: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .trip-index {
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    gap: 24px;
+    margin-top: 30px;
+  }
+
+  .trip-index > span {
+    padding-top: 10px;
+    color: #9b6a2f;
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .trip-index > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 28px;
+  }
+
+  .trip-index a {
+    display: grid;
+    gap: 4px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .trip-index strong {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .trip-index small {
+    color: var(--muted);
+    font-size: 0.69rem;
+    line-height: 1.4;
+  }
+
+  .trip-index a:hover strong {
+    color: var(--terra);
+  }
+
+  .practical-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .practical-group {
+    --group-accent: var(--gold);
+    padding: 24px 28px 18px 0;
+    border-top: 3px solid var(--group-accent);
+    border-right: 1px solid var(--line);
+    margin-top: -1px;
+  }
+
+  .practical-group--arrive { --group-accent: var(--jade); }
+  .practical-group--road { --group-accent: #315b78; }
+
+  .practical-group:not(:first-child) {
+    padding-left: 28px;
+  }
+
+  .practical-group:last-child {
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .practical-group header span {
+    color: var(--group-accent);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .practical-group > div {
+    display: grid;
+    margin-top: 16px;
+  }
+
+  .practical-group a {
+    display: grid;
+    gap: 4px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .practical-group a strong {
+    font-family: var(--serif);
+    font-size: 1.22rem;
+    font-weight: 400;
+    line-height: 1.05;
+  }
+
+  .practical-group a small {
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .practical-group a:hover strong {
+    color: var(--terra);
+  }
+
+  .hub-index--compact {
+    margin-top: 26px;
+  }
+
+  @media (max-width: 1000px) {
+    .food-showcase-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .place-showcase-grid,
+    .route-showcase,
+    .practical-showcase {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .practical-group:nth-child(2) {
+      border-right: 0;
+    }
+
+    .practical-group:last-child {
+      padding-left: 0;
+      border-right: 0;
+      border-top-color: #315b78;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .showcase-head {
+      grid-template-columns: 1fr;
+    }
+
+    .hub-index {
+      grid-template-columns: 1fr;
+    }
+
+    .route-showcase,
+    .practical-showcase,
+    .place-showcase-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .route-showcase a {
+      min-height: 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .route-showcase a:last-child {
+      border-bottom: 0;
+    }
+
+    .trip-index {
+      grid-template-columns: 1fr;
+    }
+
+    .trip-index > div {
+      grid-template-columns: 1fr;
+    }
+
+    .practical-group,
+    .practical-group:not(:first-child),
+    .practical-group:last-child {
+      padding: 22px 0;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .food-showcase-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .food-showcase-grid a {
+      min-height: 140px;
+    }
+
+    .hub-index > a {
+      grid-template-columns: 26px minmax(0, 1fr);
+    }
+
+    .hub-index em {
+      grid-column: 2;
+    }
+  }
+</style>

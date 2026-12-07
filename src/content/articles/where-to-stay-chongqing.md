@@ -5,6 +5,7 @@ category: "guides"
 pubDate: 2026-11-19
 updatedDate: 2026-11-22
 readingTime: 8
+layout: "stay"
 heroImage: "/images/art-stay.svg"
 heroAlt: "Hotel room window overlooking the Chongqing river and skyline"
 featured: false

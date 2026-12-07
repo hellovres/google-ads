@@ -4,6 +4,7 @@ const decisions = [
     index: '01',
     label: 'When to visit',
     title: 'When should you go?',
+    answer: 'Aim for October–November; March–May is the next best window.',
     note: 'Seasons, rain, heat and the crowd calendar that changes a trip.',
     href: '/guides/best-time-to-visit-chongqing/',
     image: 'book-when',
@@ -13,6 +14,7 @@ const decisions = [
     index: '02',
     label: 'Where to stay',
     title: 'Where should you stay?',
+    answer: 'Choose Jiefangbei for a first trip, Nan’an for the river view.',
     note: 'Jiefangbei, Guanyinqiao or the riverfront, judged by access.',
     href: '/guides/where-to-stay-chongqing/',
     image: 'book-stay',
@@ -22,6 +24,7 @@ const decisions = [
     index: '03',
     label: 'Getting around',
     title: 'How do you get around?',
+    answer: 'Use the metro by day and Didi for the final vertical stretch.',
     note: 'Metro exits, Didi, transfers and the reality of 8D terrain.',
     href: '/practical/metro-didi-guide/',
     image: 'book-navigate',
@@ -31,12 +34,15 @@ const decisions = [
     index: '04',
     label: 'What to eat',
     title: 'What should you eat?',
+    answer: 'Start with hotpot and xiaomian; ask for mild before assuming you can handle it.',
     note: 'Hotpot, xiaomian and how to order without panic.',
     href: '/food/15-foods-to-try-chongqing/',
     image: 'book-eat',
     alt: 'A collage of six Chongqing dishes, including hotpot, noodles and Mao Xuewang',
   },
 ];
+
+const [featuredDecision, ...secondaryDecisions] = decisions;
 ---
 
 <section id="start-here" class="start-here" aria-labelledby="start-here-title">
@@ -49,33 +55,64 @@ const decisions = [
       <p>Answer these first. Each guide ends with the next practical step, so you can move from deciding to arriving without a dozen open tabs.</p>
     </header>
 
-    <div class="start-grid">
-      {decisions.map((item) => (
-        <a class="start-card" href={item.href}>
-          <picture class="start-card__media">
-            <source
-              type="image/webp"
-              srcset={`/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
-              sizes="(max-width: 640px) 50vw, (max-width: 1040px) 50vw, 25vw"
-            />
-            <img
-              src={`/images/home-questions/${item.image}-960.jpg`}
-              alt={item.alt}
-              width="960"
-              height="640"
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <span class="start-card__body">
-            <span class="start-card__meta">{item.index} · {item.label}</span>
-            <strong>{item.title}</strong>
-            <span class="start-card__note">{item.note}</span>
-            <span class="start-card__cta">Read the guide <span aria-hidden="true">→</span></span>
+    <div class="decision-grid">
+      <a class="decision-feature" href={featuredDecision.href}>
+        <picture class="decision-feature__media">
+          <source
+            type="image/webp"
+            srcset={`/images/home-questions/${featuredDecision.image}-480.webp 480w, /images/home-questions/${featuredDecision.image}-960.webp 960w`}
+            sizes="(max-width: 1040px) 100vw, 62vw"
+          />
+          <img
+            src={`/images/home-questions/${featuredDecision.image}-960.jpg`}
+            alt={featuredDecision.alt}
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <span class="decision-feature__body">
+          <span class="start-card__meta">
+            {featuredDecision.index} · {featuredDecision.label}
           </span>
-        </a>
-      ))}
-    </div>
+          <strong>{featuredDecision.title}</strong>
+          <span class="decision-answer">
+            <small>Quick answer</small>
+            {featuredDecision.answer}
+          </span>
+          <span class="start-card__cta">Read the guide <span aria-hidden="true">→</span></span>
+        </span>
+      </a>
+
+      <div class="decision-stack">
+        {secondaryDecisions.map((item) => (
+          <a class="decision-row" href={item.href}>
+            <picture class="decision-row__media">
+              <source
+                type="image/webp"
+                srcset={`/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
+                sizes="(max-width: 1040px) 34vw, 12vw"
+              />
+              <img
+                src={`/images/home-questions/${item.image}-960.jpg`}
+                alt={item.alt}
+                width="960"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+            <span class="decision-row__body">
+              <span class="start-card__meta">{item.index} · {item.label}</span>
+              <strong>{item.title}</strong>
+              <span class="decision-row__answer">{item.answer}</span>
+              <span class="decision-row__note">{item.note}</span>
+              <span class="decision-row__cta">Read the guide <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        ))}
+      </div>
 
     <a class="start-here__full" href="/first-visit/">
       New to Chongqing? Read the complete first-time visitor guide
@@ -120,54 +157,142 @@ const decisions = [
     line-height: 1.6;
   }
 
-  .start-grid {
+  .decision-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.34fr) minmax(340px, 0.66fr);
     gap: 18px;
+    align-items: stretch;
   }
 
-  .start-card {
-    display: flex;
-    flex-direction: column;
+  .decision-feature {
+    position: relative;
+    display: block;
+    min-height: 560px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .decision-feature::after {
+    position: absolute;
+    inset: 28% 0 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(15, 21, 17, 0.82) 76%, rgba(15, 21, 17, 0.96) 100%);
+    content: '';
+  }
+
+  .decision-feature__media,
+  .decision-feature__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .decision-feature__media img {
+    object-fit: cover;
+    transition: transform 520ms ease, filter 520ms ease;
+  }
+
+  .decision-feature:hover .decision-feature__media img {
+    transform: scale(1.025);
+    filter: saturate(1.04);
+  }
+
+  .decision-feature__body {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    gap: 10px;
+    padding: clamp(24px, 4vw, 40px);
+  }
+
+  .decision-feature strong {
+    max-width: 640px;
+    font-family: var(--serif);
+    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  .decision-feature .start-card__meta {
+    color: var(--gold);
+  }
+
+  .decision-answer {
+    display: grid;
+    gap: 4px;
+    max-width: 620px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(251, 247, 238, 0.32);
+    color: rgba(251, 247, 238, 0.82);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .decision-answer small {
+    color: var(--gold);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .decision-stack {
+    display: grid;
+    gap: 14px;
+  }
+
+  .decision-row {
+    display: grid;
+    grid-template-columns: minmax(112px, 0.36fr) minmax(0, 0.64fr);
+    min-height: 0;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 3px;
     background: var(--white);
     color: inherit;
     text-decoration: none;
-    transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
   }
 
-  .start-card:hover {
-    transform: translateY(-4px);
+  .decision-row:hover {
+    transform: translateX(4px);
     border-color: var(--line-strong);
-    box-shadow: 0 18px 40px rgba(31, 43, 36, 0.1);
+    box-shadow: 0 12px 28px rgba(31, 43, 36, 0.08);
   }
 
-  .start-card__media {
+  .decision-row__media {
     display: block;
+    min-height: 100%;
     overflow: hidden;
     background: var(--paper-deep);
   }
 
-  .start-card__media img {
+  .decision-row__media img {
     width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 2;
+    height: 100%;
     object-fit: cover;
     transition: transform 420ms ease;
   }
 
-  .start-card:hover .start-card__media img {
+  .decision-row:hover .decision-row__media img {
     transform: scale(1.035);
   }
 
-  .start-card__body {
+  .decision-row__body {
     display: flex;
-    flex: 1;
+    min-width: 0;
     flex-direction: column;
-    gap: 7px;
-    padding: 18px 18px 20px;
+    gap: 5px;
+    padding: 17px 18px 16px;
   }
 
   .start-card__meta {
@@ -178,28 +303,45 @@ const decisions = [
     text-transform: uppercase;
   }
 
-  .start-card strong {
+  .decision-row strong {
     font-family: var(--serif);
-    font-size: 1.35rem;
+    font-size: 1.28rem;
     font-weight: 400;
     letter-spacing: -0.025em;
-    line-height: 1.06;
+    line-height: 1.05;
   }
 
-  .start-card__note {
+  .decision-row__answer {
+    color: var(--ink-soft);
+    font-size: 0.76rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .decision-row__note {
     color: var(--muted);
-    font-size: 0.78rem;
-    line-height: 1.5;
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .decision-row__cta {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 0.68rem;
+    font-weight: 700;
   }
 
   .start-card__cta {
-    margin-top: auto;
-    padding-top: 14px;
+    margin-top: 4px;
     font-size: 0.72rem;
     font-weight: 700;
   }
 
-  .start-card:hover .start-card__cta {
+  .decision-feature:hover .start-card__cta {
+    color: var(--gold);
+  }
+
+  .decision-row:hover .decision-row__cta {
     color: var(--terra);
   }
 
@@ -221,32 +363,45 @@ const decisions = [
   }
 
   @media (max-width: 1040px) {
-    .start-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .decision-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .decision-feature {
+      min-height: 480px;
     }
   }
 
   @media (max-width: 560px) {
-    .start-grid {
-      gap: 12px;
+    .decision-feature {
+      min-height: 430px;
     }
 
-    .start-card__body {
-      padding: 14px 14px 16px;
+    .decision-feature strong {
+      font-size: clamp(2rem, 10vw, 2.8rem);
     }
 
-    .start-card strong {
+    .decision-row {
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .decision-row__body {
+      padding: 14px 14px 13px;
+    }
+
+    .decision-row strong {
       font-size: 1.12rem;
     }
 
-    .start-card__note {
-      font-size: 0.74rem;
+    .decision-row__note {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .start-card,
-    .start-card__media img {
+    .decision-feature__media img,
+    .decision-row,
+    .decision-row__media img {
       transition: none;
     }
   }

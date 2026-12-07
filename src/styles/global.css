@@ -495,6 +495,66 @@ ul, ol { padding-left: 1.25rem; }
 .list-meta { text-align: right; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 
 /* Article */
+.article-page {
+  --layout-accent: var(--terra);
+  --layout-wash: var(--cream);
+}
+
+.article-layout--seasonal {
+  --layout-accent: var(--gold);
+  --layout-wash: color-mix(in srgb, var(--gold-soft) 68%, var(--paper));
+}
+
+.article-layout--stay {
+  --layout-accent: var(--jade);
+  --layout-wash: color-mix(in srgb, var(--jade-soft) 58%, var(--paper));
+}
+
+.article-layout--transport,
+.article-layout--practical {
+  --layout-accent: #315b78;
+  --layout-wash: color-mix(in srgb, #dce8ee 62%, var(--paper));
+}
+
+.article-layout--food {
+  --layout-accent: var(--terra);
+  --layout-wash: color-mix(in srgb, #f3ddd4 64%, var(--paper));
+}
+
+.article-layout--itinerary {
+  --layout-accent: #9b6a2f;
+  --layout-wash: color-mix(in srgb, #efe2cb 64%, var(--paper));
+}
+
+.article-facts-band {
+  padding: 0 0 32px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent, var(--layout-wash));
+}
+
+.article-facts-band .quick-facts {
+  margin-top: 0;
+}
+
+.article-layout--seasonal .field-guide,
+.article-layout--stay .field-guide,
+.article-layout--transport .field-guide,
+.article-layout--food .field-guide,
+.article-layout--itinerary .field-guide,
+.article-layout--practical .field-guide {
+  border-top: 3px solid var(--layout-accent);
+  background: color-mix(in srgb, var(--layout-wash) 72%, var(--white));
+}
+
+.article-layout--seasonal .toc a.is-active,
+.article-layout--stay .toc a.is-active,
+.article-layout--transport .toc a.is-active,
+.article-layout--food .toc a.is-active,
+.article-layout--itinerary .toc a.is-active,
+.article-layout--practical .toc a.is-active {
+  border-left-color: var(--layout-accent);
+}
+
 .article-header { padding: 52px 0 36px; }
 .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
 .breadcrumbs a { text-decoration: none; }
@@ -897,6 +957,7 @@ ul, ol { padding-left: 1.25rem; }
   .article-hero img { aspect-ratio: 4 / 3; }
   .article-title { font-size: clamp(2.7rem, 12vw, 4rem); }
   .article-shell { gap: 0; }
+  .article-facts-band { padding-bottom: 24px; }
   .footer-grid { grid-template-columns: 1fr; }
   .footer-bottom { display: block; }
   .footer-bottom span { display: block; margin-top: 6px; }
