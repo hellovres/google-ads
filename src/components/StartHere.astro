@@ -92,7 +92,7 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
               <source
                 type="image/webp"
                 srcset={`/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
-                sizes="(max-width: 1040px) 34vw, 12vw"
+                sizes="(max-width: 560px) 100px, (max-width: 1040px) 150px, 140px"
               />
               <img
                 src={`/images/home-questions/${item.image}-960.jpg`}
@@ -252,7 +252,7 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
 
   .decision-row {
     display: grid;
-    grid-template-columns: minmax(112px, 0.36fr) minmax(0, 0.64fr);
+    grid-template-columns: minmax(150px, 0.44fr) minmax(0, 0.56fr);
     min-height: 0;
     overflow: hidden;
     border: 1px solid var(--line);
@@ -271,15 +271,20 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
 
   .decision-row__media {
     display: block;
-    min-height: 100%;
+    width: calc(100% - 20px);
+    aspect-ratio: 3 / 2;
+    align-self: center;
+    justify-self: center;
+    margin-block: 10px;
     overflow: hidden;
+    border-radius: 3px;
     background: var(--paper-deep);
   }
 
   .decision-row__media img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     transition: transform 420ms ease;
   }
 
@@ -383,6 +388,11 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
 
     .decision-row {
       grid-template-columns: 112px minmax(0, 1fr);
+    }
+
+    .decision-row__media {
+      width: calc(100% - 20px);
+      margin-block: 10px;
     }
 
     .decision-row__body {
