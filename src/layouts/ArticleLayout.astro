@@ -66,6 +66,15 @@ const hasFieldGuide =
 const showFieldGuide = hasFieldGuide && layout !== 'place';
 
 const hasVerificationRecord = article.data.sources.length > 0 || article.data.factChecks.length > 0;
+const officialSources = article.data.sources.filter(
+  (source) => source.type === 'official' || source.type === 'operator',
+);
+const referenceSources = article.data.sources.filter(
+  (source) => source.type !== 'official' && source.type !== 'operator',
+);
+const officialSourceUrls = new Set(officialSources.map((source) => source.url).filter(Boolean));
+const verificationHighlights = article.data.factChecks.slice(0, 3);
+const factStatus = (sourceUrl: string) => officialSourceUrls.has(sourceUrl) ? 'Official confirmed' : 'Reference only';
 
 const articleJsonLd = {
   '@context': 'https://schema.org',
@@ -317,40 +326,91 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
         {hasVerificationRecord && (
           <section class="verification-record" id="verification" aria-labelledby="verification-title">
             <div class="verification-record__head">
-              <span class="eyebrow">Verification</span>
-              <h2 id="verification-title">What we checked</h2>
+              <span class="eyebrow">Trust &amp; verification</span>
+              <h2 id="verification-title">Verification &amp; sources</h2>
               <p>{verification.label}{article.data.reviewDue ? ` · next review ${formatDate(article.data.reviewDue)}` : ''}</p>
             </div>
-            {article.data.sources.length > 0 && (
-              <div class="verification-record__group">
-                <h3>Sources</h3>
-                <ul class="source-list">
-                  {article.data.sources.map((source) => (
+            <div class="verification-record__summary">
+              {verificationHighlights.length > 0 && (
+                <ul class="verification-highlights">
+                  {verificationHighlights.map((check) => (
                     <li>
-                      <strong>{source.label}</strong>
-                      <span>{source.type} · checked {formatDate(source.checkedAt)}</span>
-                      {source.note && <p>{source.note}</p>}
-                      {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+                      <span>{check.fact}</span>
+                      <small class:list={[
+                        'verification-status',
+                        officialSourceUrls.has(check.sourceUrl) ? 'is-official' : 'is-reference',
+                      ]}>
+                        {factStatus(check.sourceUrl)}
+                      </small>
                     </li>
                   ))}
                 </ul>
+              )}
+              <p class="verification-counts">
+                {officialSources.length} official · {referenceSources.length} reference · {article.data.factChecks.length} facts checked
+              </p>
+            </div>
+            <details class="verification-details">
+              <summary>
+                <span>View all sources and fact checks</span>
+                <small>{article.data.sources.length} sources · {article.data.factChecks.length} facts</small>
+              </summary>
+              <div class="verification-record__details">
+                {officialSources.length > 0 && (
+                  <div class="verification-record__group">
+                    <h3>Official sources</h3>
+                    <ul class="source-list">
+                      {officialSources.map((source) => (
+                        <li>
+                          <strong>{source.label}</strong>
+                          <span>{source.type} · checked {formatDate(source.checkedAt)}</span>
+                          {source.note && <p>{source.note}</p>}
+                          {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {referenceSources.length > 0 && (
+                  <div class="verification-record__group">
+                    <h3>Reference sources</h3>
+                    <ul class="source-list">
+                      {referenceSources.map((source) => (
+                        <li>
+                          <strong>{source.label}</strong>
+                          <span>{source.type} · checked {formatDate(source.checkedAt)}</span>
+                          {source.note && <p>{source.note}</p>}
+                          {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {article.data.factChecks.length > 0 && (
+                  <div class="verification-record__group">
+                    <h3>Fact-check log</h3>
+                    <ul class="fact-list">
+                      {article.data.factChecks.map((check) => (
+                        <li>
+                          <div class="fact-list__title">
+                            <strong>{check.fact}</strong>
+                            <small class:list={[
+                              'verification-status',
+                              officialSourceUrls.has(check.sourceUrl) ? 'is-official' : 'is-reference',
+                            ]}>
+                              {factStatus(check.sourceUrl)}
+                            </small>
+                          </div>
+                          <span>{check.value}</span>
+                          <small>Checked {formatDate(check.checkedAt)}{check.nextReview ? ` · next ${formatDate(check.nextReview)}` : ''}</small>
+                          {check.sourceUrl && <a href={check.sourceUrl} target="_blank" rel="noopener noreferrer">Source ↗</a>}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-            )}
-            {article.data.factChecks.length > 0 && (
-              <div class="verification-record__group">
-                <h3>Fact checks</h3>
-                <ul class="fact-list">
-                  {article.data.factChecks.map((check) => (
-                    <li>
-                      <strong>{check.fact}</strong>
-                      <span>{check.value}</span>
-                      <small>Checked {formatDate(check.checkedAt)}{check.nextReview ? ` · next ${formatDate(check.nextReview)}` : ''}</small>
-                      {check.sourceUrl && <a href={check.sourceUrl} target="_blank" rel="noopener noreferrer">Source ↗</a>}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            </details>
           </section>
         )}
       </div>

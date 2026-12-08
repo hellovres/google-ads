@@ -48,6 +48,11 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
         {showLayoutLabel && <span class="article-header__tag">{layoutMeta.label}</span>}
         <h1 class="display article-title">{article.data.title}</h1>
         <p class="article-deck">{article.data.description}</p>
+        {article.data.heroCtaLabel && article.data.heroCtaHref && (
+          <a class="article-hero-cta" href={article.data.heroCtaHref}>
+            {article.data.heroCtaLabel} <span aria-hidden="true">→</span>
+          </a>
+        )}
         {article.data.visitVerdict && (
           <div class="article-verdict">
             <span>Visit verdict</span>
@@ -168,6 +173,24 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     line-height: 1.45;
   }
 
+  .article-hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 18px;
+    color: var(--terra-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .article-hero-cta:hover {
+    color: var(--terra);
+  }
+
   .article-hero {
     min-width: 0;
     margin: 0;
@@ -275,6 +298,10 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
 
   .article-header--place .article-header__grid {
     gap: 24px;
+  }
+
+  .article-header--place .article-hero {
+    order: -1;
   }
 
   .article-header--place .article-title {

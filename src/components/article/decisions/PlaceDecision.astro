@@ -9,12 +9,12 @@ const { article } = Astro.props;
 const gettingThere = article.data.gettingThere.slice(0, 3);
 const nearby = article.data.combineNearby.slice(0, 4);
 const mistakes = article.data.commonMistakes.slice(0, 3);
+const hasDetails = gettingThere.length > 0 || nearby.length > 0 || mistakes.length > 0;
 const hasBrief =
   article.data.visitDuration ||
   article.data.bestTime ||
   article.data.difficulty ||
-  gettingThere.length > 0 ||
-  mistakes.length > 0;
+  hasDetails;
 ---
 
 {
@@ -23,75 +23,80 @@ const hasBrief =
       <div class="wrap">
         <header class="decision-module__head">
           <div>
-            <span class="decision-module__kicker">Visitor decision</span>
+            <span class="decision-module__kicker">Quick verdict</span>
             <h2 id="place-decision-title">Is it worth the time and detour?</h2>
           </div>
           <p>{article.data.visitVerdict || article.data.description}</p>
         </header>
 
-        <div class="place-brief">
-          <section>
-            <span>Timing and effort</span>
-            <dl>
-              {article.data.bestTime && (
-                <div>
-                  <dt>Best time</dt>
-                  <dd>{article.data.bestTime}</dd>
-                </div>
-              )}
-              {article.data.visitDuration && (
-                <div>
-                  <dt>Allow</dt>
-                  <dd>{article.data.visitDuration}</dd>
-                </div>
-              )}
-              {article.data.difficulty && (
-                <div>
-                  <dt>Difficulty</dt>
-                  <dd>{article.data.difficulty}</dd>
-                </div>
-              )}
-            </dl>
-          </section>
-
-          {gettingThere.length > 0 && (
-            <section>
-              <span>Getting there</span>
-              <ul>
-                {gettingThere.map((item) => <li>{item}</li>)}
-              </ul>
-            </section>
+        <div class="place-summary">
+          {article.data.bestTime && (
+            <div>
+              <span>Best time</span>
+              <strong>{article.data.bestTime}</strong>
+            </div>
           )}
-
-          {mistakes.length > 0 && (
-            <section>
-              <span>Avoid these</span>
-              <ul>
-                {mistakes.map((item) => <li>{item}</li>)}
-              </ul>
-            </section>
+          {article.data.visitDuration && (
+            <div>
+              <span>Allow</span>
+              <strong>{article.data.visitDuration}</strong>
+            </div>
+          )}
+          {article.data.difficulty && (
+            <div>
+              <span>Effort</span>
+              <strong>{article.data.difficulty}</strong>
+            </div>
           )}
         </div>
 
-        {nearby.length > 0 && (
-          <nav class="place-nearby" aria-label="Places to combine with this visit">
-            <span>Pair it with</span>
-            <div>
-              {nearby.map((place) => (
-                place.href ? (
-                  <a href={place.href}>
-                    <strong>{place.name}</strong>
-                    <small>{place.note}</small>
-                  </a>
-                ) : (
+        {hasDetails && (
+          <details class="place-details">
+            <summary>
+              <span>Know before you go</span>
+              <small>Access, mistakes and nearby places</small>
+            </summary>
+            <div class="place-details__body">
+              {gettingThere.length > 0 && (
+                <section>
+                  <h3>Getting there</h3>
+                  <ul>
+                    {gettingThere.map((item) => <li>{item}</li>)}
+                  </ul>
+                </section>
+              )}
+
+              {mistakes.length > 0 && (
+                <section>
+                  <h3>Avoid these</h3>
+                  <ul>
+                    {mistakes.map((item) => <li>{item}</li>)}
+                  </ul>
+                </section>
+              )}
+
+              {nearby.length > 0 && (
+                <nav class="place-nearby" aria-label="Places to combine with this visit">
+                  <h3>Pair it with</h3>
                   <div>
-                    <strong>{place.name}</strong>
-                    <small>{place.note}</small>
+                    {nearby.map((place) => (
+                      place.href ? (
+                        <a href={place.href}>
+                          <strong>{place.name}</strong>
+                          <small>{place.note}</small>
+                        </a>
+                      ) : (
+                        <div>
+                          <strong>{place.name}</strong>
+                          <small>{place.note}</small>
+                        </div>
+                      )
+                    ))}
                   </div>
-                )
-              ))}
+                </nav>
+              )}
             </div>
-          </nav>
+          </details>
         )}
       </div>
     </section>
@@ -100,141 +105,166 @@ const hasBrief =
 
 <style>
   .decision-module {
-    padding-block: clamp(54px, 7vw, 92px);
+    padding-block: clamp(34px, 4.5vw, 56px);
     border-bottom: 1px solid var(--line-strong);
   }
 
   .place-module {
     background:
-      linear-gradient(135deg, rgba(39, 99, 84, 0.08), transparent 52%),
+      linear-gradient(135deg, rgba(39, 99, 84, 0.07), transparent 55%),
       var(--paper-deep);
   }
 
   .decision-module__head {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.58fr);
-    gap: 24px 56px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+    gap: 20px 48px;
     align-items: end;
-    margin-bottom: clamp(28px, 4vw, 44px);
+    margin-bottom: 20px;
   }
 
   .decision-module__kicker {
     color: var(--jade);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   .decision-module__head h2 {
-    max-width: 760px;
-    margin-top: 10px;
+    max-width: 720px;
+    margin-top: 8px;
     font-family: var(--serif);
-    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    font-size: clamp(2rem, 3.8vw, 3.2rem);
     font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    letter-spacing: -0.035em;
+    line-height: 1;
   }
 
   .decision-module__head p {
+    margin: 0;
     color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.86rem;
+    line-height: 1.55;
   }
 
-  .place-brief {
+  .place-summary {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     border-top: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
   }
 
-  .place-brief > section {
-    padding: 24px 26px 24px 0;
+  .place-summary > div {
+    min-width: 0;
+    padding: 14px 18px 15px 0;
     border-right: 1px solid var(--line);
   }
 
-  .place-brief > section:not(:first-child) {
-    padding-left: 26px;
+  .place-summary > div:not(:first-child) {
+    padding-left: 18px;
   }
 
-  .place-brief > section:last-child {
+  .place-summary > div:last-child {
     padding-right: 0;
     border-right: 0;
   }
 
-  .place-brief > section > span {
+  .place-summary span {
     display: block;
-    margin-bottom: 13px;
+    margin-bottom: 5px;
     color: var(--jade);
-    font-size: 0.61rem;
+    font-size: 0.58rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
-  .place-brief dl {
-    display: grid;
-    gap: 0;
-    margin: 0;
+  .place-summary strong {
+    display: block;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.35;
   }
 
-  .place-brief dl div {
-    padding: 10px 0;
+  .place-details {
+    margin-top: 8px;
+  }
+
+  .place-details > summary {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    color: var(--terra-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    list-style: none;
+  }
+
+  .place-details > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .place-details > summary::after {
+    color: var(--terra);
+    content: '+';
+  }
+
+  .place-details[open] > summary::after {
+    content: '−';
+  }
+
+  .place-details > summary small {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.62rem;
+    font-weight: 500;
+  }
+
+  .place-details__body {
+    display: grid;
+    gap: 22px;
+    padding: 8px 0 4px;
     border-top: 1px solid var(--line);
   }
 
-  .place-brief dt {
-    color: var(--muted);
-    font-size: 0.57rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
+  .place-details__body h3 {
+    margin-bottom: 8px;
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    font-weight: 400;
   }
 
-  .place-brief dd {
-    margin: 4px 0 0;
-    color: var(--ink-soft);
-    font-size: 0.76rem;
-    line-height: 1.45;
-  }
-
-  .place-brief ul {
+  .place-details__body ul {
     display: grid;
-    gap: 10px;
+    gap: 8px;
     margin: 0;
     padding-left: 1rem;
     color: var(--ink-soft);
-    font-size: 0.75rem;
-    line-height: 1.48;
+    font-size: 0.8rem;
+    line-height: 1.5;
   }
 
   .place-nearby {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr);
-    gap: 20px 28px;
-    align-items: start;
-    padding-top: 26px;
-  }
-
-  .place-nearby > span {
-    color: var(--jade);
-    font-size: 0.61rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    padding-top: 4px;
   }
 
   .place-nearby > div {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 20px;
   }
 
   .place-nearby a,
   .place-nearby div > div {
     display: grid;
-    gap: 4px;
-    padding-top: 10px;
+    gap: 3px;
+    padding: 10px 0;
     border-top: 1px solid var(--line);
     color: inherit;
     text-decoration: none;
@@ -242,7 +272,7 @@ const hasBrief =
 
   .place-nearby strong {
     font-family: var(--serif);
-    font-size: 1rem;
+    font-size: 0.96rem;
     font-weight: 400;
   }
 
@@ -257,37 +287,32 @@ const hasBrief =
   }
 
   @media (max-width: 900px) {
-    .place-brief {
+    .decision-module__head {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .place-summary {
       grid-template-columns: 1fr;
     }
 
-    .place-brief > section,
-    .place-brief > section:not(:first-child) {
-      padding: 20px 0;
+    .place-summary > div,
+    .place-summary > div:not(:first-child) {
+      padding: 12px 0;
       border-right: 0;
       border-bottom: 1px solid var(--line);
     }
 
-    .place-brief > section:last-child {
+    .place-summary > div:last-child {
       border-bottom: 0;
-    }
-
-    .place-nearby {
-      grid-template-columns: 1fr;
-    }
-
-    .place-nearby > div {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 760px) {
-    .decision-module__head {
-      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 520px) {
+    .place-details > summary small {
+      display: none;
+    }
+
     .place-nearby > div {
       grid-template-columns: 1fr;
     }

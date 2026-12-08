@@ -73,22 +73,8 @@ Brand, domain and contact address currently use `chongqingfieldguide.com` as a p
 /practical/           visas, payments, transport, apps
 ```
 
-Every article shares the same page shell and verification model. The primary
-content layout is selected by content type instead of repeating one universal
-card/article template.
-
-## Secondary page design contract
-
-All secondary pages, article layouts and category hubs must follow
-`docs/secondary-page-design-constraints.md`. Repository-level agent instructions
-in `AGENTS.md` require future design work to read and apply that contract.
-
-The contract defines:
-
-- large-image narrative, comparison, timeline/route and visual-discovery layouts;
-- page-to-layout mappings;
-- responsive, accessibility and performance limits;
-- content verification requirements and the acceptance checklist.
+Attraction detail pages follow the shared information order and interaction
+model in `docs/attraction-page-design-spec.md`.
 
 ## 90-day roadmap
 
@@ -124,7 +110,7 @@ See `docs/90-day-plan.md` for the original content launch schedule and `docs/map
 README.md
 AGENTS.md
 docs/
-  secondary-page-design-constraints.md
+  attraction-page-design-spec.md
   competitor-analysis.md
   90-day-plan.md
   map-implementation-plan.md

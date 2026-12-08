@@ -54,6 +54,8 @@ const articleSchema = z.object({
   heroImageSizes: z.string().default(''),
   heroImageCredit: z.string().default(''),
   heroImageCreditUrl: z.string().default(''),
+  heroCtaLabel: z.string().default(''),
+  heroCtaHref: z.string().default(''),
   featured: z.boolean().default(false),
   visitVerdict: z.string().default(''),
   quickFacts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
