@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-11-21
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/art-ciqikou.svg"
-heroAlt: "Illustrated stone stairs and old rooftops on a Chongqing hillside"
+heroImage: "/images/attractions/heroes/shibati-960.webp"
+heroAlt: "Shibati's stepped lanes and traditional buildings illuminated at night"
+heroImageSrcSet: "/images/attractions/heroes/shibati-480.webp 480w, /images/attractions/heroes/shibati-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: People's Daily"
+heroImageCreditUrl: "http://pic.people.com.cn/n1/2024/0206/c1016-40174304.html"
 featured: false
 verificationStatus: updated
 verificationNote: "The route, metro exits and trail layout were checked against two dated local guides and OpenStreetMap. The district is free and open, but shops, museums and the visitor-centre elevator keep their own hours, so confirm on the day."

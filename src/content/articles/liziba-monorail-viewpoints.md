@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-11-18
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/art-liziba.svg"
-heroAlt: "Illustrated monorail passing through the Liziba apartment tower in Chongqing"
+heroImage: "/images/attractions/heroes/liziba-960.webp"
+heroAlt: "Chongqing Monorail Line 2 train approaching the Liziba apartment building"
+heroImageSrcSet: "/images/attractions/heroes/liziba-480.webp 480w, /images/attractions/heroes/liziba-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Unseen China"
+heroImageCreditUrl: "https://www.unseenchina.com/en/attraction/liziba"
 featured: false
 verificationStatus: updated
 verificationNote: "Metro access and the viewing-platform location were checked against operator and official tourism sources. The street-level platform has no published admission price or gate schedule, and traffic management can change, so this page avoids promising a fixed viewing window."

@@ -5,8 +5,12 @@ category: "itineraries"
 pubDate: 2026-11-21
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/art-fuling.svg"
-heroAlt: "Illustrated concrete tunnel inside the Fuling 816 underground project"
+heroImage: "/images/attractions/heroes/fuling-816-960.webp"
+heroAlt: "Lighted tunnel inside the former Fuling 816 underground nuclear project"
+heroImageSrcSet: "/images/attractions/heroes/fuling-816-480.webp 480w, /images/attractions/heroes/fuling-816-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: iChongqing"
+heroImageCreditUrl: "https://www.ichongqing.info/2021/08/11/the-816-project-exploring-the-largest-known-artificial-cavern-in-the-world-centennial-milestones%e2%91%a6/"
 featured: false
 verificationStatus: updated
 verificationNote: "Rail access and the free scenic-area shuttle were checked against a 2025 Fuling district government notice. Ticket prices, hours and Monday closures come from a dated 2025 local guide and change by season, so confirm with the scenic area before traveling."

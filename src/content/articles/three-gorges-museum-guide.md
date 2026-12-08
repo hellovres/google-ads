@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/art-museum.svg"
-heroAlt: "Illustrated museum facade with a Three Gorges landscape and ancient artifact"
+heroImage: "/images/attractions/heroes/three-gorges-museum-960.webp"
+heroAlt: "Entrance to the Chongqing China Three Gorges Museum beside People's Square"
+heroImageSrcSet: "/images/attractions/heroes/three-gorges-museum-480.webp 480w, /images/attractions/heroes/three-gorges-museum-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: iChongqing"
+heroImageCreditUrl: "https://www.ichongqing.info/attraction/chongqing-china-three-gorges-museum/"
 featured: false
 verificationStatus: verified
 verificationNote: "Opening hours, closure days, free admission, the 2025 reservation change, visitor rules, address and transport were checked against the museum's official website on 2026-12-06. Temporary exhibitions and branch-museum arrangements are not covered by this verification."

@@ -1,0 +1,244 @@
+---
+import ResponsiveImage from '../article/ResponsiveImage.astro';
+import type { AttractionExperience as ExperienceItem } from '../../data/attraction-pages';
+
+interface Props {
+  intro: string;
+  items: ExperienceItem[];
+}
+
+const { intro, items } = Astro.props;
+---
+
+<section class="attraction-experience" id="experience" aria-labelledby="experience-title">
+  <div class="wrap">
+    <header class="attraction-section-head">
+      <div>
+        <span class="eyebrow">Experience</span>
+        <h2 id="experience-title">What the visit actually feels like</h2>
+      </div>
+      <p>{intro}</p>
+    </header>
+
+    <div class:list={['experience-grid', items.length === 2 && 'experience-grid--two']}>
+      {items.map((item, index) => (
+        <article
+          class:list={[
+            'experience-item',
+            index === 0 && items.length > 2 && 'experience-item--lead',
+          ]}
+        >
+          <figure>
+            <ResponsiveImage
+              src={item.image.src}
+              srcset={item.image.srcset}
+              sizes={index === 0 ? '(max-width: 800px) 100vw, 58vw' : '(max-width: 800px) 100vw, 34vw'}
+              alt={item.image.alt}
+              width={960}
+              height={640}
+              objectPosition={item.image.position || 'center'}
+            />
+            <figcaption>
+              <span>{item.image.alt}</span>
+              {item.image.creditUrl ? (
+                <a href={item.image.creditUrl} target="_blank" rel="noopener noreferrer">
+                  {item.image.credit}
+                </a>
+              ) : (
+                <span>{item.image.credit}</span>
+              )}
+            </figcaption>
+          </figure>
+          <div class="experience-item__copy">
+            <span>{item.label}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .attraction-experience {
+    padding-block: clamp(64px, 8vw, 116px);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--cream) 92%, var(--white)), var(--paper));
+  }
+
+  .attraction-section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.65fr);
+    gap: 24px 64px;
+    align-items: end;
+    margin-bottom: clamp(34px, 5vw, 62px);
+  }
+
+  .attraction-section-head h2 {
+    max-width: 780px;
+    margin-top: 12px;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  .attraction-section-head p {
+    max-width: 540px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .experience-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+    gap: clamp(28px, 4vw, 58px);
+    align-items: start;
+  }
+
+  .experience-item {
+    min-width: 0;
+  }
+
+  .experience-item--lead {
+    grid-row: span 2;
+    align-self: stretch;
+  }
+
+  .experience-item figure {
+    margin: 0;
+  }
+
+  .experience-item :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .experience-item--lead :global(img) {
+    height: min(720px, 72vw);
+    aspect-ratio: auto;
+  }
+
+  .experience-item:not(.experience-item--lead) :global(img) {
+    aspect-ratio: 16 / 10;
+  }
+
+  .experience-item figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding-top: 8px;
+    color: var(--muted);
+    font-size: 0.58rem;
+    line-height: 1.4;
+  }
+
+  .experience-item figcaption span:first-child {
+    max-width: 72%;
+  }
+
+  .experience-item figcaption a {
+    color: inherit;
+    text-underline-offset: 0.14em;
+    white-space: nowrap;
+  }
+
+  .experience-item figcaption a:hover {
+    color: var(--terra);
+  }
+
+  .experience-item__copy {
+    max-width: 600px;
+    padding-top: 18px;
+  }
+
+  .experience-item__copy > span {
+    color: var(--terra);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .experience-item h3 {
+    max-width: 670px;
+    margin: 8px 0 10px;
+    font-family: var(--serif);
+    font-size: clamp(1.55rem, 2.5vw, 2.45rem);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .experience-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  .experience-item:not(.experience-item--lead) + .experience-item {
+    margin-top: clamp(30px, 5vw, 62px);
+  }
+
+  .experience-grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .experience-grid--two .experience-item + .experience-item {
+    margin-top: 0;
+  }
+
+  .experience-grid--two .experience-item :global(img) {
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  @media (max-width: 860px) {
+    .attraction-section-head {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .experience-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .experience-grid--two {
+      grid-template-columns: 1fr;
+    }
+
+    .experience-item--lead {
+      grid-row: auto;
+    }
+
+    .experience-item--lead :global(img),
+    .experience-item:not(.experience-item--lead) :global(img) {
+      height: auto;
+      aspect-ratio: 4 / 3;
+    }
+
+    .experience-item:not(.experience-item--lead) + .experience-item {
+      margin-top: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .attraction-experience {
+      padding-block: 52px 66px;
+    }
+
+    .experience-item figcaption {
+      font-size: 0.56rem;
+    }
+
+    .experience-item h3 {
+      font-size: 1.65rem;
+    }
+  }
+</style>

@@ -1,0 +1,161 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+
+interface Props {
+  facts: ArticleEntry['data']['quickFacts'];
+  verdict: string;
+}
+
+const { facts, verdict } = Astro.props;
+---
+
+{
+  facts.length > 0 && (
+    <section class="attraction-quick" aria-labelledby="quick-info-title">
+      <div class="wrap">
+        <div class="attraction-quick__head">
+          <div>
+            <span class="eyebrow">Quick info</span>
+            <h2 id="quick-info-title">The short answer before you commit</h2>
+          </div>
+          {verdict && <p>{verdict}</p>}
+        </div>
+        <dl>
+          {facts.slice(0, 5).map((fact, index) => (
+            <div>
+              <dt>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {fact.label}
+              </dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .attraction-quick {
+    padding-block: clamp(46px, 6vw, 78px);
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .attraction-quick__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+    gap: 22px 60px;
+    align-items: end;
+  }
+
+  .attraction-quick .eyebrow {
+    color: var(--gold);
+  }
+
+  .attraction-quick h2 {
+    max-width: 720px;
+    margin-top: 10px;
+    color: var(--cream);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .attraction-quick__head p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(var(--fact-count, 4), minmax(0, 1fr));
+    margin: 36px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  dl > div {
+    min-width: 0;
+    padding: 20px 20px 22px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.17);
+  }
+
+  dl > div:not(:first-child) {
+    padding-left: 20px;
+  }
+
+  dl > div:last-child {
+    border-right: 0;
+  }
+
+  dt {
+    display: flex;
+    gap: 9px;
+    align-items: baseline;
+    color: var(--gold);
+    font-size: 0.61rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  dt span {
+    color: rgba(255, 255, 255, 0.38);
+    font-family: var(--serif);
+    font-size: 0.76rem;
+    font-weight: 400;
+  }
+
+  dd {
+    margin: 10px 0 0;
+    color: var(--cream);
+    font-family: var(--serif);
+    font-size: clamp(1.06rem, 1.7vw, 1.32rem);
+    line-height: 1.3;
+  }
+
+  @media (max-width: 900px) {
+    .attraction-quick__head {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    dl > div:nth-child(2) {
+      border-right: 0;
+    }
+
+    dl > div:nth-child(n + 3) {
+      border-top: 1px solid rgba(255, 255, 255, 0.17);
+    }
+
+    dl > div:nth-child(3) {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    dl {
+      grid-template-columns: 1fr;
+    }
+
+    dl > div,
+    dl > div:not(:first-child),
+    dl > div:nth-child(3) {
+      padding: 16px 0;
+      border-right: 0;
+    }
+
+    dl > div + div {
+      border-top: 1px solid rgba(255, 255, 255, 0.17);
+    }
+  }
+</style>

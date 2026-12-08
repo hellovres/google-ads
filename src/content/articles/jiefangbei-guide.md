@@ -5,8 +5,12 @@ category: "guides"
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/art-guides.svg"
-heroAlt: "Illustrated city monument surrounded by Chongqing towers"
+heroImage: "/images/attractions/heroes/jiefangbei-960.webp"
+heroAlt: "Jiefangbei monument and pedestrian square surrounded by Chongqing towers"
+heroImageSrcSet: "/images/attractions/heroes/jiefangbei-480.webp 480w, /images/attractions/heroes/jiefangbei-960.webp 960w, /images/attractions/heroes/jiefangbei-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: iChongqing"
+heroImageCreditUrl: "https://www.ichongqing.info/attraction/jiefangbei-pedestrian-street/"
 featured: false
 verificationStatus: updated
 verificationNote: "Metro exits, the monument history and the food-street layout were checked against a dated local guide and OpenStreetMap. Shop openings, prices and crowd conditions change constantly, so treat specific vendors as examples rather than guarantees."

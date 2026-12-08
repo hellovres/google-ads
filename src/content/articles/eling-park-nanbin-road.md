@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/art-cableway.svg"
-heroAlt: "Illustrated river and hills with a cable car crossing"
+heroImage: "/images/attractions/heroes/eling-park-960.webp"
+heroAlt: "Night panorama of the Yangtze River and central Chongqing from Eling Park"
+heroImageSrcSet: "/images/attractions/heroes/eling-park-480.webp 480w, /images/attractions/heroes/eling-park-960.webp 960w, /images/attractions/heroes/eling-park-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: CGTN"
+heroImageCreditUrl: "https://news.cgtn.com/news/3d3d514e7767544e30457a6333566d54/index.html"
 featured: false
 verificationStatus: updated
 verificationNote: "Opening hours, the Eling Skywalk reservation rule and viewpoint access were checked against two dated local guides. Paid deck prices and cruise fares change by season and are given as 2026 estimates only."

@@ -5,8 +5,11 @@ category: "attractions"
 pubDate: 2026-11-18
 updatedDate: 2026-12-06
 readingTime: 10
-heroImage: "/images/art-hongyadong.svg"
-heroAlt: "Illustrated Hongyadong stilt houses glowing above the river at night"
+heroImage: "/images/first-visit/night-hongyadong-960.webp"
+heroAlt: "Hongyadong's illuminated stilt buildings and shopfronts after dark"
+heroImageSrcSet: "/images/first-visit/night-hongyadong-480.webp 480w, /images/first-visit/night-hongyadong-960.webp 960w, /images/first-visit/night-hongyadong-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Chongqing Field Guide archive"
 featured: false
 verificationStatus: updated
 verificationNote: "Location, address and scenic-area identity were checked against the Chongqing culture and tourism bureau. A single official opening-time and reservation rule could not be confirmed, so confirm current access before a special trip."

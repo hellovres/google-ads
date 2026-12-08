@@ -1,0 +1,185 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+
+interface Props {
+  places: ArticleEntry['data']['combineNearby'];
+}
+
+const { places } = Astro.props;
+---
+
+{
+  places.length > 0 && (
+    <section class="attraction-nearby" aria-labelledby="nearby-title">
+      <div class="wrap">
+        <header>
+          <div>
+            <span class="eyebrow">Explore nearby</span>
+            <h2 id="nearby-title">Turn one stop into a better route</h2>
+          </div>
+          <p>Choose places that are genuinely easy to connect, not a list of everything else in Chongqing.</p>
+        </header>
+
+        <nav aria-label="Nearby places to combine with this visit">
+          <ol>
+            {places.slice(0, 4).map((place, index) => (
+              <li>
+                {place.href ? (
+                  <a href={place.href}>
+                    <span class="nearby-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="nearby-copy">
+                      <strong>{place.name}</strong>
+                      <small>{place.note}</small>
+                    </span>
+                    <span class="nearby-arrow" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <div>
+                    <span class="nearby-index">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="nearby-copy">
+                      <strong>{place.name}</strong>
+                      <small>{place.note}</small>
+                    </span>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .attraction-nearby {
+    padding-block: clamp(64px, 8vw, 108px);
+    background: var(--paper);
+  }
+
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+    gap: 22px 62px;
+    align-items: end;
+    margin-bottom: 34px;
+  }
+
+  h2 {
+    max-width: 760px;
+    margin-top: 12px;
+    font-size: clamp(2.3rem, 4.4vw, 4.1rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+
+  ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+    list-style: none;
+  }
+
+  li {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  li:nth-child(odd) {
+    border-right: 1px solid var(--line);
+  }
+
+  a,
+  li > div {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    gap: 14px;
+    min-height: 128px;
+    align-items: start;
+    padding: 22px 24px 22px 0;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  li:nth-child(even) a,
+  li:nth-child(even) > div {
+    padding-left: 24px;
+    padding-right: 0;
+  }
+
+  a:hover strong {
+    color: var(--terra);
+  }
+
+  .nearby-index {
+    color: var(--terra);
+    font-family: var(--serif);
+    font-size: 1rem;
+  }
+
+  .nearby-copy {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  strong {
+    font-family: var(--serif);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    font-weight: 400;
+    line-height: 1.08;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .nearby-arrow {
+    color: var(--terra);
+    font-size: 1rem;
+  }
+
+  @media (max-width: 820px) {
+    header {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    ol {
+      grid-template-columns: 1fr;
+    }
+
+    li:nth-child(odd) {
+      border-right: 0;
+    }
+
+    li:nth-child(even) a,
+    li:nth-child(even) > div {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .attraction-nearby {
+      padding-block: 52px 66px;
+    }
+
+    a,
+    li > div {
+      grid-template-columns: 28px minmax(0, 1fr) 20px;
+      gap: 10px;
+      min-height: 116px;
+    }
+  }
+</style>

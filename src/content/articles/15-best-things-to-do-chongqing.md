@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/art-attractions.svg"
-heroAlt: "Illustrated Chongqing skyline with a monorail, river and hillside streets"
+heroImage: "/images/attractions/heroes/chongqing-night-960.webp"
+heroAlt: "Hongyadong and the Chongqing skyline glowing above the Jialing River at night"
+heroImageSrcSet: "/images/attractions/heroes/chongqing-night-480.webp 480w, /images/attractions/heroes/chongqing-night-960.webp 960w, /images/attractions/heroes/chongqing-night-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: CGTN"
+heroImageCreditUrl: "https://news.cgtn.com/news/2024-07-20/Jialing-River-night-view-in-Chongqing-1voi9OcNH0s/p.html"
 featured: true
 verificationStatus: verified
 verificationNote: "This is a curated index. Place identity and geography were checked against official and map sources; volatile details such as hours, prices and queue times live on the linked guides and are reviewed there."

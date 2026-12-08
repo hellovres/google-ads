@@ -5,8 +5,12 @@ category: "itineraries"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/art-dazu.svg"
-heroAlt: "Illustrated Dazu rock carving niche with a serene figure"
+heroImage: "/images/attractions/heroes/dazu-rock-carvings-960.webp"
+heroAlt: "Detailed Buddhist rock carvings at Dazu near Chongqing"
+heroImageSrcSet: "/images/attractions/heroes/dazu-rock-carvings-480.webp 480w, /images/attractions/heroes/dazu-rock-carvings-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: iChongqing"
+heroImageCreditUrl: "https://www.ichongqing.info/attraction/dazu-rock-carvings/"
 featured: false
 verificationStatus: updated
 verificationNote: "Rail and ticket details were checked against a dated 2026 local guide and the official Dazu research institute's visitor pages. Hours and reservation rules change by season and by site, so confirm on the official 大足石刻 WeChat account before buying."

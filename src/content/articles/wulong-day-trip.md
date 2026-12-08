@@ -5,8 +5,12 @@ category: "itineraries"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 11
-heroImage: "/images/art-wulong.svg"
-heroAlt: "Illustrated Wulong karst peaks with a high-speed train"
+heroImage: "/images/attractions/heroes/wulong-karst-960.webp"
+heroAlt: "Forested limestone gorge and natural bridges in Wulong Karst"
+heroImageSrcSet: "/images/attractions/heroes/wulong-karst-480.webp 480w, /images/attractions/heroes/wulong-karst-960.webp 960w, /images/attractions/heroes/wulong-karst-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: iChongqing"
+heroImageCreditUrl: "https://www.ichongqing.info/attraction/wulong-karst-national-geology-park/"
 featured: false
 verificationStatus: verified
 verificationNote: "Ticket prices, seasonal opening hours, booking channels and the visitor hotline were checked against the Wulong District 2026 A-level scenic-area list. Train times remain operator data and must be checked for the travel date."

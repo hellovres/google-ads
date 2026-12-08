@@ -1,6 +1,6 @@
 # 景点详情页设计规范
 
-版本：1.0
+版本：1.1
 
 ## 1. 目的
 
@@ -58,7 +58,6 @@
 | Plan Your Visit | 购票、交通、开放时间、护照和无障碍入口 | 摘要加点击展开 |
 | Best Experience | 时间段、季节、摄影或游览场景 | 直接展示 |
 | Explore Nearby | 周边景点、街区或路线入口 | 直接展示 |
-| Visitor Perspective | 游客角度文章或体验入口 | 直接展示，点击阅读 |
 | FAQ | 折叠式常见问题 | 点击展开 |
 
 景点页还应在正文之后保留：
@@ -66,6 +65,8 @@
 - 信息来源和核实日期。
 - 相关指南。
 - 下一步行动。
+
+`Visitor Perspective`、视频或专题故事可以作为扩展模块放在 FAQ 之后，但不得插入、打乱上述七个核心区域。
 
 ## 4. 各区域规范
 
@@ -187,12 +188,12 @@ Hero 不应包含：
 避免只写“周边还有很多景点”。每个入口都应说明“为什么顺路”和“接下来
 怎么走”。
 
-### 4.7 Visitor Perspective
+### 4.7 Visitor Perspective（可选扩展）
 
 目的：在完整攻略之外，提供一个真实游客视角的阅读入口，让访客从其他人的
 路线、感受和取舍中理解这个景点。
 
-每个景点页都必须提供一个 `Visitor Perspective` 入口。内容可以是：
+如果页面需要额外故事层，可以提供 `Visitor Perspective` 入口。内容可以是：
 
 - 第一人称游客游记。
 - 以游客视角撰写的景点体验文章。
@@ -227,8 +228,8 @@ imageAlt
 如果暂时没有游客角度文章，可以链接到站内已有的首次到访指南、真实行程、
 亲身体验说明或相关主题文章。不要用普通文章列表代替这个入口。
 
-模块位置固定为 `Explore Nearby` 之后、`FAQ` 之前。桌面端可使用横向编辑式
-入口，移动端应保持单列，不与周边地点入口混成同一组卡片。
+模块位置固定在 `FAQ` 之后。桌面端可使用横向编辑式入口，移动端应保持单列，
+不与周边地点入口混成同一组卡片。
 
 ### 4.8 FAQ
 
@@ -252,6 +253,8 @@ imageAlt
 - 固定媒体区域声明宽高或 `aspect-ratio`，避免布局跳动。
 - Hero 使用 `loading="eager"` 和高抓取优先级；其余图片使用懒加载。
 - 优先提供 `480w`、`960w` 和适用时的 `1600w` WebP 版本。
+- 景点照片必须来自可核实地点，并记录来源页、作者或机构；不得用生成图、
+  泛化城市天际线或无关素材冒充具体地点。
 - 卡片只用于重复条目、弹窗或真实工具，不用于包裹普通正文段落。
 - 页面的大图、信息带、路线图和文字段落应有不同节奏，避免整页都是等宽
   白底模块。
@@ -292,29 +295,32 @@ imageAlt
 - `AttractionHero`
 - `AttractionExperience`
 - `AttractionQuickInfo`
-- `AttractionPlanEntry`
-- `AttractionPlanPanel`
+- `AttractionPlanYourVisit`
 - `AttractionBestExperience`
 - `AttractionNearby`
-- `AttractionVisitorPerspective`
 - `AttractionFaq`
 - `AttractionVerification`
 
 组件负责统一交互和信息顺序，具体文案、图片、票价、交通和场景由内容数据
 提供。
 
+可选扩展组件：
+
+- `AttractionVisitorPerspective`
+- `AttractionStoryStrip`
+- `AttractionVideoEmbed`
+
 ## 10. 验收清单
 
 - [ ] 页面包含 Hero、Experience、Quick Info、Plan Your Visit、
-      Best Experience、Explore Nearby、Visitor Perspective 和 FAQ。
+      Best Experience、Explore Nearby 和 FAQ，且顺序正确。
 - [ ] 首屏能回答“这是什么地方”和“为什么值得去”。
 - [ ] 票价、交通、开放时间和护照购票说明通过入口按需展开。
 - [ ] 用户不展开面板也能获得主要决策摘要。
 - [ ] Experience 使用真实图片和简短说明，不是连续长文。
 - [ ] Best Experience 明确适合人群、时间和体验取舍。
 - [ ] Explore Nearby 提供至少两个真实地点及顺路关系。
-- [ ] Visitor Perspective 提供真实游客角度文章的标题、摘要和明确入口。
-- [ ] Visitor Perspective 链接到实际存在的内容，不使用占位链接或虚构来源。
+- [ ] 若使用可选 Visitor Perspective，链接到实际存在的内容，不使用占位链接或虚构来源。
 - [ ] FAQ 使用折叠式交互。
 - [ ] 页面只有一个 H1，标题层级不跳级。
 - [ ] 所有图片有有效 alt 和固定尺寸或比例。
@@ -328,6 +334,37 @@ imageAlt
 - `Plan Your Visit` 各入口的点击和展开率。
 - `Tickets & booking` 到官方来源的点击率。
 - `Explore Nearby` 的站内跳转率。
-- `Visitor Perspective` 的点击率、阅读完成率和后续站内跳转率。
+- 可选 `Visitor Perspective` 的点击率、阅读完成率和后续站内跳转率。
 - FAQ 展开率和页面退出位置。
 - 桌面端与移动端的核心入口点击差异。
+
+## 12. 当前实现映射
+
+当前景点详情页使用以下实现：
+
+- `src/components/attraction/AttractionHero.astro`
+- `src/components/attraction/AttractionExperience.astro`
+- `src/components/attraction/AttractionQuickInfo.astro`
+- `src/components/attraction/AttractionPlanYourVisit.astro`
+- `src/components/attraction/AttractionBestExperience.astro`
+- `src/components/attraction/AttractionNearby.astro`
+- `src/components/attraction/AttractionFaq.astro`
+- `src/data/attraction-pages.ts`
+
+页面顺序固定为：
+
+```text
+Hero
+→ Experience
+→ Quick Info
+→ Plan Your Visit
+→ Best Experience
+→ Explore Nearby
+→ FAQ
+→ Full field guide
+→ Location and verification sources
+→ Related guides
+```
+
+真实景点图片与来源记录在 `public/images/attractions/CREDITS.md`。图片可以跨页面
+复用，但 alt 文本、裁切位置和说明必须根据当前页面语境重新检查。

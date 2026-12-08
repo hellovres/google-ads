@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-11-19
 updatedDate: 2026-12-06
 readingTime: 7
-heroImage: "/images/art-attractions.svg"
-heroAlt: "Illustrated apartment tower with a road passing through it"
+heroImage: "/images/attractions/heroes/kuixinglou-960.webp"
+heroAlt: "Pedestrian walkway at Kuixinglou connecting street levels in central Chongqing"
+heroImageSrcSet: "/images/attractions/heroes/kuixinglou-480.webp 480w, /images/attractions/heroes/kuixinglou-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Unseen China"
+heroImageCreditUrl: "https://www.unseenchina.com/en/attraction/kuixing-building"
 featured: false
 verificationStatus: updated
 verificationNote: "Route details, metro exit and the walkway layout were checked against a dated local guide and OpenStreetMap. The site is part of a working hospital complex, and signage or access can change, so follow current signs on the day. Admission is free; no ticket is required."

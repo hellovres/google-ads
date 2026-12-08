@@ -6,7 +6,15 @@ import ArticleLocationMap from '../components/ArticleLocationMap.astro';
 import ArticleMasthead from '../components/article/ArticleMasthead.astro';
 import ArticleQuickFacts from '../components/article/ArticleQuickFacts.astro';
 import DecisionPageModules from '../components/article/DecisionPageModules.astro';
+import AttractionBestExperience from '../components/attraction/AttractionBestExperience.astro';
+import AttractionExperience from '../components/attraction/AttractionExperience.astro';
+import AttractionFaq from '../components/attraction/AttractionFaq.astro';
+import AttractionHero from '../components/attraction/AttractionHero.astro';
+import AttractionNearby from '../components/attraction/AttractionNearby.astro';
+import AttractionPlanYourVisit from '../components/attraction/AttractionPlanYourVisit.astro';
+import AttractionQuickInfo from '../components/attraction/AttractionQuickInfo.astro';
 import { places } from '../data/chongqing-places';
+import { getAttractionPageContent } from '../data/attraction-pages';
 import { getCategoryFor, getRelatedArticles, articlePath, type ArticleEntry } from '../lib/articles';
 import { articleLayoutMeta, resolveArticleLayout } from '../lib/article-layouts';
 import { formatDate, site } from '../lib/site';
@@ -27,6 +35,8 @@ const layout = resolveArticleLayout({
   category: article.data.category,
   layout: article.data.layout,
 });
+const attractionPage = getAttractionPageContent(article.id);
+const isAttraction = Boolean(attractionPage);
 const toc = layout === 'seasonal'
   ? []
   : headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
@@ -45,9 +55,13 @@ const phrases = article.data.phrases ?? category.phrases;
 const published = article.data.pubDate;
 const modified = article.data.updatedDate ?? article.data.pubDate;
 const layoutMeta = articleLayoutMeta[layout];
-const quickFactsInMasthead = layout === 'place' && article.data.quickFacts.length > 0;
+const quickFactsInMasthead =
+  !isAttraction && layout === 'place' && article.data.quickFacts.length > 0;
 const quickFactsInBand =
-  !quickFactsInMasthead && layoutMeta.quickFactsPlacement === 'band' && article.data.quickFacts.length > 0;
+  !isAttraction &&
+  !quickFactsInMasthead &&
+  layoutMeta.quickFactsPlacement === 'band' &&
+  article.data.quickFacts.length > 0;
 
 const verification = getVerificationBadge({
   status: article.data.verificationStatus,
@@ -125,8 +139,24 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
   modifiedTime={modified}
   jsonLd={jsonLd}
 >
-  <article class:list={['article-page', `article-layout--${layout}`]} data-layout={layout}>
-    <ArticleMasthead article={article} category={category} verification={verification} layout={layout} />
+  <article
+    class:list={[
+      'article-page',
+      `article-layout--${layout}`,
+      isAttraction && 'article-layout--attraction',
+    ]}
+    data-layout={layout}
+  >
+    {isAttraction && attractionPage ? (
+      <AttractionHero
+        article={article}
+        category={category}
+        verification={verification}
+        position={attractionPage.heroPosition}
+      />
+    ) : (
+      <ArticleMasthead article={article} category={category} verification={verification} layout={layout} />
+    )}
 
     {quickFactsInBand && (
       <div class:list={['article-facts-band', article.id === 'where-to-stay-chongqing' && 'article-facts-band--stay-hub']}>
@@ -136,9 +166,37 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
       </div>
     )}
 
-    <DecisionPageModules layout={layout} article={article} />
+    {isAttraction && attractionPage ? (
+      <>
+        <AttractionExperience
+          intro={attractionPage.experienceIntro}
+          items={attractionPage.experience}
+        />
+        <AttractionQuickInfo
+          facts={article.data.quickFacts}
+          verdict={article.data.visitVerdict || article.data.description}
+        />
+        <AttractionPlanYourVisit article={article} plan={attractionPage.plan} />
+        <AttractionBestExperience
+          intro={attractionPage.bestIntro}
+          moments={attractionPage.bestMoments}
+        />
+        <AttractionNearby places={article.data.combineNearby} />
+        <AttractionFaq faq={article.data.faq} />
+      </>
+    ) : (
+      <DecisionPageModules layout={layout} article={article} />
+    )}
 
-    <div class:list={['wrap', 'article-shell', `article-shell--${layout}`, toc.length === 0 && 'article-shell--no-toc']}>
+    <div
+      class:list={[
+        'wrap',
+        'article-shell',
+        `article-shell--${layout}`,
+        isAttraction && 'article-shell--attraction',
+        toc.length === 0 && 'article-shell--no-toc',
+      ]}
+    >
       {toc.length > 0 && (
         <aside class="toc" aria-label="On this page" data-toc>
           <div class="toc__head">
@@ -173,7 +231,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
       )}
 
       <div>
-        {!quickFactsInBand && !quickFactsInMasthead && (
+        {!isAttraction && !quickFactsInBand && !quickFactsInMasthead && (
           <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
         )}
 
@@ -267,13 +325,24 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
           </details>
         )}
 
+        {isAttraction && (
+          <header class="attraction-full-guide">
+            <span class="eyebrow">Full field guide</span>
+            <h2>Read the route, context and details</h2>
+            <p>
+              The sections above are the fast decision layer. The full guide below keeps the deeper context,
+              route order and practical detail in one place.
+            </p>
+          </header>
+        )}
+
         {layout !== 'seasonal' && (
-          <div class="prose" style="margin-top: 38px;">
+          <div class:list={['prose', isAttraction && 'attraction-prose']} style="margin-top: 38px;">
             <slot />
           </div>
         )}
 
-        {layout !== 'seasonal' && (
+        {layout !== 'seasonal' && !isAttraction && (
           <div class="affiliate-note">
             <span aria-hidden="true">↗</span>
             <div>
@@ -285,7 +354,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
 
         {mapPlace && <ArticleLocationMap place={mapPlace} />}
 
-        {layout !== 'seasonal' && (
+        {layout !== 'seasonal' && !isAttraction && (
           <section class="article-block" id="phrases">
             <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">What to say</span>
             <h2>Five phrases for this stop</h2>
@@ -293,7 +362,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
           </section>
         )}
 
-        {layout !== 'seasonal' && article.data.photoSpots.length > 0 && (
+        {layout !== 'seasonal' && !isAttraction && article.data.photoSpots.length > 0 && (
           <section class="article-block">
             <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">Camera</span>
             <h2>Photo spots that work</h2>
@@ -308,7 +377,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
           </section>
         )}
 
-        {article.data.faq.length > 0 && (
+        {!isAttraction && article.data.faq.length > 0 && (
           <section class="article-block">
             <span class="eyebrow" style="color: var(--terra); margin-bottom: 14px;">Quick answers</span>
             <h2>FAQ</h2>
@@ -434,6 +503,36 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
     </section>
   )}
 </BaseLayout>
+
+<style>
+  .article-shell--attraction {
+    padding-top: clamp(62px, 8vw, 106px);
+  }
+
+  .attraction-full-guide {
+    margin-bottom: 8px;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink);
+  }
+
+  .attraction-full-guide h2 {
+    max-width: 720px;
+    margin: 12px 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .attraction-full-guide p {
+    max-width: 700px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.62;
+  }
+</style>
 
 <script is:inline>
   const links = Array.from(document.querySelectorAll('[data-toc-link]'));

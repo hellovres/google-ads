@@ -26,13 +26,30 @@ serviceNotice:
   sourceUrl: "https://www.cqsuodao.com/yunyingtongzhi/20251.html"
 lastVerified: 2026-12-08
 reviewDue: 2026-12-22
-quickFacts: []
+quickFacts:
+  - label: "Boarding"
+    value: "Xiaoshizi Exit 5 or Shangxinjie Exit 2"
+  - label: "Allow"
+    value: "60–90 minutes including the queue"
+  - label: "Best light"
+    value: "Golden hour or after dark"
+  - label: "Experience"
+    value: "Short shared cabin crossing above the Yangtze"
 gettingThere:
   - "North station: Xiaoshizi Metro Exit 5. South station: Shangxinjie Metro Exit 2."
 visitDuration: "60–90 minutes including the queue"
 bestTime: "Daytime for city detail, golden hour for photography, or after dark for the skyline"
 difficulty: "Shared cabin, moving floor, queues and possible stairs or lifts"
-combineNearby: []
+combineNearby:
+  - name: "Longmenhao Old Street"
+    href: "/attractions/ciqikou-vs-longmenhao/"
+    note: "Continue from the south station into the hillside streets beneath Dongshuimen Bridge."
+  - name: "Hongyadong"
+    href: "/attractions/hongyadong-night-crowds/"
+    note: "Pair the north-station crossing with the waterfront lights before or after sunset."
+  - name: "Liziba"
+    href: "/attractions/liziba-monorail-viewpoints/"
+    note: "Use Line 2 for another short, city-shaped transport experience."
 commonMistakes: []
 sources:
   - label: "Chongqing Cableway operator — annual maintenance notice"

@@ -5,8 +5,12 @@ category: "attractions"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/art-ciqikou.svg"
-heroAlt: "Illustrated tiled roofs and stone stairs in Ciqikou old town"
+heroImage: "/images/attractions/heroes/ciqikou-960.webp"
+heroAlt: "Aerial view of Ciqikou Ancient Town and its tiled roofs beside the Jialing River"
+heroImageSrcSet: "/images/attractions/heroes/ciqikou-480.webp 480w, /images/attractions/heroes/ciqikou-960.webp 960w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Xinhua"
+heroImageCreditUrl: "https://english.news.cn/20241010/e7713b62b61243f88e94c8b92e9804ca/c.html"
 featured: false
 verificationStatus: updated
 verificationNote: "Place identity and access were checked against map and official tourism sources. Shop hours, temple opening times and restaurant quality change frequently, so the guide focuses on route logic, crowds and walking conditions rather than promising a fixed list of businesses."

@@ -1,0 +1,239 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import type { AttractionPlanItem } from '../../data/attraction-pages';
+import { formatDate } from '../../lib/site';
+
+interface Props {
+  article: ArticleEntry;
+  plan: {
+    tickets: AttractionPlanItem;
+    hours: AttractionPlanItem;
+    visitorHelp: AttractionPlanItem;
+    accessibility: AttractionPlanItem;
+  };
+}
+
+const { article, plan } = Astro.props;
+const checkedDate = article.data.lastVerified ?? article.data.updatedDate ?? article.data.pubDate;
+const gettingThereSummary =
+  article.data.gettingThere[0] || 'Use the nearest metro exit or ask a taxi to drop you at the named entrance.';
+const items = [
+  { id: 'tickets', label: 'Tickets & booking', ...plan.tickets },
+  {
+    id: 'hours',
+    label: 'Opening hours',
+    ...plan.hours,
+  },
+  {
+    id: 'getting-there',
+    label: 'Getting there',
+    summary: gettingThereSummary,
+    details: article.data.gettingThere.length
+      ? article.data.gettingThere
+      : ['Use the Chinese place name when searching in a map app.'],
+  },
+  { id: 'foreign-visitor-help', label: 'Foreign visitor help', ...plan.visitorHelp },
+  { id: 'accessibility', label: 'Accessibility & difficulty', ...plan.accessibility },
+];
+---
+
+<section class="attraction-plan" id="plan-your-visit" aria-labelledby="plan-title">
+  <div class="wrap attraction-plan__grid">
+    <header>
+      <span class="eyebrow">Plan your visit</span>
+      <h2 id="plan-title">The practical details, when you need them</h2>
+      <p>
+        Open only the detail you need. Prices, hours, access and booking channels can change, so confirm the
+        linked official source before you travel.
+      </p>
+      <span class="attraction-plan__checked">Facts checked {formatDate(checkedDate)}</span>
+    </header>
+
+    <div class="attraction-plan__items">
+      {items.map((item, index) => (
+        <details>
+          <summary>
+            <span class="attraction-plan__number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="attraction-plan__summary">
+              <strong>{item.label}</strong>
+              <small>{item.summary}</small>
+            </span>
+            <span class="attraction-plan__toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="attraction-plan__details">
+            <ul>
+              {item.details.map((detail) => <li>{detail}</li>)}
+            </ul>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .attraction-plan {
+    padding-block: clamp(64px, 8vw, 112px);
+    background: var(--paper-deep);
+  }
+
+  .attraction-plan__grid {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.68fr) minmax(0, 1.32fr);
+    gap: clamp(36px, 7vw, 100px);
+    align-items: start;
+  }
+
+  .attraction-plan header {
+    position: sticky;
+    top: 110px;
+  }
+
+  h2 {
+    max-width: 620px;
+    margin: 12px 0 18px;
+    font-size: clamp(2.35rem, 4.5vw, 4.2rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 0.97;
+  }
+
+  .attraction-plan header > p {
+    max-width: 500px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .attraction-plan__checked {
+    display: inline-flex;
+    margin-top: 18px;
+    color: var(--jade);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .attraction-plan__items {
+    border-top: 1px solid var(--ink);
+  }
+
+  details {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 24px;
+    gap: 14px;
+    min-height: 78px;
+    align-items: center;
+    padding: 14px 0;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .attraction-plan__number {
+    color: var(--terra);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+  }
+
+  .attraction-plan__summary {
+    display: grid;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .attraction-plan__summary strong {
+    font-family: var(--serif);
+    font-size: clamp(1.2rem, 2vw, 1.52rem);
+    font-weight: 400;
+  }
+
+  .attraction-plan__summary small {
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.45;
+  }
+
+  .attraction-plan__toggle {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+  }
+
+  .attraction-plan__toggle::before,
+  .attraction-plan__toggle::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 9px;
+    height: 1px;
+    background: var(--ink);
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  .attraction-plan__toggle::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  details[open] .attraction-plan__toggle::after {
+    opacity: 0;
+  }
+
+  .attraction-plan__details {
+    margin-left: 56px;
+    padding: 0 0 22px;
+  }
+
+  ul {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding-left: 1.05rem;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .attraction-plan__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .attraction-plan header {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .attraction-plan {
+      padding-block: 52px 66px;
+    }
+
+    summary {
+      grid-template-columns: 28px minmax(0, 1fr) 22px;
+      gap: 10px;
+      min-height: 70px;
+    }
+
+    .attraction-plan__details {
+      margin-left: 38px;
+    }
+  }
+</style>
