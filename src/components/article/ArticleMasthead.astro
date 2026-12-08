@@ -1,5 +1,7 @@
 ---
 import Breadcrumbs from '../Breadcrumbs.astro';
+import ArticleQuickFacts from './ArticleQuickFacts.astro';
+import ArticleServiceNotice from './ArticleServiceNotice.astro';
 import ResponsiveImage from './ResponsiveImage.astro';
 import SeasonalHeroCollage from './SeasonalHeroCollage.astro';
 import { articleLayoutMeta, type ResolvedArticleLayout } from '../../lib/article-layouts';
@@ -46,6 +48,12 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
         {showLayoutLabel && <span class="article-header__tag">{layoutMeta.label}</span>}
         <h1 class="display article-title">{article.data.title}</h1>
         <p class="article-deck">{article.data.description}</p>
+        {article.data.visitVerdict && (
+          <div class="article-verdict">
+            <span>Visit verdict</span>
+            <p>{article.data.visitVerdict}</p>
+          </div>
+        )}
         <div class="article-meta">
           <span class="category-pill">{category.name}</span>
           <span class={`verification-badge ${verification.className}`} title={verification.title}>
@@ -54,6 +62,12 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
           <span>{article.data.readingTime} min read</span>
           <span>Field guide</span>
         </div>
+        {article.data.serviceNotice && (
+          <ArticleServiceNotice notice={article.data.serviceNotice} />
+        )}
+        {layout === 'place' && (
+          <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
+        )}
       </div>
 
       {layout === 'seasonal' ? (
@@ -65,10 +79,23 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
             alt={article.data.heroAlt}
             width={heroSpec.width}
             height={heroSpec.height}
+            srcset={article.data.heroImageSrcSet || undefined}
+            sizes={article.data.heroImageSizes || undefined}
             priority
             objectPosition="center"
           />
-          <figcaption>{article.data.heroAlt} · Hero image</figcaption>
+          <figcaption>
+            <span>{article.data.heroAlt}</span>
+            {article.data.heroImageCredit && (
+              article.data.heroImageCreditUrl ? (
+                <a href={article.data.heroImageCreditUrl} target="_blank" rel="noopener noreferrer">
+                  {article.data.heroImageCredit}
+                </a>
+              ) : (
+                <span>{article.data.heroImageCredit}</span>
+              )
+            )}
+          </figcaption>
         </figure>
       )}
     </div>
@@ -114,6 +141,33 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     margin-top: 0;
   }
 
+  .article-verdict {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    max-width: 760px;
+    margin-top: 20px;
+    padding: 14px 0;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .article-verdict > span {
+    color: var(--terra);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .article-verdict p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.45;
+  }
+
   .article-hero {
     min-width: 0;
     margin: 0;
@@ -124,6 +178,22 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     height: auto;
     aspect-ratio: var(--article-hero-aspect);
     object-fit: cover;
+  }
+
+  .article-hero figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 18px;
+  }
+
+  .article-hero figcaption a {
+    color: var(--muted);
+    text-underline-offset: 0.14em;
+  }
+
+  .article-hero figcaption a:hover {
+    color: var(--terra);
   }
 
   .article-header--seasonal,
@@ -207,6 +277,11 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     gap: 24px;
   }
 
+  .article-header--place .article-title {
+    max-width: 1050px;
+    font-size: clamp(2.7rem, 5.4vw, 5.2rem);
+  }
+
   .article-header--practical .article-header__grid {
     grid-template-columns: minmax(0, 1fr) minmax(300px, 0.82fr);
     align-items: center;
@@ -257,6 +332,10 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     .article-header--stay-hub .article-title {
       font-size: clamp(2.2rem, 10vw, 3.4rem);
     }
+
+    .article-header--place .article-title {
+      font-size: clamp(2.4rem, 9vw, 3.7rem);
+    }
   }
 
   @media (max-width: 560px) {
@@ -289,6 +368,11 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     .article-header--stay-hub .article-meta {
       margin-top: 12px;
       gap: 7px 16px;
+    }
+
+    .article-verdict {
+      grid-template-columns: 1fr;
+      gap: 6px;
     }
   }
 </style>

@@ -45,7 +45,9 @@ const phrases = article.data.phrases ?? category.phrases;
 const published = article.data.pubDate;
 const modified = article.data.updatedDate ?? article.data.pubDate;
 const layoutMeta = articleLayoutMeta[layout];
-const quickFactsInBand = layoutMeta.quickFactsPlacement === 'band' && article.data.quickFacts.length > 0;
+const quickFactsInMasthead = layout === 'place' && article.data.quickFacts.length > 0;
+const quickFactsInBand =
+  !quickFactsInMasthead && layoutMeta.quickFactsPlacement === 'band' && article.data.quickFacts.length > 0;
 
 const verification = getVerificationBadge({
   status: article.data.verificationStatus,
@@ -162,7 +164,7 @@ const jsonLd = faqJsonLd ? [articleJsonLd, breadcrumbJsonLd, faqJsonLd] : [artic
       )}
 
       <div>
-        {!quickFactsInBand && (
+        {!quickFactsInBand && !quickFactsInMasthead && (
           <ArticleQuickFacts facts={article.data.quickFacts} layout={layout} />
         )}
 

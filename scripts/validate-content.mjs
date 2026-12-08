@@ -6,6 +6,11 @@ const root = process.cwd();
 const articlesDir = join(root, 'src', 'content', 'articles');
 const today = new Date();
 today.setHours(0, 0, 0, 0);
+const todayKey = [
+  today.getFullYear(),
+  String(today.getMonth() + 1).padStart(2, '0'),
+  String(today.getDate()).padStart(2, '0'),
+].join('-');
 const strict = process.argv.includes('--strict');
 const warnings = [];
 const notices = [];
@@ -53,7 +58,13 @@ for (const name of readdirSync(articlesDir).filter((entry) => entry.endsWith('.m
       const checkedAt = source?.checkedAt ? new Date(source.checkedAt) : null;
       if (!checkedAt || Number.isNaN(checkedAt.valueOf())) {
         warn(file, `source "${source?.label || 'untitled'}" has an invalid checkedAt date`);
-      } else if (checkedAt > today) {
+      } else if (
+        [
+          checkedAt.getFullYear(),
+          String(checkedAt.getMonth() + 1).padStart(2, '0'),
+          String(checkedAt.getDate()).padStart(2, '0'),
+        ].join('-') > todayKey
+      ) {
         warn(file, `source "${source.label}" has a future checkedAt date`);
       }
     }

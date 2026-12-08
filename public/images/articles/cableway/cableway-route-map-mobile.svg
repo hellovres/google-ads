@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="760" viewBox="0 0 720 760" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile Yangtze River Cableway route map</title>
+  <desc id="desc">The north station at Xiaoshizi connects by cableway to the south station at Shangxinjie. From the south station, visitors can continue to Longmenhao Old Street or Nanbin Road.</desc>
+  <rect width="720" height="760" fill="#f4efe5"/>
+  <rect y="245" width="720" height="170" fill="#dce8e4"/>
+  <path d="M0 330 C135 305 260 355 395 320 C520 288 620 350 720 322 L720 415 L0 415 Z" fill="#c8d9d4"/>
+
+  <text x="42" y="48" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#68716d">NORTH BANK</text>
+  <text x="435" y="48" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#68716d">SOUTH BANK</text>
+  <text x="42" y="74" font-family="Arial, sans-serif" font-size="17" letter-spacing="1.5" fill="#68716d">YUZHONG</text>
+  <text x="435" y="74" font-family="Arial, sans-serif" font-size="17" letter-spacing="1.5" fill="#68716d">NAN'AN</text>
+
+  <g fill="#789890" opacity="0.55">
+    <rect x="45" y="86" width="110" height="130"/>
+    <rect x="172" y="110" width="78" height="106"/>
+    <rect x="475" y="88" width="82" height="128"/>
+    <rect x="575" y="112" width="100" height="104"/>
+  </g>
+
+  <path d="M220 185 C360 120 490 122 585 185" fill="none" stroke="#2f3533" stroke-width="8"/>
+  <path d="M220 212 C360 148 490 150 585 212" fill="none" stroke="#2f3533" stroke-width="8"/>
+
+  <rect x="92" y="180" width="255" height="110" rx="12" fill="#c26b4a"/>
+  <text x="219" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fff8ee">NORTH STATION</text>
+  <text x="219" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#fff8ee">Xiaoshizi Exit 5</text>
+  <text x="219" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#2f3533">Metro Lines 1 and 6</text>
+
+  <rect x="405" y="180" width="250" height="110" rx="12" fill="#315b78"/>
+  <text x="530" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#fff8ee">SOUTH STATION</text>
+  <text x="530" y="250" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#fff8ee">Shangxinjie Exit 2</text>
+  <text x="530" y="276" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#2f3533">Metro Line 6</text>
+
+  <path d="M535 300 L535 380" stroke="#315b78" stroke-width="7" fill="none"/>
+  <path d="M511 354 L535 388 L559 354" stroke="#315b78" stroke-width="7" fill="none"/>
+
+  <rect x="350" y="410" width="320" height="92" rx="12" fill="#fff8ee" stroke="#789890" stroke-width="3"/>
+  <text x="378" y="446" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#2f3533">Longmenhao Old Street</text>
+  <text x="378" y="478" font-family="Arial, sans-serif" font-size="19" fill="#68716d">Uphill from the south station</text>
+
+  <rect x="350" y="535" width="320" height="92" rx="12" fill="#fff8ee" stroke="#789890" stroke-width="3"/>
+  <text x="378" y="571" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#2f3533">Nanbin Road</text>
+  <text x="378" y="603" font-family="Arial, sans-serif" font-size="19" fill="#68716d">Riverfront walk below the station</text>
+
+  <g font-family="Arial, sans-serif" fill="#68716d">
+    <text x="42" y="450" font-size="22" font-weight="700" fill="#2f3533">North → South</text>
+    <text x="42" y="482" font-size="18">Continue to Longmenhao</text>
+    <text x="42" y="506" font-size="18">or Nanbin Road.</text>
+    <text x="42" y="575" font-size="22" font-weight="700" fill="#2f3533">South → North</text>
+    <text x="42" y="607" font-size="18">Arrive near Jiefangbei</text>
+    <text x="42" y="631" font-size="18">and central Yuzhong.</text>
+  </g>
+</svg>

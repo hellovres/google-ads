@@ -30,6 +30,16 @@ const nearbyPlaceSchema = z.object({
   note: z.string().default(''),
 });
 
+const serviceNoticeSchema = z.object({
+  label: z.string().default('Service update'),
+  title: z.string(),
+  message: z.string(),
+  tone: z.enum(['info', 'warning']).default('warning'),
+  checkedAt: z.coerce.date(),
+  sourceLabel: z.string(),
+  sourceUrl: z.string(),
+});
+
 const articleSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -40,7 +50,12 @@ const articleSchema = z.object({
   layout: z.enum(articleLayoutIds).default('auto'),
   heroImage: z.string(),
   heroAlt: z.string(),
+  heroImageSrcSet: z.string().default(''),
+  heroImageSizes: z.string().default(''),
+  heroImageCredit: z.string().default(''),
+  heroImageCreditUrl: z.string().default(''),
   featured: z.boolean().default(false),
+  visitVerdict: z.string().default(''),
   quickFacts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
   phrases: z.array(phraseSchema).optional(),
   photoSpots: z.array(z.object({ name: z.string(), note: z.string() })).default([]),
@@ -48,6 +63,7 @@ const articleSchema = z.object({
   keywords: z.array(z.string()).default([]),
   verificationStatus: z.enum(['verified', 'updated', 'needs-review']).default('updated'),
   verificationNote: z.string().default(''),
+  serviceNotice: serviceNoticeSchema.optional(),
   lastVerified: z.coerce.date().optional(),
   reviewDue: z.coerce.date().optional(),
   sources: z.array(sourceSchema).default([]),

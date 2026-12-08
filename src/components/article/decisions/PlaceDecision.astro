@@ -23,10 +23,10 @@ const hasBrief =
       <div class="wrap">
         <header class="decision-module__head">
           <div>
-            <span class="decision-module__kicker">Visit brief</span>
-            <h2 id="place-decision-title">Know what the visit asks of you.</h2>
+            <span class="decision-module__kicker">Visitor decision</span>
+            <h2 id="place-decision-title">Is it worth the time and detour?</h2>
           </div>
-          <p>{article.data.description}</p>
+          <p>{article.data.visitVerdict || article.data.description}</p>
         </header>
 
         <div class="place-brief">

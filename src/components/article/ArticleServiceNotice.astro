@@ -1,0 +1,100 @@
+---
+import { formatDate } from '../../lib/site';
+
+interface Props {
+  notice: {
+    label: string;
+    title: string;
+    message: string;
+    tone: 'info' | 'warning';
+    checkedAt: Date;
+    sourceLabel: string;
+    sourceUrl: string;
+  };
+}
+
+const { notice } = Astro.props;
+---
+
+<aside
+  class:list={['service-notice', `service-notice--${notice.tone}`]}
+  aria-label={notice.label}
+>
+  <div class="service-notice__head">
+    <span>{notice.label}</span>
+    <small>Checked {formatDate(notice.checkedAt)}</small>
+  </div>
+  <strong>{notice.title}</strong>
+  <p>{notice.message}</p>
+  <a href={notice.sourceUrl} target="_blank" rel="noopener noreferrer">
+    {notice.sourceLabel} <span aria-hidden="true">↗</span>
+  </a>
+</aside>
+
+<style>
+  .service-notice {
+    --notice-accent: var(--gold);
+    --notice-wash: var(--gold-soft);
+    display: grid;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 16px 18px 14px;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--notice-accent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--notice-wash) 74%, var(--white));
+  }
+
+  .service-notice--warning {
+    --notice-accent: var(--terra);
+    --notice-wash: #f3ddd4;
+  }
+
+  .service-notice__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 16px;
+    color: var(--notice-accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .service-notice__head small {
+    color: var(--muted);
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: none;
+  }
+
+  .service-notice > strong {
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.28rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .service-notice p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .service-notice a {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 32px;
+    padding: 4px 0;
+    color: var(--terra-dark);
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-underline-offset: 0.16em;
+  }
+</style>
