@@ -1,0 +1,69 @@
+---
+interface ScenarioLink {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  imageBase: string;
+  image: string;
+  alt: string;
+  layout?: 'wide' | 'split' | 'split-reverse';
+  links: ScenarioLink[];
+}
+
+const {
+  number,
+  category,
+  title,
+  description,
+  imageBase,
+  image,
+  alt,
+  layout = 'wide',
+  links,
+} = Astro.props;
+---
+
+<article class:list={['scenario-feature', `scenario-feature--${layout}`]}>
+  <a
+    class="scenario-feature__media"
+    href={links[0]?.href}
+    aria-label={`${category}: ${links[0]?.label ?? title}`}
+  >
+    <picture>
+      <source
+        type="image/webp"
+        srcset={`${imageBase}-480.webp 480w, ${imageBase}-960.webp 960w`}
+        sizes={layout === 'wide' ? '(max-width: 760px) 100vw, 1100px' : '(max-width: 900px) 100vw, 58vw'}
+      />
+      <img
+        src={image}
+        alt={alt}
+        width="960"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <span class="scenario-feature__number" aria-hidden="true">{number}</span>
+  </a>
+
+  <div class="scenario-feature__body">
+    <span class="practical-kicker">{number} / {category}</span>
+    <h3>{title}</h3>
+    <p>{description}</p>
+    <nav class="scenario-feature__links" aria-label={`${category} guides`}>
+      {links.map((link) => (
+        <a href={link.href}>
+          <span>{link.label}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</article>

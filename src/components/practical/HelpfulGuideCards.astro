@@ -1,0 +1,53 @@
+---
+interface HelpfulGuide {
+  label: string;
+  title: string;
+  description: string;
+  href: string;
+  imageBase: string;
+  image: string;
+  alt: string;
+}
+
+interface Props {
+  guides: HelpfulGuide[];
+}
+
+const { guides } = Astro.props;
+---
+
+<div class="practical-section__head">
+  <div>
+    <span class="practical-kicker">05 / Explore more</span>
+    <h2>More guides for a smoother trip.</h2>
+  </div>
+  <p>Wider-guide shortcuts for the problems that appear away from the obvious checklist.</p>
+</div>
+
+<div class="helpful-grid">
+  {guides.map((guide, index) => (
+    <a class="helpful-card" href={guide.href}>
+      <picture class="helpful-card__media">
+        <source
+          type="image/webp"
+          srcset={`${guide.imageBase}-480.webp 480w, ${guide.imageBase}-960.webp 960w`}
+          sizes="(max-width: 760px) 100vw, 33vw"
+        />
+        <img
+          src={guide.image}
+          alt={guide.alt}
+          width="960"
+          height="640"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <div class="helpful-card__body">
+        <span>{String(index + 1).padStart(2, '0')} / {guide.label}</span>
+        <h3>{guide.title}</h3>
+        <p>{guide.description}</p>
+        <strong>Read the guide <span aria-hidden="true">→</span></strong>
+      </div>
+    </a>
+  ))}
+</div>
