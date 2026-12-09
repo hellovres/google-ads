@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:content": "node scripts/validate-content.mjs --strict",
-    "check:qa": "npm run check:content && npm run check:links"
+    "check:qa": "npm run check:content && npm run check:links",
+    "inventory:links": "node scripts/inventory-links.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
