@@ -99,13 +99,13 @@ export const categories: Record<CategorySlug, Category> = {
   },
   practical: {
     slug: 'practical',
-    name: 'Practical 2026',
+    name: 'Practical travel toolkit',
     shortName: 'Practical',
-    eyebrow: 'Make it easy',
+    eyebrow: 'Travel with confidence',
     description:
-      'Visa-free transit, foreign cards on Alipay and WeChat Pay, eSIMs, airport transfers, metro QR codes and mini-program tickets.',
+      'Entry, connectivity, payments, transport, tickets and on-the-ground help for English-speaking visitors to Chongqing.',
     intro:
-      'These are the details that decide whether a trip feels smooth. Each guide explains the setup before you arrive and the fallback to use when an app or card fails.',
+      'Solve the practical problem in front of you, from setting up your phone before departure to finding the right metro exit or asking for help in the city.',
     art: '/images/art-practical.svg',
     color: '#315b78',
     phrases: [

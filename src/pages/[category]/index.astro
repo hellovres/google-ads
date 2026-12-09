@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryHubShowcase from '../../components/CategoryHubShowcase.astro';
 import PhraseList from '../../components/PhraseList.astro';
+import PracticalTravelToolkit from '../../components/practical/PracticalTravelToolkit.astro';
 import { getAllArticles, getArticlesByCategory, articlePath } from '../../lib/articles';
 import { categories, categoryOrder, type CategorySlug } from '../../lib/categories';
 import { formatDate, site } from '../../lib/site';
@@ -12,6 +13,7 @@ export function getStaticPaths() {
 
 const category = categories[Astro.params.category as CategorySlug];
 const articles = await getArticlesByCategory(category.slug);
+const isPractical = category.slug === 'practical';
 const isGuideHub = category.slug === 'guides';
 const allGuideHubArticles = isGuideHub ? await getAllArticles() : [];
 const guideHubById = new Map(allGuideHubArticles.map((article) => [article.id, article]));
@@ -23,6 +25,13 @@ const latestUpdate = articles.reduce(
   },
   new Date(0),
 );
+const pageTitle = isPractical ? 'Chongqing Practical Travel Toolkit' : category.name;
+const pageDescription = isPractical
+  ? 'Plan arrivals, transport, payments, internet, tickets and everyday help for Chongqing, with direct answers for English-speaking visitors.'
+  : category.description;
+const socialImage = isPractical
+  ? '/images/attractions/heroes/chongqing-night-960.webp'
+  : category.art;
 
 const firstTimeGuide = guideHubById.get('first-time-chongqing-guide');
 const guideGroupDefinitions = [
@@ -167,7 +176,11 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={category.name} description={category.description} image={category.art} jsonLd={jsonLd}>
+<BaseLayout title={pageTitle} description={pageDescription} image={socialImage} jsonLd={jsonLd}>
+  {isPractical ? (
+    <PracticalTravelToolkit category={category} articles={articles} latestUpdate={latestUpdate} />
+  ) : (
+    <>
   <header class="page-hero">
     <div class="wrap page-hero-grid">
       <div>
@@ -297,6 +310,8 @@ const jsonLd = {
           <PhraseList phrases={category.phrases} />
         </div>
       </section>
+    </>
+  )}
     </>
   )}
 </BaseLayout>

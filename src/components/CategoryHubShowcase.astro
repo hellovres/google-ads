@@ -33,32 +33,6 @@ const routeArticles = routeIds.flatMap(([days, id]) => {
 });
 const routeArticleIds = new Set(routeArticles.map((item) => item.article.id));
 const otherItineraries = articles.filter((article) => !routeArticleIds.has(article.id));
-
-const practicalGroups = [
-  {
-    id: 'prepare',
-    label: 'Before you fly',
-    ids: ['240-hour-visa-free-transit', 'alipay-wechat-pay-foreigners', 'esim-connectivity'],
-  },
-  {
-    id: 'arrive',
-    label: 'First 24 hours',
-    ids: ['chongqing-airport-to-city', 'hotels-foreign-passport', 'maps-in-china'],
-  },
-  {
-    id: 'road',
-    label: 'On the road',
-    ids: ['metro-didi-guide', 'ticket-booking-wechat-mini-programs', 'essential-travel-tips-safety'],
-  },
-].map((group) => ({
-  ...group,
-  articles: group.ids.flatMap((id) => {
-    const article = articleById.get(id);
-    return article ? [article] : [];
-  }),
-}));
-const groupedPracticalIds = new Set(practicalGroups.flatMap((group) => group.articles.map((article) => article.id)));
-const otherPractical = articles.filter((article) => !groupedPracticalIds.has(article.id));
 ---
 
 <section class:list={['category-showcase', `category-showcase--${category.slug}`]} aria-labelledby="category-showcase-title">
@@ -196,50 +170,6 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
       </>
     )}
 
-    {category.slug === 'practical' && (
-      <>
-        <header class="showcase-head">
-          <div>
-            <span>Use the setup in order</span>
-            <h2 id="category-showcase-title">Prepare, arrive, then move.</h2>
-          </div>
-          <p>These guides are grouped by the moment you need them, so the practical setup stays usable instead of becoming a second article list.</p>
-        </header>
-
-        <div class="practical-showcase">
-          {practicalGroups.map((group, index) => (
-            <section class:list={['practical-group', `practical-group--${group.id}`]}>
-              <header>
-                <span>{String(index + 1).padStart(2, '0')} / {group.label}</span>
-              </header>
-              <div>
-                {group.articles.map((article) => (
-                  <a href={articlePath(article)}>
-                    <strong>{article.data.title}</strong>
-                    <small>{article.data.description}</small>
-                  </a>
-                ))}
-              </div>
-            </section>
-          ))}
-        </div>
-
-        {otherPractical.length > 0 && (
-          <div class="hub-index hub-index--compact">
-            {otherPractical.map((article, index) => (
-              <a href={articlePath(article)}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <div>
-                  <strong>{article.data.title}</strong>
-                  <small>{article.data.description}</small>
-                </div>
-                <em>{article.data.readingTime} min</em>
-              </a>
-            ))}
-          </div>
-        )}
-      </>
-    )}
   </div>
 </section>
 
@@ -252,7 +182,6 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
   .category-showcase--food { background: var(--cream); }
   .category-showcase--attractions { background: var(--paper-deep); }
   .category-showcase--itineraries { background: var(--paper); }
-  .category-showcase--practical { background: var(--cream); }
 
   .showcase-head {
     display: grid;
@@ -565,94 +494,14 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
     color: var(--terra);
   }
 
-  .practical-showcase {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--line-strong);
-  }
-
-  .practical-group {
-    --group-accent: var(--gold);
-    padding: 24px 28px 18px 0;
-    border-top: 3px solid var(--group-accent);
-    border-right: 1px solid var(--line);
-    margin-top: -1px;
-  }
-
-  .practical-group--arrive { --group-accent: var(--jade); }
-  .practical-group--road { --group-accent: #315b78; }
-
-  .practical-group:not(:first-child) {
-    padding-left: 28px;
-  }
-
-  .practical-group:last-child {
-    padding-right: 0;
-    border-right: 0;
-  }
-
-  .practical-group header span {
-    color: var(--group-accent);
-    font-size: 0.61rem;
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  .practical-group > div {
-    display: grid;
-    margin-top: 16px;
-  }
-
-  .practical-group a {
-    display: grid;
-    gap: 4px;
-    padding: 15px 0;
-    border-top: 1px solid var(--line);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .practical-group a strong {
-    font-family: var(--serif);
-    font-size: 1.22rem;
-    font-weight: 400;
-    line-height: 1.05;
-  }
-
-  .practical-group a small {
-    color: var(--muted);
-    font-size: 0.7rem;
-    line-height: 1.45;
-  }
-
-  .practical-group a:hover strong {
-    color: var(--terra);
-  }
-
-  .hub-index--compact {
-    margin-top: 26px;
-  }
-
   @media (max-width: 1000px) {
     .food-showcase-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     .place-showcase-grid,
-    .route-showcase,
-    .practical-showcase {
+    .route-showcase {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .practical-group:nth-child(2) {
-      border-right: 0;
-    }
-
-    .practical-group:last-child {
-      padding-left: 0;
-      border-right: 0;
-      border-top-color: #315b78;
     }
   }
 
@@ -666,7 +515,6 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
     }
 
     .route-showcase,
-    .practical-showcase,
     .place-showcase-grid {
       grid-template-columns: 1fr;
     }
@@ -687,14 +535,6 @@ const otherPractical = articles.filter((article) => !groupedPracticalIds.has(art
 
     .trip-index > div {
       grid-template-columns: 1fr;
-    }
-
-    .practical-group,
-    .practical-group:not(:first-child),
-    .practical-group:last-child {
-      padding: 22px 0;
-      border-right: 0;
-      border-bottom: 1px solid var(--line);
     }
   }
 
