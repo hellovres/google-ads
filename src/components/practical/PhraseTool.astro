@@ -1,0 +1,153 @@
+---
+import type { Phrase } from '../../lib/categories';
+
+interface Props {
+  phrases: Phrase[];
+}
+
+const { phrases } = Astro.props;
+const featured = phrases.find((phrase) => phrase.chinese === '请帮我') ?? phrases[0];
+---
+
+<section class="phrase-tool" aria-labelledby="phrase-tool-title">
+  <header class="phrase-tool__head">
+    <div>
+      <span class="practical-kicker">04 / Useful tools / Interactive</span>
+      <h2 id="phrase-tool-title">Useful words for your trip.</h2>
+    </div>
+    <p>Tap a phrase to copy the Chinese characters when you need them.</p>
+  </header>
+
+  <div class="phrase-tool__layout">
+    <div class="phrase-feature" aria-live="polite">
+      <span>Selected phrase</span>
+      <strong lang="zh-CN" data-active-chinese>{featured.chinese}</strong>
+      <p data-active-pinyin>{featured.pinyin}</p>
+      <p data-active-meaning>{featured.meaning}</p>
+      <button class="phrase-feature__copy" type="button" data-copy-featured>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="8" y="8" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.8"></rect>
+          <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+        </svg>
+        <span data-copy-featured-label>Copy Chinese phrase</span>
+      </button>
+    </div>
+
+    <div class="phrase-tool__list">
+      {phrases.map((phrase, index) => (
+        <button
+          class:list={['phrase-row-button', { 'is-active': phrase.chinese === featured.chinese }]}
+          type="button"
+          aria-pressed={phrase.chinese === featured.chinese ? 'true' : 'false'}
+          data-copy-phrase={phrase.chinese}
+          data-pinyin={phrase.pinyin}
+          data-meaning={phrase.meaning}
+        >
+          <span class="phrase-row-button__index">{String(index + 1).padStart(2, '0')}</span>
+          <span class="phrase-row-button__copy">
+            <strong lang="zh-CN">{phrase.chinese}</strong>
+            <span>{phrase.pinyin}</span>
+            <small>{phrase.meaning}</small>
+          </span>
+          <span class="phrase-row-button__action" data-copy-action>Copy</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="phrase-tool__foot">
+    <p data-copy-status aria-live="polite"></p>
+    <a class="text-link" href="/practical/sichuanese-phrases/">
+      View all phrases <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tool = document.querySelector('.phrase-tool');
+    if (!tool) return;
+
+    const rows = Array.from(tool.querySelectorAll('[data-copy-phrase]'));
+    const featuredButton = tool.querySelector('[data-copy-featured]');
+    const featuredLabel = tool.querySelector('[data-copy-featured-label]');
+    const activeChinese = tool.querySelector('[data-active-chinese]');
+    const activePinyin = tool.querySelector('[data-active-pinyin]');
+    const activeMeaning = tool.querySelector('[data-active-meaning]');
+    const status = tool.querySelector('[data-copy-status]');
+    if (!rows.length || !featuredButton) return;
+
+    let currentPhrase = rows.find((row) => row.classList.contains('is-active'))?.dataset;
+    const defaultFeaturedLabel = featuredLabel?.textContent || 'Copy Chinese phrase';
+
+    const copyText = async (text) => {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const input = document.createElement('textarea');
+      input.value = text;
+      input.setAttribute('readonly', '');
+      input.style.position = 'fixed';
+      input.style.opacity = '0';
+      document.body.appendChild(input);
+      input.select();
+      const copied = document.execCommand('copy');
+      input.remove();
+      if (!copied) throw new Error('Copy failed');
+    };
+
+    const selectPhrase = (row) => {
+      currentPhrase = row.dataset;
+      rows.forEach((item) => {
+        const active = item === row;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+
+      if (activeChinese) activeChinese.textContent = currentPhrase.copyPhrase || '';
+      if (activePinyin) activePinyin.textContent = currentPhrase.pinyin || '';
+      if (activeMeaning) activeMeaning.textContent = currentPhrase.meaning || '';
+    };
+
+    const announceCopy = (text, action, reset) => {
+      if (status) status.textContent = `${text} copied to clipboard.`;
+      action.textContent = 'Copied';
+      window.setTimeout(() => {
+        action.textContent = reset;
+      }, 1600);
+    };
+
+    rows.forEach((row) => {
+      row.addEventListener('click', async () => {
+        const phrase = row.dataset.copyPhrase;
+        selectPhrase(row);
+        if (!phrase) return;
+
+        try {
+          await copyText(phrase);
+          announceCopy(phrase, row.querySelector('[data-copy-action]'), 'Copy');
+        } catch {
+          if (status) status.textContent = `Copy failed. The phrase is ${phrase}.`;
+        }
+      });
+    });
+
+    featuredButton.addEventListener('click', async () => {
+      const phrase = currentPhrase?.copyPhrase;
+      if (!phrase) return;
+
+      try {
+        await copyText(phrase);
+        if (status) status.textContent = `${phrase} copied to clipboard.`;
+        if (featuredLabel) featuredLabel.textContent = 'Copied';
+        window.setTimeout(() => {
+          if (featuredLabel) featuredLabel.textContent = defaultFeaturedLabel;
+        }, 1600);
+      } catch {
+        if (status) status.textContent = `Copy failed. The phrase is ${phrase}.`;
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,55 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+interface Props {
+  guideCount: number;
+  latestUpdateLabel: string;
+}
+
+const { guideCount, latestUpdateLabel } = Astro.props;
+---
+
+<header class="practical-hero">
+  <picture class="practical-hero__media">
+    <source
+      type="image/webp"
+      srcset="/images/practical/practical-hero-skyline-480.webp 480w, /images/practical/practical-hero-skyline-960.webp 960w, /images/practical/practical-hero-skyline-1600.webp 1600w"
+      sizes="100vw"
+    />
+    <img
+      src="/images/practical/practical-hero-skyline-960.webp"
+      alt="Aerial view of Chongqing's skyline, rivers, bridges and mountain horizon"
+      width="1600"
+      height="757"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="practical-hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap practical-hero__inner">
+    <div class="practical-hero__copy">
+      <div class="practical-hero__crumbs">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Practical' }]} />
+      </div>
+      <span class="eyebrow">Practical travel toolkit</span>
+      <h1 class="display">Travel Chongqing<br /><em>with Confidence</em></h1>
+      <p>Everything you need to know before you arrive and while you are here.</p>
+      <div class="practical-hero__actions">
+        <a class="btn is-cream" href="#scenarios">
+          Explore Practical Guides <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="btn practical-hero__secondary" href="#essentials">Essential Travel Tips</a>
+      </div>
+    </div>
+
+    <div class="practical-hero__bottom">
+      <span>{guideCount} practical guides</span>
+      <span>Updated {latestUpdateLabel}</span>
+      <span>English</span>
+    </div>
+  </div>
+
+  <span class="practical-hero__credit">Photo: supplied asset</span>
+</header>

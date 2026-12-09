@@ -13,3 +13,6 @@ be checked again before the assets are reused outside this project.
 | `emergency-department-*` | Shwangtianyuan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:The_First_Affiliated_Hospital_of_SCU_Emergency_Department-20260216.jpg |
 | `accessible-elevator-*` | Wcr1993 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Accessible_Elevator_at_Exit_B_of_Dajiaoting_Station,_Beijing_Subway.jpg |
 | `travel-budget-*` | Jernej Furman from Slovenia | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Travel_budget_concpet_with_small_airplane_and_wallet_full_of_money_(52136224474).jpg |
+| `city-roads-*` | User-provided asset | Source and license to be confirmed | Supplied in project chat on 2026-12-09 |
+| `payment-checkout-*` | User-provided asset | Source and license to be confirmed | Supplied in project chat on 2026-12-09 |
+| `practical-hero-skyline-*` | User-provided asset | Source and license to be confirmed | Supplied in project chat on 2026-12-09 |
