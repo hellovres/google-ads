@@ -78,9 +78,9 @@ export const practicalScenarios: PracticalScenario[] = [
     title: 'Get ready before you fly.',
     description:
       'Entry rules, mobile internet and essential apps. Prepare the pieces that are harder to fix after landing.',
-    imageBase: '/images/practical/airport-arrivals',
-    image: '/images/practical/airport-arrivals-960.jpg',
-    alt: 'Domestic arrivals hall at Chongqing Jiangbei International Airport',
+    imageBase: '/images/practical/city-roads',
+    image: '/images/practical/city-roads-960.jpg',
+    alt: 'Aerial view of Chongqing roads, bridges, monorail tracks and the river',
     layout: 'wide',
     links: [
       { label: 'Visa-free entry', articleId: '240-hour-visa-free-transit' },
@@ -112,9 +112,9 @@ export const practicalScenarios: PracticalScenario[] = [
     title: 'Pay and book with confidence.',
     description:
       'Understand mobile wallets, attraction reservations and the passport details hotels need at check-in.',
-    imageBase: '/images/practical/mobile-pay-qr',
-    image: '/images/practical/mobile-pay-qr-960.jpg',
-    alt: 'WeChat Pay and Alipay QR codes at a payment counter in China',
+    imageBase: '/images/practical/payment-checkout',
+    image: '/images/practical/payment-checkout-960.jpg',
+    alt: 'A shopper scanning a mobile payment QR code at a retail checkout',
     layout: 'split-reverse',
     links: [
       { label: 'Alipay & WeChat Pay', articleId: 'alipay-wechat-pay-foreigners' },
