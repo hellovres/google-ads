@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryHubShowcase from '../../components/CategoryHubShowcase.astro';
 import PhraseList from '../../components/PhraseList.astro';
 import PracticalTravelToolkit from '../../components/practical/PracticalTravelToolkit.astro';
+import AttractionsHub from '../../components/attractions/AttractionsHub.astro';
 import { getAllArticles, getArticlesByCategory, articlePath } from '../../lib/articles';
 import { categories, categoryOrder, type CategorySlug } from '../../lib/categories';
 import { formatDate, site } from '../../lib/site';
@@ -14,6 +15,7 @@ export function getStaticPaths() {
 const category = categories[Astro.params.category as CategorySlug];
 const articles = await getArticlesByCategory(category.slug);
 const isPractical = category.slug === 'practical';
+const isAttractionHub = category.slug === 'attractions';
 const isGuideHub = category.slug === 'guides';
 const allGuideHubArticles = isGuideHub ? await getAllArticles() : [];
 const guideHubById = new Map(allGuideHubArticles.map((article) => [article.id, article]));
@@ -25,12 +27,20 @@ const latestUpdate = articles.reduce(
   },
   new Date(0),
 );
-const pageTitle = isPractical ? 'Practical Chongqing Travel Guide' : category.name;
+const pageTitle = isPractical
+  ? 'Practical Chongqing Travel Guide'
+  : isAttractionHub
+    ? 'Chongqing Attractions: Must-See Places and Routes'
+    : category.name;
 const pageDescription = isPractical
   ? 'Plan arrivals, transport, payments, internet, tickets and everyday help for Chongqing, with direct answers for English-speaking visitors.'
+  : isAttractionHub
+    ? 'Discover the best Chongqing attractions by experience, location and trip length, with practical guides to Hongyadong, Liziba, the Yangtze cableway and more.'
   : category.description;
 const socialImage = isPractical
   ? '/images/attractions/heroes/chongqing-night-960.webp'
+  : isAttractionHub
+    ? '/images/attractions/heroes/chongqing-night-960.webp'
   : category.art;
 
 const firstTimeGuide = guideHubById.get('first-time-chongqing-guide');
@@ -161,7 +171,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: category.name,
-  description: category.description,
+  description: pageDescription,
   url: canonical,
   isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
   mainEntity: {
@@ -179,6 +189,8 @@ const jsonLd = {
 <BaseLayout title={pageTitle} description={pageDescription} image={socialImage} jsonLd={jsonLd}>
   {isPractical ? (
     <PracticalTravelToolkit category={category} articles={articles} latestUpdate={latestUpdate} />
+  ) : isAttractionHub ? (
+    <AttractionsHub articles={articles} latestUpdate={latestUpdate} />
   ) : (
     <>
   <header class="page-hero">

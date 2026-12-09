@@ -1,0 +1,70 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import { articlePath } from '../../lib/articles';
+import { experienceGroups } from '../../data/attractions';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+const articleById = new Map(articles.map((article) => [article.id, article]));
+const groups = experienceGroups.map((group) => {
+  const imageArticle = articleById.get(group.articleIds[0]);
+  const links = group.links.flatMap((link) => {
+    const article = articleById.get(link.articleId);
+    return article ? [{ label: link.label, href: articlePath(article) }] : [];
+  });
+
+  return {
+    ...group,
+    image: imageArticle?.data.heroImage,
+    imageAlt: imageArticle?.data.heroAlt,
+    links,
+  };
+});
+---
+
+<section class="attractions-section attractions-experiences" aria-labelledby="experiences-title">
+  <div class="wrap">
+    <div class="attractions-section__head">
+      <div>
+        <span class="attractions-kicker">03 / Explore by experience</span>
+        <h2 id="experiences-title">What kind of Chongqing do you want to see?</h2>
+      </div>
+      <p>Choose by the experience you want rather than starting with names you may not know yet.</p>
+    </div>
+
+    <div class="experience-editorial-grid">
+      {groups.map((group) => (
+        <article class:list={['experience-feature', `experience-feature--${group.id}`]}>
+          {group.image && (
+            <picture class="experience-feature__media">
+              <img
+                src={group.image}
+                alt={group.imageAlt}
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          )}
+          <div class="experience-feature__body">
+            <span>{group.number} / {group.title}</span>
+            <h3>{group.title}</h3>
+            <p>{group.description}</p>
+            <nav aria-label={`${group.title} attractions`}>
+              {group.links.map((link) => (
+                <a href={link.href}>
+                  <span>{link.label}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              ))}
+            </nav>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

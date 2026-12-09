@@ -1,0 +1,62 @@
+---
+import CityMap from '../CityMap.astro';
+import type { ArticleEntry } from '../../lib/articles';
+import { articlePath } from '../../lib/articles';
+import { attractionLocationGroups } from '../../data/attractions';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+const articleById = new Map(articles.map((article) => [article.id, article]));
+const groups = attractionLocationGroups.map((group) => ({
+  ...group,
+  places: group.places.flatMap((place) => {
+    if (place.href) return [{ ...place, href: place.href }];
+    const article = place.articleId ? articleById.get(place.articleId) : undefined;
+    return article ? [{ ...place, href: articlePath(article) }] : [];
+  }),
+}));
+---
+
+<section class="attractions-section attractions-location" aria-labelledby="location-title">
+  <div class="wrap">
+    <div class="attractions-section__head">
+      <div>
+        <span class="attractions-kicker">04 / Explore the city</span>
+        <h2 id="location-title">Explore Chongqing by location.</h2>
+      </div>
+      <p>Keep central-city stops together, and treat the regional attractions as separate half-day or full-day trips.</p>
+    </div>
+
+    <div class="location-group-grid">
+      {groups.map((group, index) => (
+        <article class:list={['location-group', `location-group--${group.id}`]}>
+          <header>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{group.title}</h3>
+              <p>{group.description}</p>
+            </div>
+          </header>
+          <ol>
+            {group.places.map((place) => (
+              <li>
+                <a href={place.href}>
+                  <strong>{place.label}</strong>
+                  <small>{place.note}</small>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+
+    <div class="attractions-map">
+      <CityMap />
+    </div>
+  </div>
+</section>

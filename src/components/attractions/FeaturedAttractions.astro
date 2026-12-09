@@ -1,0 +1,75 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import { articlePath } from '../../lib/articles';
+import { featuredAttractions } from '../../data/attractions';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+const articleById = new Map(articles.map((article) => [article.id, article]));
+const attractions = featuredAttractions.flatMap((item) => {
+  const article = articleById.get(item.articleId);
+  return article
+    ? [{
+        ...item,
+        article,
+        href: articlePath(article),
+      }]
+    : [];
+});
+---
+
+<section id="must-see" class="attractions-section attractions-featured" aria-labelledby="must-see-title">
+  <div class="wrap">
+    <div class="attractions-section__head">
+      <div>
+        <span class="attractions-kicker">02 / Must-see places</span>
+        <h2 id="must-see-title">The places you shouldn’t miss.</h2>
+      </div>
+      <p>Start with the experiences that define Chongqing, then open a guide only for the timing and details you need.</p>
+    </div>
+
+    <div class="featured-attractions-grid">
+      {attractions.map((item, index) => (
+        <a
+          class:list={[
+            'featured-attraction',
+            index < 2 ? 'is-large' : 'is-compact',
+          ]}
+          href={item.href}
+        >
+          <picture>
+            {item.article.data.heroImageSrcSet && (
+              <source
+                type="image/webp"
+                srcset={item.article.data.heroImageSrcSet}
+                sizes={index < 2 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'}
+              />
+            )}
+            <img
+              src={item.article.data.heroImage}
+              alt={item.article.data.heroAlt}
+              width="960"
+              height={index < 2 ? 640 : 720}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="featured-attraction__shade" aria-hidden="true"></div>
+          <div class="featured-attraction__body">
+            <span>{item.category}</span>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <div class="featured-attraction__meta">
+              <small>{item.location}</small>
+              <small>{item.duration}</small>
+            </div>
+            <strong>Explore attraction <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

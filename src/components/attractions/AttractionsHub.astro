@@ -1,0 +1,27 @@
+---
+import AttractionHero from './AttractionHero.astro';
+import FeaturedAttractions from './FeaturedAttractions.astro';
+import ExperienceCategories from './ExperienceCategories.astro';
+import LocationExplorer from './LocationExplorer.astro';
+import TripPlanner from './TripPlanner.astro';
+import AttractionDirectory from './AttractionDirectory.astro';
+import type { ArticleEntry } from '../../lib/articles';
+import { formatDate } from '../../lib/site';
+import '../../styles/attractions.css';
+
+interface Props {
+  articles: ArticleEntry[];
+  latestUpdate: Date;
+}
+
+const { articles, latestUpdate } = Astro.props;
+---
+
+<article class="attractions-hub">
+  <AttractionHero guideCount={articles.length} latestUpdateLabel={formatDate(latestUpdate)} />
+  <FeaturedAttractions articles={articles} />
+  <ExperienceCategories articles={articles} />
+  <LocationExplorer articles={articles} />
+  <TripPlanner />
+  <AttractionDirectory articles={articles} />
+</article>

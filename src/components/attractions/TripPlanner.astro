@@ -1,0 +1,46 @@
+---
+import { attractionRoutes } from '../../data/attractions';
+---
+
+<section id="plan-your-visit" class="attractions-section attractions-routes" aria-labelledby="routes-title">
+  <div class="wrap">
+    <div class="attractions-section__head">
+      <div>
+        <span class="attractions-kicker">05 / Plan your visit</span>
+        <h2 id="routes-title">Make the most of your time.</h2>
+      </div>
+      <p>Choose a route with realistic transfers, meal breaks and enough room to enjoy the city instead of racing it.</p>
+    </div>
+
+    <div class="attraction-route-grid">
+      {attractionRoutes.map((route, index) => (
+        <a class="attraction-route-card" href={route.href}>
+          <picture>
+            <source
+              type="image/webp"
+              srcset={`${route.imageBase}-480.webp 480w, ${route.imageBase}-960.webp 960w`}
+              sizes="(max-width: 760px) 100vw, 33vw"
+            />
+            <img
+              src={route.image}
+              alt={route.alt}
+              width="960"
+              height="640"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <div class="attraction-route-card__body">
+            <span>{route.days}</span>
+            <h3>{route.title}</h3>
+            <p>{route.description}</p>
+            <ol aria-label={`${route.days} route stops`}>
+              {route.stops.map((stop) => <li>{stop}</li>)}
+            </ol>
+            <strong>Open the {index + 1}-day route <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

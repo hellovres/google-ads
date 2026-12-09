@@ -1,0 +1,73 @@
+---
+import type { ArticleEntry } from '../../lib/articles';
+import { articlePath } from '../../lib/articles';
+import { formatDate } from '../../lib/site';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+---
+
+<section class="attractions-section attractions-directory" aria-labelledby="directory-title">
+  <div class="wrap">
+    <div class="attractions-section__head">
+      <div>
+        <span class="attractions-kicker">06 / More guides</span>
+        <h2 id="directory-title">Explore every attraction in detail.</h2>
+      </div>
+      <p>Every guide keeps the current route, timing, crowd advice and verified practical details in one place.</p>
+    </div>
+
+    <div class="attraction-directory-list">
+      {articles.map((article, index) => (
+        <a href={articlePath(article)}>
+          <span class="attraction-directory-list__number">{String(index + 1).padStart(2, '0')}</span>
+          <img
+            src={article.data.heroImage}
+            alt={article.data.heroAlt}
+            width="220"
+            height="150"
+            loading="lazy"
+            decoding="async"
+          />
+          <div>
+            <strong>{article.data.title}</strong>
+            <p>{article.data.description}</p>
+          </div>
+          <small>{article.data.readingTime} min · updated {formatDate(article.data.updatedDate ?? article.data.pubDate)}</small>
+          <span class="attraction-directory-list__arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="attraction-practical" aria-labelledby="practical-title">
+      <div>
+        <span class="attractions-kicker">Before you go</span>
+        <h2 id="practical-title">Keep the practical details close.</h2>
+        <p>Open only what you need. Tickets, operations and transport can change after publication.</p>
+      </div>
+      <div class="attraction-practical__items">
+        <details>
+          <summary>Tickets & booking</summary>
+          <p>Free public spaces and ticketed experiences sit side by side in Chongqing. Check the individual guide before booking.</p>
+          <a href="/practical/ticket-booking-wechat-mini-programs/">Ticket booking guide <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Opening hours & service updates</summary>
+          <p>Museums, cableways and observation decks can close earlier or suspend service. Confirm the current notice on the day.</p>
+        </details>
+        <details>
+          <summary>Getting around</summary>
+          <p>Use named metro exits and treat straight-line distance with caution. Steep terrain can add unexpected time.</p>
+          <a href="/practical/metro-didi-guide/">Metro and Didi guide <span aria-hidden="true">→</span></a>
+        </details>
+        <details>
+          <summary>Queues & crowds</summary>
+          <p>Hongyadong and major viewpoints are busiest around sunset and weekend evenings. Arrive early or use a wider viewpoint.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>

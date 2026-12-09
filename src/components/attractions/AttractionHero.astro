@@ -1,0 +1,62 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+
+interface Props {
+  guideCount: number;
+  latestUpdateLabel: string;
+}
+
+const { guideCount, latestUpdateLabel } = Astro.props;
+---
+
+<header class="attractions-hero">
+  <picture class="attractions-hero__media">
+    <source
+      type="image/webp"
+      srcset="/images/attractions/heroes/chongqing-night-480.webp 480w, /images/attractions/heroes/chongqing-night-960.webp 960w, /images/attractions/heroes/chongqing-night-1600.webp 1600w"
+      sizes="100vw"
+    />
+    <img
+      src="/images/attractions/heroes/chongqing-night-960.webp"
+      alt="Chongqing's illuminated skyline and Hongyadong above the Jialing River"
+      width="1600"
+      height="1200"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="attractions-hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap attractions-hero__inner">
+    <div class="attractions-hero__copy">
+      <div class="attractions-hero__crumbs">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Attractions' }]} />
+      </div>
+      <span class="eyebrow">The city, decoded</span>
+      <h1 class="display">Discover Chongqing</h1>
+      <p>Where rivers meet, mountains rise and the city never looks quite the same.</p>
+      <div class="attractions-hero__actions">
+        <a class="btn is-cream" href="#must-see">
+          Explore Must-See Places <span class="arrow" aria-hidden="true">↓</span>
+        </a>
+        <a class="btn attractions-hero__secondary" href="#plan-your-visit">Find Your Route</a>
+      </div>
+    </div>
+
+    <div class="attractions-hero__bottom">
+      <span>{guideCount} place guides</span>
+      <span>Updated {latestUpdateLabel}</span>
+      <span>Central + regional</span>
+    </div>
+  </div>
+
+  <a
+    class="attractions-hero__credit"
+    href="https://news.cgtn.com/news/2024-07-20/Jialing-River-night-view-in-Chongqing-1voi9OcNH0s/p.html"
+    target="_blank"
+    rel="noreferrer"
+  >
+    Photo: CGTN
+  </a>
+</header>
