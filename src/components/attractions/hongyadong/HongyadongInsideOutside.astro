@@ -1,0 +1,29 @@
+---
+import { hongyadongInsideOutside } from '../../../data/hongyadong';
+---
+
+<section class="hd-section hd-inside-outside" aria-labelledby="inside-outside-title">
+  <div class="wrap">
+    <div class="hd-inside-outside__lead">
+      <span class="hd-kicker">06 / Inside or outside?</span>
+      <h2 id="inside-outside-title">You don’t have to go inside to enjoy Hongyadong.</h2>
+      <p>
+        The famous view is best appreciated from outside. Explore the interior if you want to eat, shop or
+        experience its stacked levels, but don’t feel that you need to visit every floor.
+      </p>
+    </div>
+
+    <div class="hd-choice-grid">
+      {hongyadongInsideOutside.map((choice, index) => (
+        <article class:list={[`is-${choice.tone}`]}>
+          <span>{String(index + 1).padStart(2, '0')} / {choice.eyebrow}</span>
+          <h3>{choice.title}</h3>
+          <p>{choice.description}</p>
+          <ul>
+            {choice.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

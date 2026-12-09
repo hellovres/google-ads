@@ -1,0 +1,32 @@
+---
+import { hongyadongTimingStages } from '../../../data/hongyadong';
+---
+
+<section class="hd-section hd-timing" aria-labelledby="timing-title">
+  <div class="wrap">
+    <div class="hd-section__head">
+      <div>
+        <span class="hd-kicker">04 / When to visit</span>
+        <h2 id="timing-title">Choose your moment.</h2>
+      </div>
+      <p>These are typical patterns, not live crowd data. Weekends, holidays and events can change the experience.</p>
+    </div>
+
+    <ol class="hd-timeline">
+      {hongyadongTimingStages.map((stage, index) => (
+        <li class:list={[`is-${stage.tone}`]}>
+          <span class="hd-timeline__index">{String(index + 1).padStart(2, '0')}</span>
+          <div>
+            <span>{stage.label}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+          </div>
+          <strong>{stage.crowd}</strong>
+        </li>
+      ))}
+    </ol>
+    <p class="hd-timing__note">
+      Typical crowd pattern only. The exact light-up time, crowd control and access rules can change by day.
+    </p>
+  </div>
+</section>

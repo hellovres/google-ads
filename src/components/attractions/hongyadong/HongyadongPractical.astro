@@ -1,0 +1,31 @@
+---
+import { hongyadongPracticalItems } from '../../../data/hongyadong';
+---
+
+<section id="practical" class="hd-section hd-practical" aria-labelledby="practical-title">
+  <div class="wrap hd-practical__grid">
+    <header>
+      <span class="hd-kicker">07 / Plan your visit</span>
+      <h2 id="practical-title">Everything you need before you go.</h2>
+      <p>Tap a topic to see the practical detail. The outdoor view and interior businesses do not share one ticket or schedule.</p>
+    </header>
+
+    <div class="hd-practical__items">
+      {hongyadongPracticalItems.map((item, index) => (
+        <details>
+          <summary>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <strong>{item.title}</strong>
+              <small>{item.summary}</small>
+            </div>
+            <i aria-hidden="true"></i>
+          </summary>
+          <ul>
+            {item.details.map((detail) => <li>{detail}</li>)}
+          </ul>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

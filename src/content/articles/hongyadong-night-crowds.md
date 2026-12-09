@@ -1,16 +1,18 @@
 ---
-title: "Hongyadong at Night: The Best Views and How to Avoid the Crush"
-description: "A practical Hongyadong guide for first-time visitors: the best viewpoints, when to arrive, how to get there, what to skip and how to see the lights without getting stuck in the crowd."
+title: "Hongyadong at Night: Best Views & Visitor Tips"
+description: "Discover the best views of Hongyadong in Chongqing. Find the best time to visit, photo spots, crowd tips and practical travel advice."
 category: "attractions"
 pubDate: 2026-11-18
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 10
 heroImage: "/images/first-visit/night-hongyadong-960.webp"
 heroAlt: "Hongyadong's illuminated stilt buildings and shopfronts after dark"
 heroImageSrcSet: "/images/first-visit/night-hongyadong-480.webp 480w, /images/first-visit/night-hongyadong-960.webp 960w, /images/first-visit/night-hongyadong-1600.webp 1600w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: Chongqing Field Guide archive"
+heroImageCredit: "Photo: Yumeto / Wikimedia Commons, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:20250521_Hongyadong_(223429).jpg"
 featured: false
+visitVerdict: "See the complete nightscape from outside first. Explore the interior only when you have a specific meal, shop or experience in mind."
 verificationStatus: updated
 verificationNote: "Location, address and scenic-area identity were checked against the Chongqing culture and tourism bureau. A single official opening-time and reservation rule could not be confirmed, so confirm current access before a special trip."
 lastVerified: 2026-12-06

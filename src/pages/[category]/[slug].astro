@@ -5,10 +5,12 @@ import { getAllArticles, type ArticleEntry } from '../../lib/articles';
 
 export async function getStaticPaths() {
   const articles = await getAllArticles();
-  return articles.map((article) => ({
+  return articles
+    .filter((article) => article.id !== 'hongyadong-night-crowds')
+    .map((article) => ({
     params: { category: article.data.category, slug: article.id },
     props: { article },
-  }));
+    }));
 }
 
 interface Props { article: ArticleEntry }

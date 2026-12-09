@@ -1,0 +1,95 @@
+---
+import { hongyadongRouteVariants } from '../../../data/hongyadong';
+---
+
+<section class="hd-section hd-two-hour" aria-labelledby="two-hour-title">
+  <div class="wrap">
+    <div class="hd-section__head">
+      <div>
+        <span class="hd-kicker">05 / Your two-hour visit</span>
+        <h2 id="two-hour-title">A simple evening plan.</h2>
+      </div>
+      <p>Choose a photography-led route or a slower visit with less walking and fewer level changes.</p>
+    </div>
+
+    <div class="hd-route-tabs" role="tablist" aria-label="Choose a Hongyadong visit style">
+      {hongyadongRouteVariants.map((variant, index) => (
+        <button
+          class:list={[index === 0 && 'is-active']}
+          type="button"
+          role="tab"
+          id={`route-tab-${variant.id}`}
+          aria-controls={`route-panel-${variant.id}`}
+          aria-selected={index === 0 ? 'true' : 'false'}
+          tabindex={index === 0 ? 0 : -1}
+          data-hd-route-tab={variant.id}
+        >
+          {variant.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="hd-route-panels">
+      {hongyadongRouteVariants.map((variant, index) => (
+        <section
+          id={`route-panel-${variant.id}`}
+          role="tabpanel"
+          aria-labelledby={`route-tab-${variant.id}`}
+          hidden={index !== 0}
+          data-hd-route-panel={variant.id}
+        >
+          <header>
+            <span>{variant.label}</span>
+            <h3>{variant.title}</h3>
+            <p>{variant.summary}</p>
+          </header>
+          <ol>
+            {variant.steps.map((step, stepIndex) => (
+              <li>
+                <span>{String(stepIndex + 1).padStart(2, '0')}</span>
+                <div>
+                  <small>{step.time}</small>
+                  <strong>{step.title}</strong>
+                  <p>{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll('[data-hd-route-tab]'));
+    const panels = Array.from(document.querySelectorAll('[data-hd-route-panel]'));
+    if (!tabs.length || !panels.length) return;
+
+    const activate = (routeId) => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.hdRouteTab === routeId;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.hdRoutePanel !== routeId;
+      });
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab.dataset.hdRouteTab || 'photography'));
+      tab.addEventListener('keydown', (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const next = tabs[(index + direction + tabs.length) % tabs.length];
+        activate(next.dataset.hdRouteTab || 'photography');
+        next.focus();
+      });
+    });
+  })();
+</script>

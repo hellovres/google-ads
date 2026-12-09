@@ -1,0 +1,77 @@
+---
+import HongyadongHero from './HongyadongHero.astro';
+import HongyadongStory from './HongyadongStory.astro';
+import HongyadongViewpoints from './HongyadongViewpoints.astro';
+import HongyadongTiming from './HongyadongTiming.astro';
+import HongyadongTwoHourPlan from './HongyadongTwoHourPlan.astro';
+import HongyadongInsideOutside from './HongyadongInsideOutside.astro';
+import HongyadongPractical from './HongyadongPractical.astro';
+import HongyadongNearby from './HongyadongNearby.astro';
+import HongyadongTipsFaq from './HongyadongTipsFaq.astro';
+import type { ArticleEntry } from '../../../lib/articles';
+import type { Place } from '../../../data/chongqing-places';
+import { formatDate } from '../../../lib/site';
+import '../../../styles/attractions-detail.css';
+
+interface Props {
+  article: ArticleEntry;
+  place?: Place;
+}
+
+const { article, place } = Astro.props;
+const sources = article.data.sources;
+---
+
+<article class="hongyadong-detail">
+  <HongyadongHero article={article} />
+  <HongyadongStory />
+  <HongyadongViewpoints />
+  <HongyadongTiming />
+  <HongyadongTwoHourPlan />
+  <HongyadongInsideOutside />
+  <HongyadongPractical />
+  <HongyadongNearby place={place} />
+  <HongyadongTipsFaq article={article} />
+
+  <section class="hd-section hd-full-guide" aria-labelledby="full-guide-title">
+    <div class="wrap">
+      <details>
+        <summary>
+          <div>
+            <span class="hd-kicker">Complete field guide</span>
+            <h2 id="full-guide-title">Read the full route, context and original notes.</h2>
+          </div>
+          <span aria-hidden="true">+</span>
+        </summary>
+        <div class="hd-full-guide__prose">
+          <slot />
+        </div>
+      </details>
+    </div>
+  </section>
+
+  {sources.length > 0 && (
+    <section class="hd-section hd-sources" aria-labelledby="sources-title">
+      <div class="wrap hd-sources__grid">
+        <header>
+          <span class="hd-kicker">Trust & verification</span>
+          <h2 id="sources-title">Sources and last checks.</h2>
+          <p>
+            Verified {formatDate(article.data.lastVerified ?? article.data.updatedDate ?? article.data.pubDate)}.
+            {article.data.reviewDue ? ` Next review ${formatDate(article.data.reviewDue)}.` : ''}
+          </p>
+        </header>
+        <ul>
+          {sources.map((source) => (
+            <li>
+              <strong>{source.label}</strong>
+              <span>{source.type} · checked {formatDate(source.checkedAt)}</span>
+              {source.note && <p>{source.note}</p>}
+              {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</article>

@@ -1,0 +1,66 @@
+---
+import ResponsiveImage from '../../article/ResponsiveImage.astro';
+import { hongyadongPhotographyTips, hongyadongViewpoints } from '../../../data/hongyadong';
+---
+
+<section id="best-views" class="hd-section hd-viewpoints" aria-labelledby="viewpoints-title">
+  <div class="wrap">
+    <div class="hd-section__head">
+      <div>
+        <span class="hd-kicker">03 / Best views</span>
+        <h2 id="viewpoints-title">Four ways to see Hongyadong.</h2>
+      </div>
+      <p>The landmark changes with the angle. Start with the view that matches the photograph or experience you want.</p>
+    </div>
+
+    <div class="hd-viewpoint-grid">
+      {hongyadongViewpoints.map((viewpoint) => (
+        <article id={viewpoint.id} class="hd-viewpoint">
+          <figure>
+            <ResponsiveImage
+              src={viewpoint.image}
+              alt={viewpoint.alt}
+              width={960}
+              height={640}
+              srcset={viewpoint.imageSrcSet}
+              sizes="(max-width: 760px) 100vw, 50vw"
+              objectPosition="center"
+            />
+            <figcaption>
+              <span>{viewpoint.credit}</span>
+              <a href={viewpoint.creditUrl} target="_blank" rel="noopener noreferrer">Credit ↗</a>
+            </figcaption>
+          </figure>
+          <div class="hd-viewpoint__body">
+            <span>{viewpoint.number} / {viewpoint.category}</span>
+            <h3>{viewpoint.name}</h3>
+            <p>{viewpoint.description}</p>
+            <details>
+              <summary>View details</summary>
+              <dl>
+                <div><dt>Why go</dt><dd>{viewpoint.why}</dd></div>
+                <div><dt>Best time</dt><dd>{viewpoint.bestTime}</dd></div>
+                <div><dt>Crowd level</dt><dd>{viewpoint.crowdLevel}</dd></div>
+                <div><dt>Getting there</dt><dd>{viewpoint.gettingThere}</dd></div>
+                <div><dt>Photo focus</dt><dd>{viewpoint.photoTip}</dd></div>
+              </dl>
+              <a href={viewpoint.mapUrl} target="_blank" rel="noopener noreferrer">
+                Open the location in Google Maps <span aria-hidden="true">↗</span>
+              </a>
+            </details>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <aside class="hd-photo-tips" aria-labelledby="photo-tips-title">
+      <div>
+        <span class="hd-kicker">Photography tips</span>
+        <h3 id="photo-tips-title">Make the view work without slowing the crowd.</h3>
+      </div>
+      <ul>
+        {hongyadongPhotographyTips.map((tip) => <li>{tip}</li>)}
+      </ul>
+    </aside>
+  </div>
+</section>

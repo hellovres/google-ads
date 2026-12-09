@@ -1,0 +1,63 @@
+---
+import Breadcrumbs from '../../Breadcrumbs.astro';
+import ResponsiveImage from '../../article/ResponsiveImage.astro';
+import type { ArticleEntry } from '../../../lib/articles';
+import { hongyadongHeroFacts } from '../../../data/hongyadong';
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+---
+
+<header class="hd-hero">
+  <div class="hd-hero__media">
+    <ResponsiveImage
+      src={article.data.heroImage}
+      alt=""
+      width={1600}
+      height={1200}
+      srcset={article.data.heroImageSrcSet || undefined}
+      sizes="100vw"
+      priority
+      objectPosition="center 56%"
+      class="hd-hero__image"
+    />
+  </div>
+  <div class="hd-hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap hd-hero__inner">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Attractions', href: '/attractions/' },
+        { label: 'Hongyadong' },
+      ]}
+    />
+
+    <div class="hd-hero__copy">
+      <span>Chongqing · Must-see landmark</span>
+      <h1 class="display">Hongyadong at Night</h1>
+      <p>See Chongqing’s most iconic nightscape from the best viewpoints.</p>
+      <strong>A riverside landmark of glowing rooftops, layered streets and unforgettable city views.</strong>
+      <ul class="hd-hero__facts" aria-label="Hongyadong visit at a glance">
+        {hongyadongHeroFacts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      <div class="hd-hero__actions">
+        <a class="btn is-cream" href="#best-views">Explore the Best Views <span aria-hidden="true">↓</span></a>
+        <a class="btn hd-hero__secondary" href="#practical">Plan Your Visit</a>
+      </div>
+    </div>
+
+    <p class="hd-hero__credit">
+      <a
+        href={article.data.heroImageCreditUrl || 'https://commons.wikimedia.org/wiki/File:20250521_Hongyadong_(223429).jpg'}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {article.data.heroImageCredit || 'Photo: Yumeto / Wikimedia Commons, CC BY-SA 4.0'}
+      </a>
+    </p>
+  </div>
+</header>

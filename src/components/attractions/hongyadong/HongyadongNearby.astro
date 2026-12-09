@@ -1,0 +1,47 @@
+---
+import ArticleLocationMap from '../../ArticleLocationMap.astro';
+import type { Place } from '../../../data/chongqing-places';
+import { hongyadongNearbyRoutes } from '../../../data/hongyadong';
+
+interface Props {
+  place?: Place;
+}
+
+const { place } = Astro.props;
+---
+
+<section class="hd-section hd-nearby" aria-labelledby="nearby-title">
+  <div class="wrap">
+    <div class="hd-section__head">
+      <div>
+        <span class="hd-kicker">08 / Explore nearby</span>
+        <h2 id="nearby-title">Turn one view into a night route.</h2>
+      </div>
+      <p>Choose a short city walk that keeps the evening coherent instead of adding disconnected stops.</p>
+    </div>
+
+    <div class="hd-nearby-routes">
+      {hongyadongNearbyRoutes.map((route) => (
+        <article>
+          <span>{route.label}</span>
+          <h3>{route.title}</h3>
+          <p>{route.description}</p>
+          <ol>
+            {route.stops.map((stop, index) => (
+              <li>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <a href={stop.href}>{stop.label}</a>
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+
+    {place && (
+      <div class="hd-location-map">
+        <ArticleLocationMap place={place} />
+      </div>
+    )}
+  </div>
+</section>

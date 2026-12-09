@@ -1,0 +1,67 @@
+---
+import { hongyadongStoryTags } from '../../../data/hongyadong';
+---
+
+<section class="hd-section hd-story" aria-labelledby="story-title">
+  <div class="wrap hd-story__grid">
+    <div class="hd-story__media">
+      <figure>
+        <img
+          src="/images/first-visit/cover-hongyadong-960.jpg"
+          alt="Hongyadong's stacked architecture illuminated above a busy Chongqing street"
+          width="960"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>Hongyadong from the street level</figcaption>
+      </figure>
+      <figure>
+        <picture>
+          <source
+            type="image/webp"
+            srcset="/images/attractions/stories/hongyadong-river-480.webp 480w, /images/attractions/stories/hongyadong-river-960.webp 960w"
+            sizes="(max-width: 760px) 100vw, 30vw"
+          />
+          <img
+            src="/images/attractions/stories/hongyadong-river-960.webp"
+            alt="Hongyadong and the Chongqing skyline seen across the Jialing River"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+        <figcaption>Hongyadong in the wider riverside skyline</figcaption>
+      </figure>
+    </div>
+
+    <div class="hd-story__copy">
+      <span class="hd-kicker">02 / The story</span>
+      <h2 id="story-title">A city built in layers.</h2>
+      <p>
+        Hongyadong is one of Chongqing’s most recognizable riverside landmarks. Its layered buildings
+        cling to the hillside above the Jialing River, reflecting the city’s distinctive relationship with
+        mountains, streets and water.
+      </p>
+      <p>
+        By day, you can appreciate the architecture and the steep urban landscape. After sunset,
+        illuminated balconies and rooftops transform the complex into one of the city’s most memorable
+        night views.
+      </p>
+      <p>
+        The best introduction is to see it from outside first. Explore the interior later only if you have
+        a particular restaurant, shop or experience in mind.
+      </p>
+
+      <dl class="hd-story__tags">
+        {hongyadongStoryTags.map((tag) => (
+          <div>
+            <dt>{tag.label}</dt>
+            <dd>{tag.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

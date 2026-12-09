@@ -1,0 +1,66 @@
+---
+import type { ArticleEntry } from '../../../lib/articles';
+import { hongyadongPhotographyTips, hongyadongMistakes } from '../../../data/hongyadong';
+
+interface Props {
+  article: ArticleEntry;
+}
+
+const { article } = Astro.props;
+const faqGroups = [
+  { title: 'Before you go', items: article.data.faq.slice(0, 2) },
+  { title: 'Best experience', items: article.data.faq.slice(2, 5) },
+  { title: 'Access & family', items: article.data.faq.slice(5) },
+].filter((group) => group.items.length > 0);
+---
+
+<section class="hd-section hd-tips" aria-labelledby="tips-title">
+  <div class="wrap">
+    <div class="hd-section__head">
+      <div>
+        <span class="hd-kicker">09 / Travel tips & FAQ</span>
+        <h2 id="tips-title">Keep the evening simple.</h2>
+      </div>
+      <p>Use these notes to avoid the most common timing, crowd and access mistakes.</p>
+    </div>
+
+    <div class="hd-tips-grid">
+      <article class="hd-avoid">
+        <span class="hd-kicker">Things to avoid</span>
+        <h3>Five ways to make the visit harder.</h3>
+        <ol>
+          {hongyadongMistakes.map((mistake, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <p>{mistake}</p>
+            </li>
+          ))}
+        </ol>
+      </article>
+
+      <article class="hd-quick-tips">
+        <span class="hd-kicker">Photography reminder</span>
+        <h3>Move with the bridge, not against it.</h3>
+        <ul>
+          {hongyadongPhotographyTips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </article>
+    </div>
+
+    <div class="hd-faq-groups">
+      {faqGroups.map((group) => (
+        <section aria-labelledby={`faq-${group.title.toLowerCase().replaceAll(' ', '-')}`}>
+          <h3 id={`faq-${group.title.toLowerCase().replaceAll(' ', '-')}`}>{group.title}</h3>
+          <div>
+            {group.items.map((item) => (
+              <details>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
