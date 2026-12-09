@@ -1,0 +1,47 @@
+---
+import ExperienceCategories from './ExperienceCategories.astro';
+import FeaturedPlaces from './FeaturedPlaces.astro';
+import PlacesExplorer from './PlacesExplorer.astro';
+import PlacesFaq from './PlacesFaq.astro';
+import PlacesHero from './PlacesHero.astro';
+import PlacesMap from './PlacesMap.astro';
+import RegionalDestinations from './RegionalDestinations.astro';
+import SuggestedRoutes from './SuggestedRoutes.astro';
+import { enhancedPlaces } from '../../data/places';
+import '../../styles/places.css';
+
+const heroImage = {
+  src: '/images/places/hero/brief-hero-full.webp',
+  srcset:
+    '/images/places/hero/brief-hero-480.webp 480w, /images/places/hero/brief-hero-full.webp 640w',
+  alt: 'Aerial view of the Yangtze and Jialing rivers meeting around central Chongqing',
+  width: 640,
+  height: 399,
+};
+const mapImage = {
+  src: '/images/places/map/city-map-full.webp',
+  srcset:
+    '/images/places/map/city-map-480.webp 480w, /images/places/map/city-map-full.webp 705w',
+  alt: 'Illustrated spatial overview of central Chongqing and its districts',
+  width: 705,
+  height: 574,
+};
+const centralCount = enhancedPlaces.filter((place) => place.region === 'central').length;
+const regionalCount = enhancedPlaces.filter((place) => place.region === 'beyond').length;
+---
+
+<article class="places-page">
+  <PlacesHero
+    image={heroImage}
+    placeCount={enhancedPlaces.length}
+    centralCount={centralCount}
+    regionalCount={regionalCount}
+  />
+  <ExperienceCategories />
+  <PlacesMap image={mapImage} />
+  <FeaturedPlaces />
+  <PlacesExplorer />
+  <SuggestedRoutes />
+  <RegionalDestinations />
+  <PlacesFaq />
+</article>

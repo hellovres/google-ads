@@ -1,0 +1,54 @@
+---
+import { suggestedPlaceRoutes } from '../../data/places';
+---
+
+<section class="places-section places-routes" id="routes" aria-labelledby="places-routes-title">
+  <div class="wrap">
+    <header class="places-section-head">
+      <div>
+        <span class="places-kicker">05 / Combine the places</span>
+        <h2 id="places-routes-title">Explore Places Together</h2>
+      </div>
+      <p>These routes account for river crossings, slopes and transfers rather than straight-line distance.</p>
+    </header>
+
+    <div class="places-route-grid">
+      {suggestedPlaceRoutes.map((route) => (
+        <article>
+          <figure>
+            <img
+              src={route.image.src}
+              srcset={route.image.srcset}
+              sizes="(max-width: 760px) 100vw, 48vw"
+              alt={route.image.alt}
+              width={route.image.width}
+              height={route.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div>
+            <header>
+              <span>Route {route.number}</span>
+              <small>{route.duration}</small>
+            </header>
+            <h3>{route.title}</h3>
+            <p>{route.summary}</p>
+            <dl>
+              <div><dt>Transport</dt><dd>{route.transport}</dd></div>
+              <div><dt>Can skip</dt><dd>{route.skip}</dd></div>
+            </dl>
+            <ol>
+              {route.stops.map((stop, index) => (
+                <li>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  {stop.href ? <a href={stop.href}>{stop.label}</a> : stop.label}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

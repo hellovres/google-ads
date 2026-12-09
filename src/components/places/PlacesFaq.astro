@@ -1,0 +1,21 @@
+---
+import { placesFaq } from '../../data/places';
+---
+
+<section class="places-section places-faq" aria-labelledby="places-faq-title">
+  <div class="wrap places-faq__grid">
+    <header>
+      <span class="places-kicker">Plan the geography</span>
+      <h2 id="places-faq-title">Questions before choosing a base or route</h2>
+      <p>Use Places for location and trip shape; open Attractions for the full experience guide.</p>
+    </header>
+    <div>
+      {placesFaq.map((item, index) => (
+        <details open={index === 0}>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

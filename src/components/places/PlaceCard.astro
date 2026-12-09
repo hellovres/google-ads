@@ -1,0 +1,55 @@
+---
+import type { EnhancedPlace } from '../../data/places';
+
+interface Props {
+  place: EnhancedPlace;
+  variant?: 'feature' | 'standard' | 'regional';
+}
+
+const { place, variant = 'standard' } = Astro.props;
+---
+
+<article
+  class:list={['place-card', `place-card--${variant}`]}
+  data-place-card
+  data-place-id={place.id}
+  data-categories={place.experienceCategories.join(' ')}
+>
+  <figure>
+    <img
+      src={place.image.src}
+      srcset={place.image.srcset}
+      sizes={variant === 'feature' ? '(max-width: 760px) 100vw, 33vw' : '(max-width: 760px) 100vw, 31vw'}
+      alt={place.image.alt}
+      width={place.image.width}
+      height={place.image.height}
+      style={`object-position:${place.image.position || 'center'}`}
+      loading="lazy"
+      decoding="async"
+    />
+    <figcaption>
+      <span>{place.area}</span>
+      <span>{place.recommendedDuration}</span>
+    </figcaption>
+  </figure>
+
+  <div class="place-card__body">
+    <div class="place-card__tags">
+      {place.travelFit.slice(0, 3).map((tag) => <span>{tag}</span>)}
+    </div>
+    <h3>{place.name}</h3>
+    <small lang="zh-CN">{place.chineseName}</small>
+    <p>{place.travelDecision}</p>
+    <footer>
+      {place.href ? (
+        <a class="place-card__guide" href={place.href}>Explore place <span aria-hidden="true">→</span></a>
+      ) : (
+        <span class="place-card__guide-status">Travel context on this page</span>
+      )}
+      <div>
+        <button type="button" data-place-map-trigger={place.id}>View on map</button>
+        <a href={place.mapsUrl} target="_blank" rel="noopener noreferrer">Directions ↗</a>
+      </div>
+    </footer>
+  </div>
+</article>

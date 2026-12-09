@@ -1,0 +1,22 @@
+---
+import PlaceCard from './PlaceCard.astro';
+import { beyondCentralPlaces } from '../../data/places';
+---
+
+<section class="places-section places-regional" id="beyond-city" aria-labelledby="regional-places-title">
+  <div class="wrap">
+    <header class="places-section-head">
+      <div>
+        <span class="places-kicker">06 / Beyond central Chongqing</span>
+        <h2 id="regional-places-title">Go Beyond the City</h2>
+      </div>
+      <p>
+        These destinations need their own time window. Use the cards to judge the landscape,
+        cultural focus and likely trip length before opening directions.
+      </p>
+    </header>
+    <div class="places-regional-grid">
+      {beyondCentralPlaces.map((place) => <PlaceCard place={place} variant="regional" />)}
+    </div>
+  </div>
+</section>

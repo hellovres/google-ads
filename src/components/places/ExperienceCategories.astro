@@ -1,0 +1,42 @@
+---
+import { experienceCategories } from '../../data/places';
+---
+
+<section class="places-section places-experiences" id="experiences" aria-labelledby="places-experiences-title">
+  <div class="wrap">
+    <header class="places-section-head">
+      <div>
+        <span class="places-kicker">01 / Choose by experience</span>
+        <h2 id="places-experiences-title">Explore by Experience</h2>
+      </div>
+      <p>Start with the kind of day you want, then filter the places and map below.</p>
+    </header>
+
+    <div class="places-experience-grid">
+      {experienceCategories.map((category) => (
+        <button
+          type="button"
+          data-place-category={category.id}
+          aria-pressed="false"
+          aria-label={`Filter places by ${category.title}`}
+        >
+          <figure>
+            <img
+              src={category.image.src}
+              srcset={category.image.srcset}
+              sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+              alt={category.image.alt}
+              width={category.image.width}
+              height={category.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <span>{category.number}</span>
+          <h3>{category.title}</h3>
+          <p>{category.description}</p>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

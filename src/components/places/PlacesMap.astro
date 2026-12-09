@@ -1,0 +1,38 @@
+---
+import CityMap from '../CityMap.astro';
+import type { PlacesImage } from '../../data/places';
+
+interface Props {
+  image: PlacesImage;
+}
+
+const { image } = Astro.props;
+---
+
+<section class="places-section places-map-section" id="places-map" aria-labelledby="places-map-title">
+  <div class="wrap">
+    <header class="places-map-head">
+      <div>
+        <span class="places-kicker">04 / Understand the geography</span>
+        <h2 id="places-map-title">Find Places on the Map</h2>
+        <p>
+          Switch between the city core and the whole municipality. Select a marker to preview the
+          place and open its guide or directions.
+        </p>
+      </div>
+      <figure>
+        <img
+          src={image.src}
+          srcset={image.srcset}
+          sizes="(max-width: 800px) 100vw, 32vw"
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+    </header>
+  </div>
+  <CityMap />
+</section>

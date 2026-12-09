@@ -1,0 +1,50 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import type { PlacesImage } from '../../data/places';
+
+interface Props {
+  image: PlacesImage;
+  placeCount: number;
+  centralCount: number;
+  regionalCount: number;
+}
+
+const { image, placeCount, centralCount, regionalCount } = Astro.props;
+---
+
+<header class="places-hero">
+  <div class="places-hero__media">
+    <img
+      src={image.src}
+      srcset={image.srcset}
+      sizes="100vw"
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="places-hero__shade" aria-hidden="true"></div>
+  <div class="wrap places-hero__inner">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Places' }]} />
+    <div class="places-hero__copy">
+      <span>Discover Chongqing</span>
+      <h1>Explore Chongqing</h1>
+      <p>Find the places that make your trip unforgettable.</p>
+      <strong>
+        Explore iconic landmarks, old neighborhoods, river views and day trips beyond the city.
+      </strong>
+      <div class="places-hero__actions">
+        <a class="btn is-cream" href="#places-map">Open the map</a>
+        <a class="places-hero__secondary" href="#experiences">Explore by experience</a>
+      </div>
+      <dl>
+        <div><dt>Mapped places</dt><dd>{placeCount}</dd></div>
+        <div><dt>City highlights</dt><dd>{centralCount}</dd></div>
+        <div><dt>Regional trips</dt><dd>{regionalCount}</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>

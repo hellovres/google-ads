@@ -1,0 +1,103 @@
+---
+import PlaceCard from './PlaceCard.astro';
+import { enhancedPlaces } from '../../data/places';
+
+const centralPlaces = enhancedPlaces.filter((place) => place.region === 'central' && !place.featured);
+---
+
+<section class="places-section places-city-explorer" id="central-places" aria-labelledby="central-places-title">
+  <div class="wrap">
+    <header class="places-section-head">
+      <div>
+        <span class="places-kicker">03 / Central Chongqing</span>
+        <h2 id="central-places-title">More Places in the City Core</h2>
+      </div>
+      <p>
+        These places work well by metro, taxi and short walks. The terrain still matters, so check
+        the map relationship before chaining them together.
+      </p>
+    </header>
+
+    <div class="places-filter-bar">
+      <p aria-live="polite">
+        Showing <strong data-place-count>{enhancedPlaces.length}</strong> of {enhancedPlaces.length} places
+      </p>
+      <button type="button" data-place-clear>Show all places</button>
+    </div>
+
+    <div class="places-card-grid">
+      {centralPlaces.map((place) => <PlaceCard place={place} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  type PlaceCategoryEvent = CustomEvent<{ category: string | null }>;
+  type PlaceActiveEvent = CustomEvent<{ placeId: string | null }>;
+
+  const categoryButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-place-category]'));
+  const placeCards = Array.from(document.querySelectorAll<HTMLElement>('[data-place-card]'));
+  const placeCount = document.querySelector<HTMLElement>('[data-place-count]');
+  const clearButton = document.querySelector<HTMLButtonElement>('[data-place-clear]');
+  let activeCategory: string | null = null;
+
+  function applyCategory(category: string | null) {
+    activeCategory = category;
+    let visible = 0;
+    placeCards.forEach((card) => {
+      const categories = (card.dataset.categories || '').split(/\s+/);
+      const show = !category || categories.includes(category);
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+    categoryButtons.forEach((button) => {
+      const active = button.dataset.placeCategory === category;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    if (placeCount) placeCount.textContent = String(visible);
+  }
+
+  categoryButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const category = button.dataset.placeCategory ?? null;
+      const next = activeCategory === category ? null : category;
+      applyCategory(next);
+      window.dispatchEvent(new CustomEvent('places:category-change', { detail: { category: next } }));
+      document.getElementById('central-places')?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  });
+
+  clearButton?.addEventListener('click', () => {
+    applyCategory(null);
+    window.dispatchEvent(new CustomEvent('places:category-change', { detail: { category: null } }));
+  });
+
+  window.addEventListener('places:category-change', (event) => {
+    const detail = (event as PlaceCategoryEvent).detail;
+    if (detail?.category === activeCategory) return;
+    applyCategory(detail?.category ?? null);
+  });
+
+  window.addEventListener('places:active-place', (event) => {
+    const placeId = (event as PlaceActiveEvent).detail?.placeId ?? null;
+    placeCards.forEach((card) => card.classList.toggle('is-map-active', card.dataset.placeId === placeId));
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-place-map-trigger]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const placeId = button.dataset.placeMapTrigger;
+      if (!placeId) return;
+      const mapButton = document.querySelector<HTMLButtonElement>(`[data-map-place-id="${placeId}"]`);
+      mapButton?.click();
+      window.setTimeout(() => mapButton?.focus({ preventScroll: true }), 120);
+      document.getElementById('places-map')?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  });
+</script>
