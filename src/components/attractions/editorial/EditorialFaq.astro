@@ -1,0 +1,39 @@
+---
+import type { ArticleEntry } from '../../../lib/articles';
+
+interface Props {
+  faq: ArticleEntry['data']['faq'];
+}
+
+const { faq } = Astro.props;
+const midpoint = Math.ceil(faq.length / 2);
+const columns = [faq.slice(0, midpoint), faq.slice(midpoint)];
+---
+
+{
+  faq.length > 0 && (
+    <section class="ae-section ae-faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <header class="ae-section-head">
+          <div>
+            <span class="ae-kicker">Quick answers</span>
+            <h2 id="faq-title">Questions that affect the visit</h2>
+          </div>
+          <p>Open the answer you need, then use the complete field guide for deeper context.</p>
+        </header>
+        <div class="ae-faq__grid">
+          {columns.map((column, columnIndex) => (
+            <div>
+              {column.map((item, index) => (
+                <details open={columnIndex === 0 && index === 0}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

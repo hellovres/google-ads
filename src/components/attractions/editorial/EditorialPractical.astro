@@ -1,0 +1,40 @@
+---
+import type { EditorialPracticalItem } from '../../../data/editorial-attractions';
+
+interface Props {
+  items: EditorialPracticalItem[];
+}
+
+const { items } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <section class="ae-section ae-practical" id="practical" aria-labelledby="practical-title">
+      <div class="wrap ae-practical__grid">
+        <header>
+          <span class="ae-kicker">Plan your visit</span>
+          <h2 id="practical-title">Practical details, without the wall of text</h2>
+          <p>Open only the information you need. Confirm volatile details before traveling.</p>
+        </header>
+        <div class="ae-practical__items">
+          {items.map((item, index) => (
+            <details>
+              <summary>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <strong>{item.title}</strong>
+                  <small>{item.summary}</small>
+                </div>
+                <i aria-hidden="true"></i>
+              </summary>
+              <ul>
+                {item.details.map((detail) => <li>{detail}</li>)}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

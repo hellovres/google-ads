@@ -1,0 +1,40 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  story: AttractionEditorialPage['story'];
+}
+
+const { story } = Astro.props;
+---
+
+{
+  story.images.length > 0 && (
+    <section class="ae-section ae-story" id="story" aria-labelledby="story-title">
+      <div class="wrap ae-story__grid">
+        <div class="ae-story__media">
+          {story.images.slice(0, 2).map((image, index) => (
+            <figure class:list={[index === 0 && 'is-lead']}>
+              <img
+                src={image.src}
+                srcset={image.srcset}
+                sizes={index === 0 ? '(max-width: 760px) 100vw, 34vw' : '(max-width: 760px) 100vw, 26vw'}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                style={`object-position:${image.position || 'center'}`}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+        <div class="ae-story__copy">
+          <span class="ae-kicker">{story.kicker}</span>
+          <h2 id="story-title">{story.title}</h2>
+          {story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+  )
+}

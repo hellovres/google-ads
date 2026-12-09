@@ -1,0 +1,31 @@
+---
+import type { ArticleEntry } from '../../../lib/articles';
+
+interface Props {
+  facts: ArticleEntry['data']['quickFacts'];
+  verdict?: string;
+}
+
+const { facts, verdict } = Astro.props;
+---
+
+{
+  facts.length > 0 && (
+    <section class="ae-quick" aria-label="Quick information">
+      <div class="wrap">
+        {verdict && <p class="ae-quick__verdict">{verdict}</p>}
+        <dl>
+          {facts.slice(0, 5).map((fact, index) => (
+            <div>
+              <dt>
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {fact.label}
+              </dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )
+}

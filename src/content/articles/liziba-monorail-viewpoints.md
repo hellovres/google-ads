@@ -1,16 +1,15 @@
 ---
-title: "Liziba Monorail Viewing Guide: Best Angles, Timing and Transport"
-description: "A practical guide to seeing the Liziba monorail pass through a Chongqing apartment tower, with the best viewpoints, train timing, metro access, crowd advice and a realistic route."
+title: "Watch a Train Pass Through a Building: Liziba Monorail Guide"
+description: "See the Liziba monorail pass through a Chongqing apartment tower, with the best viewing angles, train-watching plan, metro access and nearby route."
 category: "attractions"
 pubDate: 2026-11-18
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 8
-heroImage: "/images/attractions/heroes/liziba-960.webp"
-heroAlt: "Chongqing Monorail Line 2 train approaching the Liziba apartment building"
-heroImageSrcSet: "/images/attractions/heroes/liziba-480.webp 480w, /images/attractions/heroes/liziba-960.webp 960w"
+heroImage: "/images/attractions/editorial/liziba/hero-full.webp"
+heroAlt: "A Chongqing Monorail Line 2 train passing through the Liziba residential building"
+heroImageSrcSet: "/images/attractions/editorial/liziba/hero-480.webp 480w, /images/attractions/editorial/liziba/hero-960.webp 960w, /images/attractions/editorial/liziba/hero-full.webp 1288w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: Unseen China"
-heroImageCreditUrl: "https://www.unseenchina.com/en/attraction/liziba"
+heroImageCredit: "Image supplied in optimization brief"
 featured: false
 verificationStatus: updated
 verificationNote: "Metro access and the viewing-platform location were checked against operator and official tourism sources. The street-level platform has no published admission price or gate schedule, and traffic management can change, so this page avoids promising a fixed viewing window."

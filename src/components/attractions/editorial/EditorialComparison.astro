@@ -1,0 +1,33 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  comparison: NonNullable<AttractionEditorialPage['comparison']>;
+}
+
+const { comparison } = Astro.props;
+---
+
+<section class="ae-section ae-comparison" aria-labelledby="comparison-title">
+  <div class="wrap">
+    <header class="ae-section-head">
+      <div>
+        <span class="ae-kicker">{comparison.kicker}</span>
+        <h2 id="comparison-title">{comparison.title}</h2>
+      </div>
+      <p>{comparison.intro}</p>
+    </header>
+    <div class="ae-comparison__grid">
+      {comparison.items.map((item, index) => (
+        <article class:list={[index === 0 ? 'is-primary' : 'is-secondary']}>
+          <span>{item.label}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+          <ul>
+            {item.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

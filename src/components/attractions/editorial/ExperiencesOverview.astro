@@ -1,0 +1,95 @@
+---
+import type { ArticleEntry } from '../../../lib/articles';
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  article: ArticleEntry;
+  page: AttractionEditorialPage;
+}
+
+const { article, page } = Astro.props;
+const groups = page.overviewGroups ?? [];
+---
+
+<section class="ae-section ae-overview-intro" id="story" aria-labelledby="overview-intro-title">
+  <div class="wrap ae-overview-intro__grid">
+    <div>
+      <span class="ae-kicker">{page.story.kicker}</span>
+      <h2 id="overview-intro-title">{page.story.title}</h2>
+    </div>
+    <div>
+      {page.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="ae-section ae-overview-groups" id="experiences" aria-label="Chongqing experiences">
+  <div class="wrap">
+    {groups.map((group) => (
+      <section class="ae-experience-group" aria-labelledby={`experience-group-${group.number}`}>
+        <header>
+          <span>{group.number}</span>
+          <div>
+            <h2 id={`experience-group-${group.number}`}>{group.title}</h2>
+            <p>{group.description}</p>
+          </div>
+        </header>
+        <div class="ae-experience-grid">
+          {group.cards.map((card) => (
+            <a href={card.href}>
+              <figure>
+                <img
+                  src={card.image.src}
+                  srcset={card.image.srcset}
+                  sizes="(max-width: 760px) 100vw, 31vw"
+                  alt={card.image.alt}
+                  width={card.image.width}
+                  height={card.image.height}
+                  style={`object-position:${card.image.position || 'center'}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div>
+                <span>{card.label}</span>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+                <footer>
+                  <small>{card.duration}</small>
+                  <strong>Explore the full guide →</strong>
+                </footer>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</section>
+
+<section class="ae-section ae-overview-rule">
+  <div class="wrap ae-overview-rule__grid">
+    <span class="ae-kicker">A realistic first visit</span>
+    <h2>Pick three anchors, not fifteen checkboxes.</h2>
+    <p>
+      Choose one iconic city scene, one old-neighborhood walk and one river, museum or view experience.
+      Open each practical guide before fixing the day.
+    </p>
+    <a class="btn is-cream" href="/attractions/">Browse all attraction guides</a>
+  </div>
+</section>
+
+<section class="ae-section ae-full-guide" aria-labelledby="overview-guide-title">
+  <div class="wrap">
+    <details>
+      <summary>
+        <div>
+          <span class="ae-kicker">Original planning guide</span>
+          <h2 id="overview-guide-title">Read the full first-visit list and route notes.</h2>
+        </div>
+        <span aria-hidden="true">+</span>
+      </summary>
+      <div class="ae-prose"><slot /></div>
+    </details>
+  </div>
+</section>

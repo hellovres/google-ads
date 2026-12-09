@@ -1,0 +1,30 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  timeline: NonNullable<AttractionEditorialPage['timeline']>;
+}
+
+const { timeline } = Astro.props;
+---
+
+<section class="ae-section ae-timeline-section" aria-labelledby="timeline-title">
+  <div class="wrap">
+    <header class="ae-section-head">
+      <div>
+        <span class="ae-kicker">{timeline.kicker}</span>
+        <h2 id="timeline-title">{timeline.title}</h2>
+      </div>
+      <p>{timeline.intro}</p>
+    </header>
+    <ol class="ae-timeline">
+      {timeline.items.map((item) => (
+        <li>
+          <span>{item.label}</span>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

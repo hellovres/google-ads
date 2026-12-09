@@ -1,6 +1,8 @@
 ---
 import { render } from 'astro:content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import AttractionEditorialPage from '../../components/attractions/editorial/AttractionEditorialPage.astro';
+import { getEditorialAttraction } from '../../data/editorial-attractions';
 import { getAllArticles, type ArticleEntry } from '../../lib/articles';
 
 export async function getStaticPaths() {
@@ -16,8 +18,15 @@ export async function getStaticPaths() {
 interface Props { article: ArticleEntry }
 const { article } = Astro.props;
 const { Content, headings } = await render(article);
+const editorialPage = getEditorialAttraction(article.id);
 ---
 
-<ArticleLayout article={article} headings={headings}>
-  <Content />
-</ArticleLayout>
+{editorialPage ? (
+  <AttractionEditorialPage article={article} page={editorialPage}>
+    <Content />
+  </AttractionEditorialPage>
+) : (
+  <ArticleLayout article={article} headings={headings}>
+    <Content />
+  </ArticleLayout>
+)}

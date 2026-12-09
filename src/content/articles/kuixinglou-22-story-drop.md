@@ -1,16 +1,15 @@
 ---
-title: "Kuixinglou and the 22-Story Drop: How to See Chongqing's Vertical City"
-description: "A practical guide to Kuixinglou in Chongqing: the right metro exit, the walkway that lands on a 22nd floor, the best photo angles, timing, etiquette and how to continue to Hongyadong."
+title: "One Walkway, Two Ground Levels: Kuixinglou's 22-Story Drop"
+description: "See how a normal pedestrian bridge connects two Chongqing ground levels more than twenty floors apart, with the right entrance, photo angles and etiquette."
 category: "attractions"
 pubDate: 2026-11-19
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 7
-heroImage: "/images/attractions/heroes/kuixinglou-960.webp"
-heroAlt: "Pedestrian walkway at Kuixinglou connecting street levels in central Chongqing"
-heroImageSrcSet: "/images/attractions/heroes/kuixinglou-480.webp 480w, /images/attractions/heroes/kuixinglou-960.webp 960w"
+heroImage: "/images/attractions/editorial/kuixinglou/bridge-square-full.webp"
+heroAlt: "Kuixinglou walkway connecting the traditional square with the office building"
+heroImageSrcSet: "/images/attractions/editorial/kuixinglou/bridge-square-480.webp 480w, /images/attractions/editorial/kuixinglou/bridge-square-960.webp 960w, /images/attractions/editorial/kuixinglou/bridge-square-full.webp 1292w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: Unseen China"
-heroImageCreditUrl: "https://www.unseenchina.com/en/attraction/kuixing-building"
+heroImageCredit: "Image supplied in optimization brief"
 featured: false
 verificationStatus: updated
 verificationNote: "Route details, metro exit and the walkway layout were checked against a dated local guide and OpenStreetMap. The site is part of a working hospital complex, and signage or access can change, so follow current signs on the day. Admission is free; no ticket is required."

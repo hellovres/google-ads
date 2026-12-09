@@ -1,0 +1,37 @@
+---
+import EditorialFaq from './EditorialFaq.astro';
+import EditorialFullGuide from './EditorialFullGuide.astro';
+import EditorialGallery from './EditorialGallery.astro';
+import EditorialNearby from './EditorialNearby.astro';
+import EditorialPhotoTips from './EditorialPhotoTips.astro';
+import EditorialPractical from './EditorialPractical.astro';
+import EditorialQuickInfo from './EditorialQuickInfo.astro';
+import EditorialStory from './EditorialStory.astro';
+import EditorialSuitability from './EditorialSuitability.astro';
+import EditorialTimeline from './EditorialTimeline.astro';
+import type { ArticleEntry } from '../../../lib/articles';
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  article: ArticleEntry;
+  page: AttractionEditorialPage;
+}
+
+const { article, page } = Astro.props;
+---
+
+<EditorialQuickInfo facts={article.data.quickFacts} verdict={article.data.visitVerdict} />
+<EditorialStory story={page.story} />
+<EditorialGallery section={page.featureSection} />
+{page.timeline && <EditorialTimeline timeline={page.timeline} />}
+{page.photoTips && <EditorialPhotoTips photoTips={page.photoTips} />}
+<EditorialPractical items={page.practical} />
+<EditorialNearby nearby={page.nearby} />
+<EditorialSuitability suitability={page.suitability} />
+<EditorialFaq faq={article.data.faq} />
+<EditorialFullGuide
+  article={article}
+  showGuide={article.id !== 'yangtze-river-cableway-queue'}
+>
+  <slot />
+</EditorialFullGuide>

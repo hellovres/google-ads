@@ -1,0 +1,42 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  nearby: AttractionEditorialPage['nearby'];
+}
+
+const { nearby } = Astro.props;
+---
+
+{
+  nearby.routes.length > 0 && (
+    <section class="ae-section ae-nearby" id="nearby" aria-labelledby="nearby-title">
+      <div class="wrap">
+        <header class="ae-section-head">
+          <div>
+            <span class="ae-kicker">Explore more around here</span>
+            <h2 id="nearby-title">{nearby.title}</h2>
+          </div>
+          <p>{nearby.intro}</p>
+        </header>
+        <div class="ae-nearby__grid">
+          {nearby.routes.map((route) => (
+            <article>
+              <span>{route.label}</span>
+              <h3>{route.title}</h3>
+              <p>{route.description}</p>
+              <ol>
+                {route.stops.map((stop, index) => (
+                  <li>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <a href={stop.href}>{stop.label}</a>
+                  </li>
+                ))}
+              </ol>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

@@ -1,0 +1,41 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  plans: NonNullable<AttractionEditorialPage['plans']>;
+}
+
+const { plans } = Astro.props;
+---
+
+<section class="ae-section ae-plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <header class="ae-section-head">
+      <div>
+        <span class="ae-kicker">{plans.kicker}</span>
+        <h2 id="plans-title">{plans.title}</h2>
+      </div>
+      <p>{plans.intro}</p>
+    </header>
+    <div class="ae-plans__grid">
+      {plans.items.map((plan, index) => (
+        <article>
+          <header>
+            <span>{plan.label}</span>
+            <small>{plan.duration}</small>
+          </header>
+          <h3>{plan.title}</h3>
+          <p>{plan.body}</p>
+          <ol>
+            {plan.steps.map((step, stepIndex) => (
+              <li>
+                <span>{String(stepIndex + 1).padStart(2, '0')}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

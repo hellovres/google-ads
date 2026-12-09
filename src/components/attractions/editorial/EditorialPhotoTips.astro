@@ -1,0 +1,27 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  photoTips: NonNullable<AttractionEditorialPage['photoTips']>;
+}
+
+const { photoTips } = Astro.props;
+---
+
+<section class="ae-section ae-photo-tips" aria-labelledby="photo-tips-title">
+  <div class="wrap ae-photo-tips__grid">
+    <div>
+      <span class="ae-kicker">Photography</span>
+      <h2 id="photo-tips-title">{photoTips.title}</h2>
+      <p>{photoTips.intro}</p>
+    </div>
+    <ul>
+      {photoTips.tips.map((tip, index) => (
+        <li>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          {tip}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

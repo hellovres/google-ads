@@ -1,16 +1,15 @@
 ---
-title: "15 Best Things to Do in Chongqing for a First Visit"
-description: "A practical shortlist of the best things to do in Chongqing, grouped by the city centre, local food and rail-friendly day trips, with links to the full guides that explain timing, transport and crowds."
+title: "15 Experiences That Make Chongqing Different"
+description: "Choose the Chongqing experiences that fit your first visit, from the Liziba monorail and Yangtze cableway to old streets, city views and museum galleries."
 category: "attractions"
 pubDate: 2026-12-06
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 9
-heroImage: "/images/attractions/heroes/chongqing-night-960.webp"
-heroAlt: "Hongyadong and the Chongqing skyline glowing above the Jialing River at night"
-heroImageSrcSet: "/images/attractions/heroes/chongqing-night-480.webp 480w, /images/attractions/heroes/chongqing-night-960.webp 960w, /images/attractions/heroes/chongqing-night-1600.webp 1600w"
+heroImage: "/images/attractions/editorial/overview/city-collage-full.webp"
+heroAlt: "A collage of Chongqing landmarks, river views and the Liziba monorail"
+heroImageSrcSet: "/images/attractions/editorial/overview/city-collage-480.webp 480w, /images/attractions/editorial/overview/city-collage-960.webp 960w, /images/attractions/editorial/overview/city-collage-full.webp 1024w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: CGTN"
-heroImageCreditUrl: "https://news.cgtn.com/news/2024-07-20/Jialing-River-night-view-in-Chongqing-1voi9OcNH0s/p.html"
+heroImageCredit: "Image supplied in optimization brief"
 featured: true
 verificationStatus: verified
 verificationNote: "This is a curated index. Place identity and geography were checked against official and map sources; volatile details such as hours, prices and queue times live on the linked guides and are reviewed there."

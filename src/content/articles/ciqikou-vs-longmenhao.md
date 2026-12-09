@@ -1,16 +1,15 @@
 ---
-title: "Ciqikou vs Longmenhao: Which Old Street Fits Your Trip?"
-description: "A practical comparison of Ciqikou and Longmenhao, with transport, walking difficulty, best times, food and a realistic half-day route through both Chongqing old streets."
+title: "Ciqikou or Longmenhao: Which Old Street Should You Visit?"
+description: "Compare Ciqikou and Longmenhao by atmosphere, food, architecture, walking difficulty and timing, then choose the old-street experience that fits your trip."
 category: "attractions"
 pubDate: 2026-11-20
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 8
-heroImage: "/images/attractions/heroes/ciqikou-960.webp"
-heroAlt: "Aerial view of Ciqikou Ancient Town and its tiled roofs beside the Jialing River"
-heroImageSrcSet: "/images/attractions/heroes/ciqikou-480.webp 480w, /images/attractions/heroes/ciqikou-960.webp 960w"
+heroImage: "/images/attractions/editorial/ciqikou/street-full.webp"
+heroAlt: "A traditional commercial street lined with shops in Ciqikou Ancient Town"
+heroImageSrcSet: "/images/attractions/editorial/ciqikou/street-480.webp 480w, /images/attractions/editorial/ciqikou/street-960.webp 960w, /images/attractions/editorial/ciqikou/street-full.webp 1290w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: Xinhua"
-heroImageCreditUrl: "https://english.news.cn/20241010/e7713b62b61243f88e94c8b92e9804ca/c.html"
+heroImageCredit: "Image supplied in optimization brief"
 featured: false
 verificationStatus: updated
 verificationNote: "Place identity and access were checked against map and official tourism sources. Shop hours, temple opening times and restaurant quality change frequently, so the guide focuses on route logic, crowds and walking conditions rather than promising a fixed list of businesses."

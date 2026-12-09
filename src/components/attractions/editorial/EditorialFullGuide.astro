@@ -1,0 +1,60 @@
+---
+import type { ArticleEntry } from '../../../lib/articles';
+import { formatDate } from '../../../lib/site';
+
+interface Props {
+  article: ArticleEntry;
+  showGuide?: boolean;
+}
+
+const { article, showGuide = true } = Astro.props;
+const sources = article.data.sources;
+---
+
+{
+  showGuide && (
+    <section class="ae-section ae-full-guide" aria-labelledby="full-guide-title">
+      <div class="wrap">
+        <details>
+          <summary>
+            <div>
+              <span class="ae-kicker">Complete field guide</span>
+              <h2 id="full-guide-title">Read the full route, context and original notes.</h2>
+            </div>
+            <span aria-hidden="true">+</span>
+          </summary>
+          <div class="ae-prose">
+            <slot />
+          </div>
+        </details>
+      </div>
+    </section>
+  )
+}
+
+{
+  sources.length > 0 && (
+    <section class="ae-section ae-sources" aria-labelledby="sources-title">
+      <div class="wrap ae-sources__grid">
+        <header>
+          <span class="ae-kicker">Trust & verification</span>
+          <h2 id="sources-title">Sources and last checks.</h2>
+          <p>
+            Checked {formatDate(article.data.lastVerified ?? article.data.updatedDate ?? article.data.pubDate)}.
+            {article.data.reviewDue ? ` Next review ${formatDate(article.data.reviewDue)}.` : ''}
+          </p>
+        </header>
+        <ul>
+          {sources.map((source) => (
+            <li>
+              <strong>{source.label}</strong>
+              <span>{source.type} · {formatDate(source.checkedAt)}</span>
+              {source.note && <p>{source.note}</p>}
+              {source.url && <a href={source.url} target="_blank" rel="noopener noreferrer">Open source ↗</a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

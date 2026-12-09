@@ -1,16 +1,15 @@
 ---
-title: "Best Viewpoints in Chongqing: Eling Park, Nanshan and the River Banks"
-description: "Where to see Chongqing from above and from the river: Eling Park and its skywalk, Nanshan One Tree, Nanbin Road, Jiangtan Park, rooftop decks and a realistic day-to-night route."
+title: "Where to See Chongqing from Above: Eling, Nanshan and the River"
+description: "Choose the best Chongqing viewpoint by light and atmosphere: Eling Park, Nanshan One Tree, Nanbin Road and the river confluence."
 category: "attractions"
 pubDate: 2026-11-20
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 9
-heroImage: "/images/attractions/heroes/eling-park-960.webp"
-heroAlt: "Night panorama of the Yangtze River and central Chongqing from Eling Park"
-heroImageSrcSet: "/images/attractions/heroes/eling-park-480.webp 480w, /images/attractions/heroes/eling-park-960.webp 960w, /images/attractions/heroes/eling-park-1600.webp 1600w"
+heroImage: "/images/attractions/editorial/viewpoints/nanbin-dusk-full.webp"
+heroAlt: "Riverfront towers and bridges along Nanbin Road at sunset"
+heroImageSrcSet: "/images/attractions/editorial/viewpoints/nanbin-dusk-480.webp 480w, /images/attractions/editorial/viewpoints/nanbin-dusk-960.webp 960w, /images/attractions/editorial/viewpoints/nanbin-dusk-full.webp 1288w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: CGTN"
-heroImageCreditUrl: "https://news.cgtn.com/news/3d3d514e7767544e30457a6333566d54/index.html"
+heroImageCredit: "Image supplied in optimization brief"
 featured: false
 verificationStatus: updated
 verificationNote: "Opening hours, the Eling Skywalk reservation rule and viewpoint access were checked against two dated local guides. Paid deck prices and cruise fares change by season and are given as 2026 estimates only."

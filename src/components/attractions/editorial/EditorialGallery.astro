@@ -1,0 +1,52 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  section: AttractionEditorialPage['featureSection'];
+}
+
+const { section } = Astro.props;
+---
+
+{
+  section.items.length > 0 && (
+    <section class="ae-section ae-gallery" id="highlights" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <header class="ae-section-head">
+          <div>
+            <span class="ae-kicker">{section.kicker}</span>
+            <h2 id="gallery-title">{section.title}</h2>
+          </div>
+          <p>{section.intro}</p>
+        </header>
+
+        <div class:list={['ae-gallery__grid', section.items.length > 3 && 'has-many']}>
+          {section.items.map((item, index) => (
+            <article class:list={['ae-gallery-card', index === 0 && 'is-feature']}>
+              <figure>
+                <img
+                  src={item.image.src}
+                  srcset={item.image.srcset}
+                  sizes={index === 0 ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 100vw, 36vw'}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  style={`object-position:${item.image.position || 'center'}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <div>
+                <span class="ae-gallery-card__number">{item.number}</span>
+                <span class="ae-gallery-card__label">{item.label}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+                {item.note && <small>{item.note}</small>}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

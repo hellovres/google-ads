@@ -1,17 +1,17 @@
 ---
-title: "Ride Above the Yangtze River"
-description: "A three-minute crossing with one of Chongqing's most dramatic views."
+title: "Cross the Yangtze Above the City: Cableway Guide"
+description: "A short Yangtze River Cableway crossing with wide river views, station guidance, queue planning and a realistic route into the south bank."
 category: "attractions"
 pubDate: 2026-11-19
-updatedDate: 2026-12-08
+updatedDate: 2026-12-09
 readingTime: 5
-heroImage: "/images/articles/cableway/p09-960.jpg"
-heroAlt: "Yangtze River Cableway cabin crossing above the river with Chongqing's skyline behind"
-heroImageSrcSet: "/images/articles/cableway/p09-480.webp 480w, /images/articles/cableway/p09-960.webp 960w, /images/articles/cableway/p09-1600.webp 1600w"
+heroImage: "/images/attractions/editorial/cableway/hero-full.webp"
+heroAlt: "A red Yangtze River Cableway cabin crossing the river at golden hour"
+heroImageSrcSet: "/images/attractions/editorial/cableway/hero-480.webp 480w, /images/attractions/editorial/cableway/hero-960.webp 960w, /images/attractions/editorial/cableway/hero-full.webp 1147w"
 heroImageSizes: "(max-width: 760px) 100vw, (max-width: 1200px) calc(100vw - 48px), 1100px"
-heroImageCredit: "Image supplied in the optimization brief"
+heroImageCredit: "Image supplied in optimization brief"
 heroCtaLabel: "Explore the experience"
-heroCtaHref: "#the-experience"
+heroCtaHref: "#story"
 featured: false
 visitVerdict: "Worth it once for the view. Ride for the river crossing and skyline, not for a long sightseeing experience."
 verificationStatus: updated

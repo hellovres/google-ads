@@ -1,16 +1,15 @@
 ---
-title: "Three Gorges Museum in Chongqing: A Practical Visitor Guide"
-description: "How to visit the Three Gorges Museum in Chongqing, with verified hours, free-admission rules, ID and security advice, a realistic 2–3 hour route, transport and nearby pairings."
+title: "Why Visit the Three Gorges Museum in Chongqing?"
+description: "A focused guide to the Three Gorges Museum: the exhibitions that explain Chongqing, a 90-minute highlights route, opening details and nearby city sights."
 category: "attractions"
 pubDate: 2026-12-06
-updatedDate: 2026-12-06
+updatedDate: 2026-12-09
 readingTime: 9
-heroImage: "/images/attractions/heroes/three-gorges-museum-960.webp"
-heroAlt: "Entrance to the Chongqing China Three Gorges Museum beside People's Square"
-heroImageSrcSet: "/images/attractions/heroes/three-gorges-museum-480.webp 480w, /images/attractions/heroes/three-gorges-museum-960.webp 960w"
+heroImage: "/images/attractions/editorial/museum/exterior-full.webp"
+heroAlt: "The entrance of the Chongqing China Three Gorges Museum"
+heroImageSrcSet: "/images/attractions/editorial/museum/exterior-480.webp 480w, /images/attractions/editorial/museum/exterior-full.webp 800w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: iChongqing"
-heroImageCreditUrl: "https://www.ichongqing.info/attraction/chongqing-china-three-gorges-museum/"
+heroImageCredit: "Image supplied in optimization brief"
 featured: false
 verificationStatus: verified
 verificationNote: "Opening hours, closure days, free admission, the 2025 reservation change, visitor rules, address and transport were checked against the museum's official website on 2026-12-06. Temporary exhibitions and branch-museum arrangements are not covered by this verification."

@@ -1,0 +1,25 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  page: AttractionEditorialPage;
+}
+
+const { page } = Astro.props;
+const links = [
+  { label: 'Overview', href: '#story' },
+  { label: page.template === 'culture' ? 'Highlights' : 'What you will see', href: '#highlights' },
+  ...(page.template === 'overview'
+    ? [{ label: 'Experiences', href: '#experiences' }]
+    : [
+        { label: 'Plan', href: '#practical' },
+        { label: 'Nearby', href: '#nearby' },
+      ]),
+];
+---
+
+<nav class="ae-local-nav" aria-label="On this page">
+  <div class="wrap">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </div>
+</nav>

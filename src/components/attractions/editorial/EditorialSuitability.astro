@@ -1,0 +1,34 @@
+---
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Props {
+  suitability: AttractionEditorialPage['suitability'];
+}
+
+const { suitability } = Astro.props;
+---
+
+{
+  suitability.items.length > 0 && (
+    <section class="ae-section ae-fit" aria-labelledby="fit-title">
+      <div class="wrap">
+        <header class="ae-section-head">
+          <div>
+            <span class="ae-kicker">Is this place right for you?</span>
+            <h2 id="fit-title">{suitability.title}</h2>
+          </div>
+          <p>{suitability.intro}</p>
+        </header>
+        <div class="ae-fit__grid">
+          {suitability.items.map((item) => (
+            <article class:list={[`is-${item.tone}`]}>
+              <span>{item.label}</span>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

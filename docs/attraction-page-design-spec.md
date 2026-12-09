@@ -1,6 +1,6 @@
 # 景点详情页设计规范
 
-版本：1.1
+版本：1.2
 
 ## 1. 目的
 
@@ -338,33 +338,104 @@ imageAlt
 - FAQ 展开率和页面退出位置。
 - 桌面端与移动端的核心入口点击差异。
 
-## 12. 当前实现映射
+## 12. 三种详情页模板
 
-当前景点详情页使用以下实现：
+详情页保持统一组件、排版和可用性标准，但根据景点体验选择不同叙事模板。
 
-- `src/components/attraction/AttractionHero.astro`
-- `src/components/attraction/AttractionExperience.astro`
-- `src/components/attraction/AttractionQuickInfo.astro`
-- `src/components/attraction/AttractionPlanYourVisit.astro`
-- `src/components/attraction/AttractionBestExperience.astro`
-- `src/components/attraction/AttractionNearby.astro`
-- `src/components/attraction/AttractionFaq.astro`
-- `src/data/attraction-pages.ts`
+### Template A：Landmark & Photography
 
-页面顺序固定为：
+适用：李子坝、长江索道、魁星楼。
+
+内容顺序：
 
 ```text
 Hero
-→ Experience
 → Quick Info
+→ Story / How It Works
+→ Viewpoint Gallery
+→ Experience Timeline
+→ Photography Guide
 → Plan Your Visit
-→ Best Experience
 → Explore Nearby
+→ Is This Place Right for You?
 → FAQ
-→ Full field guide
-→ Location and verification sources
-→ Related guides
+→ Full Field Guide
+→ Sources
 ```
 
-真实景点图片与来源记录在 `public/images/attractions/CREDITS.md`。图片可以跨页面
-复用，但 alt 文本、裁切位置和说明必须根据当前页面语境重新检查。
+重点：真实大图、最佳视角、拍摄位置、时间与空间体验。
+
+### Template B：Walking & Neighborhood
+
+适用：十八梯、磁器口与龙门浩。
+
+内容顺序：
+
+```text
+Hero
+→ Quick Info
+→ Story
+→ Area Comparison
+→ Street and Lane Gallery
+→ Walking Route
+→ Photography Guide
+→ Plan Your Visit
+→ Explore Nearby
+→ Is This Place Right for You?
+→ FAQ
+→ Full Field Guide
+→ Sources
+```
+
+重点：区域差异、步行方向、坡度、台阶、街巷细节和餐饮场景。
+
+### Template C：Culture & City Views
+
+适用：鹅岭公园、南山、南滨路、三峡博物馆。
+
+内容顺序：
+
+```text
+Hero
+→ Quick Info
+→ Why Visit / Choose Your View
+→ Discovery or Viewpoint Gallery
+→ Visit Plans
+→ Optional Experience Timeline
+→ Photography Guide
+→ Plan Your Visit
+→ Explore Nearby
+→ Is This Place Right for You?
+→ FAQ
+→ Full Field Guide
+→ Sources
+```
+
+重点：文化主题、景观比较、天气和时间选择，以及 90 分钟、2–3 小时和组合路线。
+
+### Overview：体验索引页
+
+`15 Experiences That Make Chongqing Different` 使用独立总览模板，按体验类别
+组织卡片，每张卡片只包含图片、短描述、建议时间和完整指南入口。
+
+## 13. 当前实现映射
+
+洪崖洞继续使用独立夜景专题实现：
+
+- `src/components/attractions/hongyadong/HongyadongDetail.astro`
+- `src/data/hongyadong.ts`
+- `src/styles/attractions-detail.css`
+
+其余详情页通过统一入口分发到三种模板：
+
+- `src/components/attractions/editorial/AttractionEditorialPage.astro`
+- `src/components/attractions/editorial/LandmarkEditorial.astro`
+- `src/components/attractions/editorial/WalkingEditorial.astro`
+- `src/components/attractions/editorial/CultureEditorial.astro`
+- `src/components/attractions/editorial/ExperiencesOverview.astro`
+- `src/data/editorial-attractions.ts`
+- `src/styles/attraction-editorial.css`
+
+本次改版严格使用优化文档提供的图片。响应式文件与来源记录位于
+`public/images/attractions/editorial/CREDITS.md`。页面不得用生成图、无关城市
+照片或旧版正文图片替代这些指定素材。

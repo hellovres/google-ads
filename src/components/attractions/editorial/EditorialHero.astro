@@ -1,0 +1,69 @@
+---
+import Breadcrumbs from '../../Breadcrumbs.astro';
+import type { ArticleEntry } from '../../../lib/articles';
+import type { Category } from '../../../lib/categories';
+import type { AttractionEditorialPage } from '../../../data/editorial-attractions';
+
+interface Verification {
+  className: string;
+  title: string;
+  label: string;
+}
+
+interface Props {
+  article: ArticleEntry;
+  category: Category;
+  page: AttractionEditorialPage;
+  verification: Verification;
+}
+
+const { article, category, page, verification } = Astro.props;
+---
+
+<header class:list={['ae-hero', `ae-hero--${page.template}`]}>
+  <div class="ae-hero__media">
+    <img
+      src={page.heroImage.src}
+      srcset={page.heroImage.srcset}
+      sizes="100vw"
+      alt={page.heroImage.alt}
+      width={page.heroImage.width}
+      height={page.heroImage.height}
+      style={`object-position:${page.heroImage.position || 'center'}`}
+      loading="eager"
+      decoding="async"
+      fetchpriority="high"
+    />
+  </div>
+  <div class="ae-hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap ae-hero__inner">
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: category.name, href: `/${category.slug}/` },
+        { label: page.title },
+      ]}
+    />
+
+    <div class="ae-hero__copy">
+      <span>{page.kicker}</span>
+      <h1>{page.title}</h1>
+      <p>{page.deck}</p>
+      <ul class="ae-hero__facts" aria-label="Experience summary">
+        {page.heroFacts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      <div class="ae-hero__meta">
+        <span class={`verification-badge ${verification.className}`} title={verification.title}>
+          {verification.label}
+        </span>
+        <span>{article.data.readingTime} min read</span>
+        <span class="ae-hero__credit">Image supplied in optimization brief</span>
+      </div>
+      <div class="ae-hero__actions">
+        <a class="btn is-cream" href="#story">Explore the experience</a>
+        <a class="ae-hero__secondary" href="#practical">Plan your visit</a>
+      </div>
+    </div>
+  </div>
+</header>
