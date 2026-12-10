@@ -1,0 +1,48 @@
+---
+interface StyleCard {
+  href: string;
+  tag: string;
+  title: string;
+  description: string;
+  image: {
+    src: string;
+    srcset: string;
+    alt: string;
+  };
+}
+
+interface Props {
+  items: StyleCard[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="travel-style" class="guides-section guides-styles" aria-labelledby="styles-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">06 / Travel style</span>
+        <h2 id="styles-title">Find a Chongqing trip that fits you.</h2>
+      </div>
+      <p>Terrain, weather and group needs can change the right route more than the list of attractions.</p>
+    </div>
+
+    <div class="travel-style-grid">
+      {items.map((item) => (
+        <a href={item.href}>
+          <picture>
+            <source type="image/webp" srcset={item.image.srcset} sizes="(max-width: 760px) 100vw, 50vw" />
+            <img src={item.image.src} alt={item.image.alt} width="960" height="640" loading="lazy" decoding="async" />
+          </picture>
+          <div>
+            <span>{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <strong>Read the guide <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

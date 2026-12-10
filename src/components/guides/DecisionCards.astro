@@ -1,0 +1,49 @@
+---
+interface DecisionItem {
+  href: string;
+  tag: string;
+  question: string;
+  answer: string;
+  image: {
+    src: string;
+    srcset: string;
+    alt: string;
+  };
+}
+
+interface Props {
+  items: DecisionItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="decide" class="guides-section guides-decide" aria-labelledby="decide-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">02 / Decide</span>
+        <h2 id="decide-title">Is Chongqing the right trip for you?</h2>
+      </div>
+      <p>Answer the four biggest planning questions before you build a detailed route.</p>
+    </div>
+
+    <div class="decision-guide-grid">
+      {items.map((item, index) => (
+        <a class:list={['decision-guide-card', index === 0 && 'is-featured']} href={item.href}>
+          <picture>
+            <source type="image/webp" srcset={item.image.srcset} sizes={index === 0 ? '(max-width: 760px) 100vw, 50vw' : '(max-width: 760px) 100vw, 25vw'} />
+            <img src={item.image.src} alt={item.image.alt} width="960" height="640" loading="lazy" decoding="async" />
+          </picture>
+          <div aria-hidden="true"></div>
+          <span>
+            <small>{item.tag}</small>
+            <strong>{item.question}</strong>
+            <p>{item.answer}</p>
+            <em>Read the decision guide <span aria-hidden="true">→</span></em>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

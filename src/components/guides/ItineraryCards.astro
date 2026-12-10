@@ -1,0 +1,59 @@
+---
+interface RouteCard {
+  href: string;
+  days: string;
+  fit: string;
+  title: string;
+  description: string;
+  notes: string[];
+  image: {
+    src: string;
+    srcset: string;
+    alt: string;
+  };
+}
+
+interface Props {
+  items: RouteCard[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="itineraries" class="guides-section guides-routes" aria-labelledby="routes-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">07 / Itineraries</span>
+        <h2 id="routes-title">How many days do you have in Chongqing?</h2>
+      </div>
+      <p>Choose a route by available time, then open the Places map when you need to connect the stops.</p>
+    </div>
+
+    <div class="itinerary-guide-grid">
+      {items.map((item) => (
+        <a href={item.href}>
+          <picture>
+            <source type="image/webp" srcset={item.image.srcset} sizes="(max-width: 760px) 100vw, 50vw" />
+            <img src={item.image.src} alt={item.image.alt} width="960" height="640" loading="lazy" decoding="async" />
+          </picture>
+          <div>
+            <span>{item.days} · {item.fit}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul>
+              {item.notes.map((note) => <li>{note}</li>)}
+            </ul>
+            <strong>Explore the {item.days.split(' ')[0]}-day route <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <a class="guides-map-link" href="/places/">
+      <span>Need to connect route stops?</span>
+      <strong>Open the Places map</strong>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

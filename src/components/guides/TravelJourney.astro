@@ -1,0 +1,41 @@
+---
+import { travelJourneyStages } from '../../data/guides';
+---
+
+<section class="guides-section guides-journey" aria-labelledby="journey-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">Your Chongqing journey</span>
+        <h2 id="journey-title">From your first question to your journey home.</h2>
+      </div>
+      <p>Follow the planning sequence, or jump directly to the decision you need to make now.</p>
+    </div>
+
+    <ol class="journey-track">
+      {travelJourneyStages.map((stage) => (
+        <li>
+          <a href={stage.href}>
+            <span>{stage.number}</span>
+            <small>{stage.label}</small>
+            <strong>{stage.title}</strong>
+            <p>{stage.description}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <div class="journey-shortcuts">
+      <a href="/first-visit/">
+        <span>Prefer the visual version?</span>
+        <strong>Open the first-visit field guide</strong>
+        <small>Four decisions, a checklist and two routes <span aria-hidden="true">→</span></small>
+      </a>
+      <a href="/guides/first-time-chongqing-guide/">
+        <span>Want the full overview?</span>
+        <strong>Read the complete first-time guide</strong>
+        <small>One long-form plan from arrival to departure <span aria-hidden="true">→</span></small>
+      </a>
+    </div>
+  </div>
+</section>

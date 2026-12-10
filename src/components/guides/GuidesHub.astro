@@ -1,0 +1,64 @@
+---
+import GuidesHero from './GuidesHero.astro';
+import TravelJourney from './TravelJourney.astro';
+import DecisionCards from './DecisionCards.astro';
+import UnderstandChongqing from './UnderstandChongqing.astro';
+import StayAndArrive from './StayAndArrive.astro';
+import FoodGuides from './FoodGuides.astro';
+import TravelStyles from './TravelStyles.astro';
+import ItineraryCards from './ItineraryCards.astro';
+import PreparationChecklist from './PreparationChecklist.astro';
+import TravelTools from './TravelTools.astro';
+import {
+  decisionCards,
+  foodCards,
+  guidesQuickQuestions,
+  preparationItems,
+  routeCards,
+  stayCards,
+  staySecondaryLinks,
+  travelStyleCards,
+  understandCases,
+  understandTopics,
+} from '../../data/guides';
+import { articlePath, type ArticleEntry } from '../../lib/articles';
+import '../../styles/guides.css';
+
+interface Props {
+  articles: ArticleEntry[];
+}
+
+const { articles } = Astro.props;
+const articleById = new Map(articles.map((article) => [article.id, article]));
+
+const resolveArticleItems = <T extends { articleId?: string; href?: string }>(items: T[]) =>
+  items.flatMap((item) => {
+    const article = item.articleId ? articleById.get(item.articleId) : undefined;
+    const href = item.href ?? (article ? articlePath(article) : '');
+    return href ? [{ ...item, href }] : [];
+  });
+
+const quickQuestions = resolveArticleItems(guidesQuickQuestions);
+const decisions = resolveArticleItems(decisionCards);
+const topics = resolveArticleItems(understandTopics);
+const cases = resolveArticleItems(understandCases);
+const stay = resolveArticleItems(stayCards);
+const stayLinks = resolveArticleItems(staySecondaryLinks);
+const food = resolveArticleItems(foodCards);
+const styles = resolveArticleItems(travelStyleCards);
+const preparation = resolveArticleItems(preparationItems);
+const routes = resolveArticleItems(routeCards);
+---
+
+<article class="guides-hub">
+  <GuidesHero guideCount={articles.length} questions={quickQuestions} />
+  <TravelJourney />
+  <DecisionCards items={decisions} />
+  <UnderstandChongqing topics={topics} cases={cases} />
+  <StayAndArrive cards={stay} links={stayLinks} />
+  <FoodGuides items={food} />
+  <TravelStyles items={styles} />
+  <ItineraryCards items={routes} />
+  <PreparationChecklist items={preparation} />
+  <TravelTools />
+</article>

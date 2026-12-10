@@ -1,0 +1,29 @@
+---
+import GuidesIcon from './GuidesIcon.astro';
+import { travelTools } from '../../data/guides';
+---
+
+<section class="guides-section guides-tools" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">09 / Travel tools</span>
+        <h2 id="tools-title">Tools for a smoother trip.</h2>
+      </div>
+      <p>Use the checklist, route planner, map and phrasebook together while planning and on the ground.</p>
+    </div>
+
+    <div class="guide-tool-grid">
+      {travelTools.map((tool, index) => (
+        <a href={tool.href}>
+          <span>{String(index + 1).padStart(2, '0')}</span>
+          <GuidesIcon name={tool.icon} />
+          <small>{tool.label}</small>
+          <h3>{tool.title}</h3>
+          <p>{tool.description}</p>
+          <strong>Open tool <span aria-hidden="true">→</span></strong>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

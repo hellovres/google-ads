@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import GuidesHub from '../../components/guides/GuidesHub.astro';
+import { articlePath, getAllArticles } from '../../lib/articles';
+import { site } from '../../lib/site';
+
+const articles = await getAllArticles();
+const canonical = new URL('/guides/', site.url).toString();
+const title = 'Chongqing Travel Planning Guides: First Visit, Stay, Food and Routes';
+const description =
+  'Plan a first trip to Chongqing with decision-first guides to trip length, weather, neighborhoods, hotels, food, transport, travel styles and 1, 2, 3 or 5-day routes.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+  mainEntity: {
+    '@type': 'ItemList',
+    name: 'Chongqing travel planning guides',
+    numberOfItems: articles.length,
+    itemListElement: articles.map((article, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: article.data.title,
+      url: new URL(articlePath(article), site.url).toString(),
+    })),
+  },
+};
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+    { '@type': 'ListItem', position: 2, name: 'Travel Planning Guides', item: canonical },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/places/featured/hongyadong-full.webp"
+  jsonLd={[jsonLd, breadcrumbJsonLd]}
+>
+  <GuidesHub articles={articles} />
+</BaseLayout>

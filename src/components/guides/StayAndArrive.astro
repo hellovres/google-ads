@@ -1,0 +1,61 @@
+---
+interface StayCard {
+  href: string;
+  tag: string;
+  title: string;
+  description: string;
+  cta: string;
+  image: {
+    src: string;
+    srcset: string;
+    alt: string;
+  };
+}
+
+interface LinkItem {
+  href: string;
+  label: string;
+}
+
+interface Props {
+  cards: StayCard[];
+  links: LinkItem[];
+}
+
+const { cards, links } = Astro.props;
+---
+
+<section id="stay-arrive" class="guides-section guides-stay" aria-labelledby="stay-title">
+  <div class="wrap">
+    <div class="guides-section__head">
+      <div>
+        <span class="guides-kicker">04 / Before you book &amp; when you arrive</span>
+        <h2 id="stay-title">Choose a base and make the first day easier.</h2>
+      </div>
+      <p>Book the neighborhood before the hotel. Plan arrival before the first attraction.</p>
+    </div>
+
+    <div class="stay-card-grid">
+      {cards.map((card, index) => (
+        <a class:list={['stay-card', index === 1 && 'is-reverse']} href={card.href}>
+          <picture>
+            <source type="image/webp" srcset={card.image.srcset} sizes="(max-width: 760px) 100vw, 50vw" />
+            <img src={card.image.src} alt={card.image.alt} width="960" height="640" loading="lazy" decoding="async" />
+          </picture>
+          <div>
+            <small>{card.tag}</small>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            <strong>{card.cta} <span aria-hidden="true">→</span></strong>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <nav class="stay-secondary-links" aria-label="More arrival and budgeting guides">
+      {links.map((link) => (
+        <a href={link.href}>{link.label} <span aria-hidden="true">→</span></a>
+      ))}
+    </nav>
+  </div>
+</section>

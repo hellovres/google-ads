@@ -1,0 +1,66 @@
+---
+interface LinkItem {
+  href: string;
+  label: string;
+  description?: string;
+}
+
+interface Props {
+  topics: LinkItem[];
+  cases: LinkItem[];
+}
+
+const { topics, cases } = Astro.props;
+---
+
+<section id="understand" class="guides-section guides-understand" aria-labelledby="understand-title">
+  <div class="wrap guides-understand__grid">
+    <picture class="guides-understand__media">
+      <source
+        type="image/webp"
+        srcset="/images/places/routes/vertical-city-480.webp 480w, /images/places/routes/vertical-city-960.webp 960w, /images/places/routes/vertical-city-full.webp 1440w"
+        sizes="(max-width: 900px) 100vw, 54vw"
+      />
+      <img
+        src="/images/places/routes/vertical-city-960.webp"
+        alt="Liziba monorail passing through an apartment building in the Chongqing hills"
+        width="1440"
+        height="960"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+
+    <div class="guides-understand__copy">
+      <span class="guides-kicker">03 / Understand</span>
+      <h2 id="understand-title">Understand Chongqing before you explore.</h2>
+      <p>
+        Distance is not the same as walking effort. The city stacks roads, entrances and metro exits on
+        different levels, so route order matters as much as the places on your list.
+      </p>
+
+      <div class="understand-topic-list">
+        {topics.map((topic, index) => (
+          <a href={topic.href}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <strong>{topic.label}</strong>
+              {topic.description && <small>{topic.description}</small>}
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="understand-cases">
+        <span>See it in two real places</span>
+        {cases.map((item) => (
+          <a href={item.href}>
+            <strong>{item.label}</strong>
+            {item.description && <small>{item.description}</small>}
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

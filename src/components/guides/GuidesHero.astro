@@ -1,0 +1,65 @@
+---
+interface QuestionLink {
+  question: string;
+  href: string;
+}
+
+interface Props {
+  guideCount: number;
+  questions: QuestionLink[];
+}
+
+const { guideCount, questions } = Astro.props;
+---
+
+<header class="guides-hero">
+  <picture class="guides-hero__media">
+    <source
+      type="image/webp"
+      srcset="/images/places/featured/hongyadong-480.webp 480w, /images/places/featured/hongyadong-960.webp 960w, /images/places/featured/hongyadong-full.webp 1440w"
+      sizes="100vw"
+    />
+    <img
+      src="/images/places/featured/hongyadong-960.webp"
+      alt="Hongyadong's illuminated rooftops above the Jialing River in Chongqing"
+      width="1440"
+      height="960"
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+    />
+  </picture>
+  <div class="guides-hero__shade" aria-hidden="true"></div>
+
+  <div class="wrap guides-hero__inner">
+    <div class="guides-hero__copy">
+      <span class="eyebrow">First-time visitors</span>
+      <h1 class="display">Plan Your First Trip to Chongqing</h1>
+      <p class="guides-hero__tagline">A city like nowhere else. A trip made easier.</p>
+      <p class="guides-hero__deck">
+        Start with the decisions that matter. Find where to stay, what to see, what to eat and how to move around.
+      </p>
+    </div>
+
+    <nav class="guides-quick-questions" aria-label="Common first-trip questions">
+      <span>What do you need help with?</span>
+      <div>
+        {questions.map((item, index) => (
+          <a href={item.href}>
+            <small>{String(index + 1).padStart(2, '0')}</small>
+            <strong>{item.question}</strong>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <div class="guides-hero__meta">
+      <span>{guideCount} connected field guides</span>
+      <span>Decision-first planning</span>
+      <span>English</span>
+    </div>
+  </div>
+
+  <span class="guides-hero__credit">Photo: Trip.com Chongqing editorial source</span>
+</header>

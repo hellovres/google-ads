@@ -9,7 +9,9 @@ import { categories, categoryOrder, type CategorySlug } from '../../lib/categori
 import { formatDate, site } from '../../lib/site';
 
 export function getStaticPaths() {
-  return categoryOrder.map((category) => ({ params: { category } }));
+  return categoryOrder
+    .filter((category) => category !== 'guides')
+    .map((category) => ({ params: { category } }));
 }
 
 const category = categories[Astro.params.category as CategorySlug];

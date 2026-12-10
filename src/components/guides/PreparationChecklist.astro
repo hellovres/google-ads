@@ -1,0 +1,42 @@
+---
+import GuidesIcon from './GuidesIcon.astro';
+
+interface PrepItem {
+  href: string;
+  icon: string;
+  label: string;
+  description: string;
+}
+
+interface Props {
+  items: PrepItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="prepare" class="guides-section guides-prepare" aria-labelledby="prepare-title">
+  <div class="wrap guides-prepare__grid">
+    <header>
+      <span class="guides-kicker">08 / Before you fly &amp; before you leave</span>
+      <h2 id="prepare-title">Your travel preparation checklist.</h2>
+      <p>Use these as entry points, not as a promise that every step is already complete.</p>
+    </header>
+
+    <ol class="prep-link-list">
+      {items.map((item, index) => (
+        <li>
+          <a href={item.href}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <GuidesIcon name={item.icon} />
+            <div>
+              <strong>{item.label}</strong>
+              <small>{item.description}</small>
+            </div>
+            <span aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
