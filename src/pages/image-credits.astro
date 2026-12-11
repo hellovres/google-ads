@@ -1,0 +1,261 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import creditData from '../data/food-image-credits.json';
+
+const credits = creditData as typeof creditData;
+const usageOrder = ['hero', 'culture', 'category', 'dish', 'occasion', 'need'];
+const groups = usageOrder
+  .map((usage) => ({
+    usage,
+    title: {
+      hero: 'Hero images',
+      culture: 'Food culture',
+      category: 'Food categories',
+      dish: 'Dish finder',
+      occasion: 'Meal occasions',
+      need: 'Traveler needs',
+    }[usage],
+    items: credits.filter((credit) => credit.usage === usage),
+  }))
+  .filter((group) => group.items.length);
+
+const title = 'Image Credits';
+const description =
+  'Source, creator and license records for the photographs used in the Chongqing Field Guide food pages.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="image-credits-page">
+    <header class="wrap image-credits-header">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Image credits' }]} />
+      <span class="eyebrow">Attribution and licensing</span>
+      <h1 class="display">Image credits</h1>
+      <p>
+        Each third-party photograph used on the Food guide is recorded here with its source, creator and
+        license. Follow the source link for the complete file description and current license terms.
+      </p>
+    </header>
+
+    <div class="wrap image-credits-groups">
+      {groups.map((group) => (
+        <section class="image-credit-group" aria-labelledby={`credits-${group.usage}`}>
+          <div class="image-credit-group__head">
+            <span>{String(groups.indexOf(group) + 1).padStart(2, '0')}</span>
+            <h2 id={`credits-${group.usage}`}>{group.title}</h2>
+            <small>{group.items.length} records</small>
+          </div>
+          <div class="image-credit-list">
+            {group.items.map((credit) => (
+              <article class="image-credit-row">
+                <img
+                  src={`${credit.fileBase}-480.webp`}
+                  alt={credit.alt}
+                  width="480"
+                  height="300"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div>
+                  <h3>{credit.title}</h3>
+                  <p>{credit.alt}</p>
+                  <dl>
+                    <div><dt>Creator</dt><dd>{credit.creator}</dd></div>
+                    <div>
+                      <dt>License</dt>
+                      <dd>
+                        {credit.licenseUrl ? (
+                          <a href={credit.licenseUrl} rel="license noopener noreferrer" target="_blank">{credit.licenseName}</a>
+                        ) : credit.licenseName}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt>Source</dt>
+                      <dd><a href={credit.sourceUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons record</a></dd>
+                    </div>
+                  </dl>
+                  {'componentIds' in credit && credit.componentIds && (
+                    <small>
+                      Composite components: {credit.componentIds
+                        .map((id) => credits.find((entry) => entry.id === id)?.title ?? id)
+                        .join('; ')}
+                    </small>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .image-credits-page {
+    padding-bottom: 90px;
+  }
+
+  .image-credits-header {
+    padding-block: 64px 50px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .image-credits-header .breadcrumbs {
+    margin-bottom: 28px;
+  }
+
+  .image-credits-header h1 {
+    margin: 18px 0 20px;
+    font-size: clamp(3.6rem, 8vw, 6.6rem);
+  }
+
+  .image-credits-header > p {
+    max-width: 760px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .image-credits-groups {
+    display: grid;
+    gap: 70px;
+    padding-top: 58px;
+  }
+
+  .image-credit-group__head {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: baseline;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .image-credit-group__head > span {
+    color: var(--terra);
+    font-family: var(--serif);
+  }
+
+  .image-credit-group__head h2 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  .image-credit-group__head small {
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .image-credit-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .image-credit-row {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 18px;
+    padding: 20px 20px 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .image-credit-row:nth-child(odd) {
+    padding-right: 28px;
+    border-right: 1px solid var(--line);
+  }
+
+  .image-credit-row:nth-child(even) {
+    padding-left: 28px;
+  }
+
+  .image-credit-row > img {
+    width: 100%;
+    height: 108px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .image-credit-row h3 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .image-credit-row > div > p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .image-credit-row dl {
+    display: grid;
+    gap: 3px;
+    margin: 10px 0 0;
+  }
+
+  .image-credit-row dl > div {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 8px;
+    font-size: 0.66rem;
+    line-height: 1.35;
+  }
+
+  .image-credit-row dt {
+    color: var(--muted);
+  }
+
+  .image-credit-row dd {
+    margin: 0;
+  }
+
+  .image-credit-row dd a {
+    color: var(--terra-dark);
+    font-weight: 600;
+  }
+
+  .image-credit-row > div > small {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 0.62rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 900px) {
+    .image-credit-list {
+      grid-template-columns: 1fr;
+    }
+
+    .image-credit-row:nth-child(odd),
+    .image-credit-row:nth-child(even) {
+      padding: 18px 0;
+      border-right: 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .image-credit-row {
+      grid-template-columns: 105px minmax(0, 1fr);
+      gap: 13px;
+    }
+
+    .image-credit-row > img {
+      height: 90px;
+    }
+
+    .image-credit-group__head {
+      grid-template-columns: 32px minmax(0, 1fr);
+    }
+
+    .image-credit-group__head small {
+      grid-column: 2;
+    }
+  }
+</style>

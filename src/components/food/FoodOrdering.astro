@@ -1,0 +1,58 @@
+---
+const orderingGuides = [
+  {
+    number: '01',
+    title: 'Understand spice levels',
+    chinese: '微辣 / 少辣 / 不要辣',
+    description: 'What mild, less spicy and no chili can mean before a restaurant starts cooking.',
+    href: '/food/hotpot-spice-levels/',
+  },
+  {
+    number: '02',
+    title: 'Useful Chinese food phrases',
+    chinese: '有英文菜单吗？',
+    description: 'Short expressions for menus, portions, ingredients and the bill.',
+    href: '/practical/sichuanese-phrases/',
+  },
+  {
+    number: '03',
+    title: 'How to order hotpot',
+    chinese: '鸳鸯锅',
+    description: 'Choose a broth, balance the table and know what arrives first.',
+    href: '/food/chongqing-hotpot-ordering/',
+  },
+  {
+    number: '04',
+    title: 'Explain food allergies',
+    chinese: '我对花生过敏',
+    description: 'Ask about ingredients, sauces and cross-contact without relying on a phrase alone.',
+    href: '/food/food-allergies-chongqing/',
+  },
+];
+---
+
+<section id="food-ordering" class="food-section food-section--rule food-ordering">
+  <div class="wrap food-ordering__layout">
+    <div class="food-ordering__intro">
+      <span class="eyebrow food-kicker">07 / Order</span>
+      <h2>Make ordering easier.</h2>
+      <p>
+        Take the detail with you when you need it. These four practical doors cover heat, phrases,
+        hotpot and allergies without filling the Food homepage with long tutorials.
+      </p>
+      <a class="text-link" href="/food/#food-finder">Return to the food finder <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="food-ordering__grid">
+      {orderingGuides.map((guide) => (
+        <a href={guide.href}>
+          <span>{guide.number}</span>
+          <div>
+            <h3>{guide.title}</h3>
+            <strong>{guide.chinese}</strong>
+            <p>{guide.description}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

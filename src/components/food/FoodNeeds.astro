@@ -1,0 +1,82 @@
+---
+const needs = [
+  {
+    title: "I don't eat spicy food",
+    description: 'Start with clear broth, steamed dishes and sauces served on the side.',
+    href: '/food/mild-food-in-chongqing/',
+    label: 'Mild food',
+    image: '/images/food/need/mild-douhua-960.webp',
+    alt: 'Soft douhua tofu with peanuts',
+  },
+  {
+    title: "I'm a vegetarian",
+    description: 'Check broth, lard, shared woks and whether vegetables carry meat sauce.',
+    href: '/food/vegetarian-chongqing/',
+    label: 'Vegetarian',
+    image: '/images/food/need/vegetarian-choice-960.webp',
+    alt: 'Spinach and tofu stir-fried together',
+  },
+  {
+    title: "I'm traveling with kids",
+    description: 'Choose familiar textures, split meals, early dinners and a reliable mild option.',
+    href: '/guides/chongqing-with-kids/',
+    label: 'Family meals',
+    image: '/images/food/need/family-buns-960.webp',
+    alt: 'Soft steamed buns with a savory filling',
+  },
+  {
+    title: 'I love spicy food',
+    description: 'Go beyond the first hotpot and explore mala, dried chilies and grilled dishes.',
+    href: '/food/mala-flavors/',
+    label: 'Spicy route',
+    image: '/images/food/culture/mala-culture-960.webp',
+    alt: 'A plate of spicy Sichuan-style chicken with dried chilies',
+  },
+  {
+    title: "I'm traveling alone",
+    description: 'Build a meal from noodles, small plates, street snacks and split-pot hotpot.',
+    href: '/food/#food-finder',
+    label: 'Solo dining',
+    image: '/images/food/need/quick-noodles-960.webp',
+    alt: 'A quick bowl of noodle soup with a fried egg',
+  },
+  {
+    title: 'I have food allergies',
+    description: 'Prepare the question, identify cross-contact risk and keep an emergency plan.',
+    href: '/food/food-allergies-chongqing/',
+    label: 'Allergy guide',
+    image: '/images/food/dish/tangyuan-960.webp',
+    alt: 'A bowl of tangyuan with possible sesame or peanut filling',
+  },
+];
+---
+
+<section id="food-needs" class="food-section food-needs">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">05 / Eat your way</span>
+        <h2>Your food, your comfort.</h2>
+      </div>
+      <p>
+        Start with the way you actually eat. Each door leads to a focused guide, so the details you need
+        do not crowd the first look at the food.
+      </p>
+    </div>
+
+    <div class="food-needs-grid">
+      {needs.map((need, index) => (
+        <a class="food-need-card" href={need.href}>
+          <img src={need.image} alt={need.alt} width="960" height="600" loading="lazy" decoding="async" />
+          <span class="food-need-card__label">{need.label}</span>
+          <div>
+            <span class="food-need-card__number">{String(index + 1).padStart(2, '0')}</span>
+            <h3>{need.title}</h3>
+            <p>{need.description}</p>
+            <span>Open this guide <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

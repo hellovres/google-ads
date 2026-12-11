@@ -1,0 +1,217 @@
+---
+import { foods } from '../../data/foods';
+---
+
+<section id="food-finder" class="food-section food-finder-section">
+  <div class="wrap">
+    <div class="food-section-head food-section-head--dark">
+      <div>
+        <span class="eyebrow food-kicker">03 / Choose</span>
+        <h2>Find food that fits you.</h2>
+      </div>
+      <p>
+        Choose what sounds manageable. The guide will narrow the list using flavor, dining style and
+        dietary needs. Ingredient details still need a final check with the restaurant.
+      </p>
+    </div>
+
+    <div class="food-finder" data-food-finder>
+      <form class="food-finder__controls" aria-label="Filter Chongqing foods">
+        <div class="food-finder__control-grid">
+          <label>
+            <span>Spice level</span>
+            <select data-finder-filter="spice">
+              <option value="">Any spice level</option>
+              <option value="none">No spice</option>
+              <option value="mild">Mild</option>
+              <option value="medium">Medium</option>
+              <option value="hot">Spicy</option>
+            </select>
+          </label>
+          <label>
+            <span>Taste</span>
+            <select data-finder-filter="taste">
+              <option value="">Any taste</option>
+              <option value="savory">Savory</option>
+              <option value="sour">Sour</option>
+              <option value="sweet">Sweet</option>
+              <option value="fresh">Fresh</option>
+              <option value="rich">Rich</option>
+            </select>
+          </label>
+          <label>
+            <span>Dietary need</span>
+            <select data-finder-filter="dietary">
+              <option value="">Any dietary need</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="no-pork">No pork</option>
+              <option value="no-beef">No beef</option>
+              <option value="no-seafood">No seafood</option>
+            </select>
+          </label>
+          <label>
+            <span>Dining style</span>
+            <select data-finder-filter="style">
+              <option value="">Any dining style</option>
+              <option value="quick-meal">Quick meal</option>
+              <option value="shared-meal">Shared meal</option>
+              <option value="solo-dining">Solo dining</option>
+            </select>
+          </label>
+          <label>
+            <span>Travel group</span>
+            <select data-finder-filter="group">
+              <option value="">Any travel group</option>
+              <option value="solo">Solo</option>
+              <option value="couple">Couple</option>
+              <option value="family">Family</option>
+              <option value="friends">Friends</option>
+            </select>
+          </label>
+        </div>
+
+        <fieldset class="food-finder__allergens">
+          <legend>Allergy risk check</legend>
+          <p>Dishes with a confirmed selected allergen are removed. Possible and unchecked ingredients still require confirmation.</p>
+          <div>
+            <label><input type="checkbox" value="peanuts" data-finder-allergen /> Peanuts</label>
+            <label><input type="checkbox" value="seafood" data-finder-allergen /> Seafood</label>
+            <label><input type="checkbox" value="eggs" data-finder-allergen /> Eggs</label>
+            <label><input type="checkbox" value="soy" data-finder-allergen /> Soy</label>
+            <label><input type="checkbox" value="wheat" data-finder-allergen /> Wheat</label>
+          </div>
+        </fieldset>
+
+        <div class="food-finder__actions">
+          <p class="food-finder__count" aria-live="polite" data-finder-count>{foods.length} foods to explore</p>
+          <button class="text-button" type="reset" data-finder-reset>Clear filters</button>
+        </div>
+      </form>
+
+      <div class="food-finder__warning" role="note">
+        <strong>Food safety note</strong>
+        <span>
+          Recipes, broths, sauces and cross-contact vary. Confirm ingredients with the restaurant even
+          when a card says a dish can be adapted.
+        </span>
+      </div>
+
+      <div class="food-results" data-food-results>
+        {foods.map((food) => (
+          <article
+            class="food-result-card"
+            data-food-id={food.id}
+            data-spice={food.spiceLevel}
+            data-tastes={food.tastes.join(' ')}
+            data-dietary={food.dietaryTags.join(' ')}
+            data-styles={food.mealTypes.join(' ')}
+            data-groups={food.groupTags.join(' ')}
+            data-allergens={food.allergens.map((allergen) => `${allergen.name}:${allergen.status}`).join(' ')}
+          >
+            <div class="food-result-card__media">
+              <img src={food.image} alt={`${food.name} (${food.chineseName})`} width="960" height="600" loading="lazy" decoding="async" />
+              <span class="spice-badge" data-spice={food.spiceLevel}>{food.spiceLevel}</span>
+            </div>
+            <div class="food-result-card__body">
+              <span class="food-result-card__category">{food.category}</span>
+              <h3>{food.name}</h3>
+              <span class="food-result-card__cn">{food.chineseName}</span>
+              <p>{food.spiceNote}</p>
+              <div class="food-result-card__tags">
+                {food.tastes.map((taste) => <span>{taste}</span>)}
+                {food.mealTypes.map((style) => <span>{style.replaceAll('-', ' ')}</span>)}
+              </div>
+              <div class="food-result-card__phrase">
+                <span>{food.orderingPhrase.chinese}</span>
+                <small>{food.orderingPhrase.english}</small>
+              </div>
+              <p class="food-result-card__caution">{food.ingredientsNote}</p>
+              <a href={food.guideUrl}>Read the full guide <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="food-finder__empty" data-finder-empty hidden>
+        No exact match. Try fewer filters or clear the allergy check.
+      </p>
+      <button class="food-finder__show-all" type="button" data-finder-show-all>
+        Show all matching foods
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  const finder = document.querySelector<HTMLElement>('[data-food-finder]');
+  if (finder) {
+    const cards = Array.from(finder.querySelectorAll<HTMLElement>('[data-food-id]'));
+    const selects = Array.from(finder.querySelectorAll<HTMLSelectElement>('[data-finder-filter]'));
+    const allergens = Array.from(finder.querySelectorAll<HTMLInputElement>('[data-finder-allergen]'));
+    const count = finder.querySelector<HTMLElement>('[data-finder-count]');
+    const empty = finder.querySelector<HTMLElement>('[data-finder-empty]');
+    const showAll = finder.querySelector<HTMLButtonElement>('[data-finder-show-all]');
+    let expanded = false;
+    const collapsedLimit = 6;
+
+    const read = (card: HTMLElement, key: string) =>
+      new Set((card.dataset[key] ?? '').split(' ').filter(Boolean));
+
+    const update = () => {
+      const spice = finder.querySelector<HTMLSelectElement>('[data-finder-filter="spice"]')?.value ?? '';
+      const taste = finder.querySelector<HTMLSelectElement>('[data-finder-filter="taste"]')?.value ?? '';
+      const dietary = finder.querySelector<HTMLSelectElement>('[data-finder-filter="dietary"]')?.value ?? '';
+      const style = finder.querySelector<HTMLSelectElement>('[data-finder-filter="style"]')?.value ?? '';
+      const group = finder.querySelector<HTMLSelectElement>('[data-finder-filter="group"]')?.value ?? '';
+      const selectedAllergens = allergens.filter((input) => input.checked).map((input) => input.value);
+
+      const matches = cards.filter((card) => {
+        const allergenMap = new Map(
+          (card.dataset.allergens ?? '')
+            .split(' ')
+            .filter(Boolean)
+            .map((entry) => entry.split(':')),
+        );
+
+        return (
+          (!spice || card.dataset.spice === spice) &&
+          (!taste || read(card, 'tastes').has(taste)) &&
+          (!dietary || read(card, 'dietary').has(dietary)) &&
+          (!style || read(card, 'styles').has(style)) &&
+          (!group || read(card, 'groups').has(group)) &&
+          selectedAllergens.every((allergen) => allergenMap.get(allergen) !== 'confirmed')
+        );
+      });
+
+      cards.forEach((card) => { card.hidden = true; });
+      matches.slice(0, expanded ? matches.length : collapsedLimit).forEach((card) => { card.hidden = false; });
+
+      if (count) count.textContent = `${matches.length} ${matches.length === 1 ? 'food' : 'foods'} to explore`;
+      if (empty) empty.hidden = matches.length !== 0;
+      if (showAll) {
+        showAll.hidden = matches.length <= collapsedLimit;
+        showAll.textContent = expanded ? 'Show fewer foods' : `Show all ${matches.length} matching foods`;
+      }
+    };
+
+    selects.forEach((select) => select.addEventListener('change', () => {
+      expanded = false;
+      update();
+    }));
+    allergens.forEach((input) => input.addEventListener('change', () => {
+      expanded = false;
+      update();
+    }));
+    finder.querySelector('form')?.addEventListener('reset', () => {
+      window.requestAnimationFrame(() => {
+        expanded = false;
+        update();
+      });
+    });
+    showAll?.addEventListener('click', () => {
+      expanded = !expanded;
+      update();
+    });
+
+    update();
+  }
+</script>
