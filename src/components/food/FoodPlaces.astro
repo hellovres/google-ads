@@ -1,0 +1,80 @@
+---
+const areas = [
+  {
+    name: 'Jiefangbei',
+    chinese: '解放碑',
+    fit: 'Central base',
+    description: 'Convenient for a first stay, with the widest spread of restaurant styles and prices.',
+    href: '/places/',
+  },
+  {
+    name: 'Hongyadong',
+    chinese: '洪崖洞',
+    fit: 'Night views',
+    description: 'Use it as part of an evening walk, then eat one or two streets away from the crowd.',
+    href: '/attractions/hongyadong-night-crowds/',
+  },
+  {
+    name: 'Guanyinqiao',
+    chinese: '观音桥',
+    fit: 'Everyday food',
+    description: 'A practical area for casual restaurants, shopping-district snacks and local evening energy.',
+    href: '/places/',
+  },
+  {
+    name: 'Nanbin Road',
+    chinese: '南滨路',
+    fit: 'Riverside meal',
+    description: 'A dining area to pair with skyline views and a slower walk along the Yangtze.',
+    href: '/places/',
+  },
+  {
+    name: 'Ciqikou',
+    chinese: '磁器口',
+    fit: 'Old-town snacks',
+    description: 'Visit for the atmosphere and sample selectively. Ask about heat and ingredients at each stall.',
+    href: '/food/street-food-map/',
+  },
+];
+---
+
+<section id="food-places" class="food-section food-places">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">08 / Where to eat</span>
+        <h2>Find places to eat.</h2>
+      </div>
+      <p>
+        Start with areas and meal scenes. Restaurant names, prices and dietary suitability are only
+        added after a current, direct check.
+      </p>
+    </div>
+
+    <div class="food-places__layout">
+      <div class="food-places__note">
+        <span>Restaurant policy</span>
+        <h3>An area can guide the decision. A current check guides the order.</h3>
+        <p>
+          This first edition does not mark restaurants as vegetarian, allergy-safe or open unless that
+          information can be verified. Use the area cards to narrow where you walk, then confirm the
+          kitchen’s current ingredients and hours.
+        </p>
+        <a class="text-link" href="/places/">Open the Chongqing places guide <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="food-places__areas">
+        {areas.map((area, index) => (
+          <a href={area.href}>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div>
+              <small>{area.fit}</small>
+              <h3>{area.name} <em>{area.chinese}</em></h3>
+              <p>{area.description}</p>
+            </div>
+            <strong aria-hidden="true">↗</strong>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

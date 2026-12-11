@@ -1,0 +1,49 @@
+---
+import { foodGuides } from '../../data/food-guides';
+
+const groups = [...new Set(foodGuides.map((guide) => guide.group))];
+---
+
+<section id="food-guides" class="food-section food-section--rule food-guides">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">09 / Go deeper</span>
+        <h2>Food guides for the question in front of you.</h2>
+      </div>
+      <p>
+        Each article owns one decision. Start with a dish, a safety question, a meal time or the way to
+        order, then return here when the next question appears.
+      </p>
+    </div>
+
+    <div class="food-guides-grid">
+      {groups.map((group) => (
+        <section>
+          <h3>{group}</h3>
+          <div>
+            {foodGuides.filter((guide) => guide.group === group).map((guide) => (
+              <a href={guide.href}>
+                <strong>{guide.title}</strong>
+                <span>{guide.description}</span>
+                <small>Read the guide <span aria-hidden="true">→</span></small>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div class="food-credits-note">
+      <div>
+        <span>Image sourcing</span>
+        <h3>Food photography with a traceable trail.</h3>
+        <p>
+          Food-page photographs come from Wikimedia Commons. The guide records the creator, source and
+          license for each local image, and the composed hero keeps its component credits visible.
+        </p>
+      </div>
+      <a class="btn is-light" href="/image-credits/">View image credits <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

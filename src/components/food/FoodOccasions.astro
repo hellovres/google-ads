@@ -1,0 +1,107 @@
+---
+const occasions = [
+  {
+    time: '07:00',
+    title: 'Breakfast',
+    copy: 'Xiaomian, soy milk, steamed buns and a fast counter.',
+    picks: ['Xiaomian', 'Steamed buns'],
+    image: '/images/food/occasion/breakfast-noodles-960.webp',
+    alt: 'Noodles served as a Chinese breakfast',
+    href: '/food/breakfast-night-markets/',
+  },
+  {
+    time: '12:00',
+    title: 'Lunch',
+    copy: 'Shared vegetables, tofu, rice plates and one chili-forward dish.',
+    picks: ['Douhua', 'Rice plates', 'Vegetables'],
+    image: '/images/food/occasion/family-dinner-960.webp',
+    alt: 'A shared family dinner with several dishes in Chongqing',
+    href: '/food/15-foods-to-try-chongqing/',
+  },
+  {
+    time: '18:30',
+    title: 'Dinner',
+    copy: 'A split-pot hotpot, grilled fish or a table of shared dishes.',
+    picks: ['Split-pot hotpot', 'Shared dishes'],
+    image: '/images/food/occasion/dinner-table-960.webp',
+    alt: 'A concentric hotpot set on a table in Chongqing',
+    href: '/food/chongqing-hotpot-ordering/',
+  },
+  {
+    time: '21:00',
+    title: 'Late-night food',
+    copy: 'Skewers, noodles and compact street snacks after the main meal.',
+    picks: ['Mala skewers', 'Street noodles'],
+    image: '/images/food/occasion/late-night-market-960.webp',
+    alt: 'Prepared food glowing at a busy night-market stall',
+    href: '/food/street-food-map/',
+  },
+  {
+    time: '15:00',
+    title: 'Quick bites',
+    copy: 'Wontons, ciba or a small bowl between two parts of the city.',
+    picks: ['Chaoshou', 'Ciba'],
+    image: '/images/food/hero/wonton-soup-960.webp',
+    alt: 'Wontons floating in a clear soup',
+    href: '/food/#food-finder',
+  },
+  {
+    time: 'Anytime',
+    title: 'Family dining',
+    copy: 'Keep one mild dish and one familiar texture on the table.',
+    picks: ['Steamed eggs', 'Steamed buns'],
+    image: '/images/food/occasion/family-dinner-960.webp',
+    alt: 'A shared family dinner with several dishes in Chongqing',
+    href: '/guides/chongqing-with-kids/',
+  },
+  {
+    time: 'Anytime',
+    title: 'Solo dining',
+    copy: 'Choose counters, noodle shops and small portions built for one.',
+    picks: ['Xiaomian', 'Fried rice'],
+    image: '/images/food/need/quick-noodles-960.webp',
+    alt: 'A quick bowl of noodle soup with a fried egg',
+    href: '/food/#food-finder',
+  },
+  {
+    time: 'After the meal',
+    title: 'Sweet break',
+    copy: 'Cool down with bingfen, tangyuan or a plate of ciba.',
+    picks: ['Bingfen', 'Tangyuan', 'Ciba'],
+    image: '/images/food/culture/dessert-culture-960.webp',
+    alt: 'A bowl of bingfen jelly with brown sugar syrup and toppings',
+    href: '/food/chongqing-desserts/',
+  },
+];
+---
+
+<section id="food-occasions" class="food-section food-occasions">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">06 / By occasion</span>
+        <h2>What to eat, and when.</h2>
+      </div>
+      <p>
+        The same city can feel different over breakfast, a shared dinner and a late walk home. Use
+        these meal scenes to match the food to the hour.
+      </p>
+    </div>
+
+    <div class="food-occasions-grid">
+      {occasions.map((occasion) => (
+        <a class="food-occasion-card" href={occasion.href}>
+          <img src={occasion.image} alt={occasion.alt} width="960" height="600" loading="lazy" decoding="async" />
+          <div class="food-occasion-card__time">{occasion.time}</div>
+          <div class="food-occasion-card__body">
+            <h3>{occasion.title}</h3>
+            <p>{occasion.copy}</p>
+            <div>
+              {occasion.picks.map((pick) => <span>{pick}</span>)}
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

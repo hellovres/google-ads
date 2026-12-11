@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FoodHero from '../../components/food/FoodHero.astro';
+import FoodCulture from '../../components/food/FoodCulture.astro';
+import FoodFinder from '../../components/food/FoodFinder.astro';
+import FoodCategoryGrid from '../../components/food/FoodCategoryGrid.astro';
+import FoodNeeds from '../../components/food/FoodNeeds.astro';
+import FoodOccasions from '../../components/food/FoodOccasions.astro';
+import FoodOrdering from '../../components/food/FoodOrdering.astro';
+import FoodPlaces from '../../components/food/FoodPlaces.astro';
+import FoodGuides from '../../components/food/FoodGuides.astro';
+import { foodCulture } from '../../data/food-culture';
+import { foodCategories } from '../../data/food-categories';
+import { foods } from '../../data/foods';
+import { site } from '../../lib/site';
+import '../../styles/food.css';
+
+const title = 'Chongqing Food Guide: What to Eat & How to Order';
+const description =
+  'Discover what to eat in Chongqing, from hotpot and noodles to mild dishes, vegetarian options and practical ordering tips.';
+const canonical = new URL('/food/', site.url).toString();
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+    about: [
+      { '@type': 'Thing', name: 'Chongqing food' },
+      { '@type': 'Thing', name: 'Chongqing food culture' },
+      { '@type': 'Thing', name: 'What to eat in Chongqing' },
+    ],
+    mainEntity: {
+      '@type': 'ItemList',
+      name: 'Chongqing food guide sections',
+      itemListElement: [
+        ...foodCulture.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: item.title,
+          url: new URL(item.guideUrl, site.url).toString(),
+        })),
+        ...foodCategories.map((item, index) => ({
+          '@type': 'ListItem',
+          position: foodCulture.length + index + 1,
+          name: item.title,
+          url: new URL(item.href, site.url).toString(),
+        })),
+      ],
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'Food', item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'Can you eat well in Chongqing without spicy food?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Yes. The food finder includes ${foods.filter((food) => food.spiceLevel === 'none').length} no-spice starting points, including clear-broth wontons, steamed eggs, steamed buns and sweet desserts. Ask the restaurant to keep chili, chili oil and meat-based sauces separate.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What is mala?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Mala combines chili heat with the tingling sensation of Sichuan pepper. The balance and intensity vary by dish and restaurant.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'What should a first-time visitor order in Chongqing?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Start with xiaomian for breakfast and a split-pot hotpot for dinner. Add clear-broth wontons, douhua or a cold dessert if you want to explore a milder side of the city.',
+        },
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/food/hero/food-table-960.jpg"
+  jsonLd={jsonLd}
+>
+  <div class="food-page">
+    <FoodHero />
+    <FoodCulture />
+    <FoodFinder />
+    <FoodCategoryGrid />
+    <FoodNeeds />
+    <FoodOccasions />
+    <FoodOrdering />
+    <FoodPlaces />
+    <FoodGuides />
+  </div>
+</BaseLayout>

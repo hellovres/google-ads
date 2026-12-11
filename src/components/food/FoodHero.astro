@@ -1,0 +1,46 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+---
+
+<section class="food-hero" aria-labelledby="food-hero-title">
+  <div class="wrap food-hero__inner">
+    <div class="food-hero__copy">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Food' }]} />
+      <span class="eyebrow food-kicker">Chongqing food guide</span>
+      <h1 id="food-hero-title" class="display food-hero__title">Eat Chongqing <em>your way.</em></h1>
+      <p class="food-hero__deck">Local flavors. Your preferences. Your experience.</p>
+      <p class="food-hero__lead">
+        Discover Chongqing&apos;s food culture, from iconic hotpot and street noodles to mild dishes,
+        comforting meals and sweet treats. Find what you&apos;ll enjoy, at your own pace.
+      </p>
+      <div class="food-hero__actions">
+        <a class="btn is-cream" href="/food/#food-culture">
+          Explore the food <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn food-hero__outline" href="/food/#food-finder">
+          Find food for me <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="food-hero__media">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/food/hero/food-table-480.webp 480w, /images/food/hero/food-table-960.webp 960w, /images/food/hero/food-table-1600.webp 1600w"
+          sizes="(max-width: 860px) calc(100vw - 28px), 52vw"
+        />
+        <img
+          src="/images/food/hero/food-table-960.jpg"
+          alt="A composed table showing hotpot, xiaomian, wontons, spicy chicken, douhua and a sweet dessert"
+          width="1600"
+          height="1000"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>Six ways into Chongqing food, from a shared hotpot to the sweet bowl after.</figcaption>
+    </figure>
+  </div>
+</section>

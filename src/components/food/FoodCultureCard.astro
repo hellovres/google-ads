@@ -1,0 +1,23 @@
+---
+import type { FoodCulture } from '../../data/food-culture';
+
+interface Props {
+  item: FoodCulture;
+  index: number;
+}
+
+const { item, index } = Astro.props;
+---
+
+<a class="food-culture-card" href={item.guideUrl}>
+  <div class="food-culture-card__media">
+    <img src={item.image} alt={item.imageAlt} width="960" height="600" loading="lazy" decoding="async" />
+    <span class="food-culture-card__number">{String(index + 1).padStart(2, '0')}</span>
+  </div>
+  <div class="food-culture-card__body">
+    <span class="food-culture-card__cn">{item.chineseName}</span>
+    <h3>{item.title}</h3>
+    <p>{item.description}</p>
+    <span class="food-culture-card__link">Read the culture story <span aria-hidden="true">→</span></span>
+  </div>
+</a>

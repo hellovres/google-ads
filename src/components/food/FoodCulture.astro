@@ -1,0 +1,22 @@
+---
+import { foodCulture } from '../../data/food-culture';
+import FoodCultureCard from './FoodCultureCard.astro';
+---
+
+<section id="food-culture" class="food-section food-culture">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">02 / Discover</span>
+        <h2>More than just spicy.</h2>
+      </div>
+      <p>
+        Discover the flavors, traditions and everyday food culture of Chongqing. Each story opens one
+        part of the city without turning this page into an encyclopedia.
+      </p>
+    </div>
+    <div class="food-culture-grid">
+      {foodCulture.map((item, index) => <FoodCultureCard item={item} index={index} />)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+---
+import { foodCategories } from '../../data/food-categories';
+---
+
+<section id="food-categories" class="food-section food-categories">
+  <div class="wrap">
+    <div class="food-section-head">
+      <div>
+        <span class="eyebrow food-kicker">04 / Explore</span>
+        <h2>Six flavors of Chongqing.</h2>
+      </div>
+      <p>
+        Hotpot matters, and so do noodles, rice, tofu, vegetables, grilled snacks and the cold dessert
+        that follows. Use these six doors to find the part of the table that suits you.
+      </p>
+    </div>
+
+    <div class="food-category-grid">
+      {foodCategories.map((category) => (
+        <a class:list={['food-category-card', `is-${category.tone}`, `is-${category.layout}`]} href={category.href}>
+          <img src={category.image} alt={category.imageAlt} width="960" height="600" loading="lazy" decoding="async" />
+          <span class="food-category-card__wash" aria-hidden="true"></span>
+          <div class="food-category-card__body">
+            <span class="food-category-card__cn">{category.chineseName}</span>
+            <h3>{category.title}</h3>
+            <p>{category.description}</p>
+            <ul>
+              {category.examples.map((example) => <li>{example}</li>)}
+            </ul>
+            <span class="food-category-card__link">Explore this side of the table <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
