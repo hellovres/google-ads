@@ -12,6 +12,14 @@ export interface Food {
   name: string;
   chineseName: string;
   image: string;
+  imageAlt?: string;
+  imageCredit?: {
+    creator: string;
+    creatorUrl: string;
+    licenseName: string;
+    licenseUrl: string;
+    modificationNote: string;
+  };
   category: string;
   spiceLevel: SpiceLevel;
   spiceNote: string;
@@ -34,7 +42,15 @@ export const foods: Food[] = [
     id: 'hotpot',
     name: 'Chongqing hotpot',
     chineseName: '重庆火锅',
-    image: '/images/food/category/category-hotpot-960.webp',
+    image: '/images/food/hotpot/chongqing-concentric-hotpot-960.webp',
+    imageAlt: 'Traditional Chongqing hotpot with a mild central broth surrounded by spicy broth',
+    imageCredit: {
+      creator: 'N509FZ',
+      creatorUrl: 'https://commons.wikimedia.org/wiki/User:N509FZ',
+      licenseName: 'CC BY-SA 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+      modificationNote: 'Cropped for responsive display.',
+    },
     category: 'Hot & Spicy',
     spiceLevel: 'hot',
     spiceNote: 'A standard red broth is intensely hot and numbing. A split pot gives you a clear-broth option.',
@@ -50,7 +66,7 @@ export const foods: Food[] = [
     ingredientsNote: 'Beef tallow and shared broth are common. Confirm broth, oil and ingredient handling with the restaurant.',
     orderingPhrase: { chinese: '要鸳鸯锅', english: 'We would like a split pot.' },
     guideUrl: '/food/chongqing-hotpot-culture/',
-    creditId: 'category-hotpot',
+    creditId: 'chongqing-concentric-hotpot',
   },
   {
     id: 'xiaomian',

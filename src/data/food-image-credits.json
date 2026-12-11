@@ -636,5 +636,21 @@
       "douhua-culture",
       "dessert-culture"
     ]
+  },
+  {
+    "id": "chongqing-concentric-hotpot",
+    "usage": "hotpot",
+    "title": "Concentric hot pot in Chongqing",
+    "alt": "Traditional Chongqing hotpot with a mild central broth surrounded by spicy broth",
+    "fileBase": "/images/food/hotpot/chongqing-concentric-hotpot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg",
+    "creator": "N509FZ",
+    "licenseName": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "attributionRequired": true,
+    "commercialUseVerified": true,
+    "modificationAllowed": true,
+    "attributionText": "Photo by N509FZ, Concentric hot pot in Chongqing, licensed under CC BY-SA 4.0. Cropped for responsive display.",
+    "reviewStatus": "approved"
   }
 ]

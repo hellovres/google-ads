@@ -482,6 +482,30 @@
   color: #8a6319;
 }
 
+.food-image-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  max-width: calc(100% - 16px);
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: rgba(23, 37, 31, 0.78);
+  color: rgba(251, 247, 237, 0.86);
+  font-size: 0.62rem;
+  line-height: 1.35;
+  text-align: right;
+  backdrop-filter: blur(6px);
+}
+
+.food-image-credit a {
+  color: var(--food-cream);
+  text-underline-offset: 0.12em;
+}
+
+.food-image-credit a:hover {
+  color: var(--food-gold);
+}
+
 .food-result-card__body {
   display: flex;
   flex-direction: column;

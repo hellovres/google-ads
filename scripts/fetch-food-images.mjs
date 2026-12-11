@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
@@ -22,6 +22,15 @@ const assets = [
   { id: 'dessert-culture', title: 'File:Brown Sugar Bing Fen.jpg', alt: 'A bowl of bingfen jelly with brown sugar syrup and toppings', usage: 'culture' },
   { id: 'mala-culture', title: 'File:La zi ji.jpg', alt: 'A plate of spicy Sichuan-style chicken with dried chilies', usage: 'culture' },
   { id: 'category-hotpot', title: 'File:Yuanyang Chongqing Hotpot Box Hill.jpg', alt: 'A divided Chongqing hotpot with red and mild broth', usage: 'category' },
+  {
+    id: 'chongqing-concentric-hotpot',
+    title: 'File:Concentric hot pot in Chongqing (20180217165607).jpg',
+    alt: 'Traditional Chongqing hotpot with a mild central broth surrounded by spicy broth',
+    usage: 'hotpot',
+    creditTitle: 'Concentric hot pot in Chongqing',
+    downloadOriginal: true,
+    preserveOriginal: true,
+  },
   { id: 'category-noodles', title: 'File:Noodles + wonton in soup, My Noodles, Paris 4 October 2016 002.jpg', alt: 'Noodles and wontons served together in soup', usage: 'category' },
   { id: 'category-rice', title: 'File:Chinese fried rice homemade.jpg', alt: 'A plate of Chinese fried rice', usage: 'category' },
   { id: 'category-vegetables', title: 'File:2016-08-27 mixed vegetable dish Great Wall Restaurant Beijing anagoria.jpg', alt: 'A mixed Chinese vegetable dish', usage: 'category' },
@@ -109,8 +118,9 @@ for (const asset of assets) {
 
   const sourcePath = path.join(sourceRoot, `${asset.id}.source`);
   const downloadSource = () => {
+    const sourceUrl = asset.downloadOriginal ? info.url : info.thumburl ?? info.url;
     try {
-      curl(['--http1.1', '--output', sourcePath, info.thumburl ?? info.url]);
+      curl(['--http1.1', '--output', sourcePath, sourceUrl]);
     } catch {
       curl(['--http1.1', '--output', sourcePath, info.url]);
     }
@@ -145,12 +155,15 @@ for (const asset of assets) {
     sharp(normalizedBuffer).webp({ quality: 84 }).toFile(path.join(outputDir, `${asset.id}-1600.webp`)),
     sharp(normalizedBuffer).resize(960, 600).jpeg({ quality: 82, mozjpeg: true }).toFile(path.join(outputDir, `${asset.id}-960.jpg`)),
   ]);
+  if (asset.preserveOriginal) {
+    await copyFile(sourcePath, path.join(outputDir, `${asset.id}.jpg`));
+  }
 
   const extmeta = info.extmetadata ?? {};
   credits.push({
     id: asset.id,
     usage: asset.usage,
-    title: asset.title.replace(/^File:/, ''),
+    title: asset.creditTitle ?? asset.title.replace(/^File:/, ''),
     alt: asset.alt,
     fileBase: `/images/food/${asset.usage}/${asset.id}`,
     sourceUrl: info.descriptionurl,

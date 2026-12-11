@@ -109,8 +109,16 @@ import { foods } from '../../data/foods';
             data-allergens={food.allergens.map((allergen) => `${allergen.name}:${allergen.status}`).join(' ')}
           >
             <div class="food-result-card__media">
-              <img src={food.image} alt={`${food.name} (${food.chineseName})`} width="960" height="600" loading="lazy" decoding="async" />
+              <img src={food.image} alt={food.imageAlt ?? `${food.name} (${food.chineseName})`} width="960" height="600" loading="lazy" decoding="async" />
               <span class="spice-badge" data-spice={food.spiceLevel}>{food.spiceLevel}</span>
+              {food.imageCredit && (
+                <span class="food-image-credit" title={food.imageCredit.modificationNote}>
+                  Photo by{' '}
+                  <a href={food.imageCredit.creatorUrl} target="_blank" rel="noopener noreferrer">{food.imageCredit.creator}</a>
+                  {' · '}
+                  <a href={food.imageCredit.licenseUrl} target="_blank" rel="license noopener noreferrer">{food.imageCredit.licenseName}</a>
+                </span>
+              )}
             </div>
             <div class="food-result-card__body">
               <span class="food-result-card__category">{food.category}</span>

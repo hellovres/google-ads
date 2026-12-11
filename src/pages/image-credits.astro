@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import creditData from '../data/food-image-credits.json';
 
 const credits = creditData as typeof creditData;
-const usageOrder = ['hero', 'culture', 'category', 'dish', 'occasion', 'need'];
+const usageOrder = ['hero', 'culture', 'category', 'hotpot', 'dish', 'occasion', 'need'];
 const groups = usageOrder
   .map((usage) => ({
     usage,
@@ -12,6 +12,7 @@ const groups = usageOrder
       hero: 'Hero images',
       culture: 'Food culture',
       category: 'Food categories',
+      hotpot: 'Hotpot replacement',
       dish: 'Dish finder',
       occasion: 'Meal occasions',
       need: 'Traveler needs',
@@ -80,6 +81,9 @@ const description =
                         .map((id) => credits.find((entry) => entry.id === id)?.title ?? id)
                         .join('; ')}
                     </small>
+                  )}
+                  {'attributionText' in credit && credit.attributionText && (
+                    <small>{credit.attributionText}</small>
                   )}
                 </div>
               </article>
