@@ -11,6 +11,8 @@
     "preview": "astro preview",
     "check:links": "node scripts/check-internal-links.mjs",
     "check:content": "node scripts/validate-content.mjs --strict",
+    "audit:images": "node scripts/audit-images.mjs",
+    "check:images": "node scripts/audit-images.mjs --strict",
     "check:qa": "npm run check:content && npm run check:links",
     "inventory:links": "node scripts/inventory-links.mjs"
   },

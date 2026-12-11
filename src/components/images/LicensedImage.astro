@@ -1,0 +1,48 @@
+---
+import { getImageAsset } from '../../data/images';
+
+interface Props {
+  assetId: string;
+  alt?: string;
+  class?: string;
+  sizes?: string;
+  priority?: boolean;
+}
+
+const {
+  assetId,
+  alt,
+  class: className,
+  sizes = '100vw',
+  priority = false,
+} = Astro.props;
+const asset = getImageAsset(assetId);
+
+if (!asset || asset.reviewStatus !== 'approved') {
+  throw new Error(`LicensedImage requires an approved registered image: ${assetId}`);
+}
+
+const fallback = asset.variants.find((variant) => /-960\.(?:jpe?g|webp)$/i.test(variant))
+  ?? asset.file;
+const srcset = asset.variants
+  .filter((variant) => /\.(?:webp|jpe?g)$/i.test(variant))
+  .map((variant) => {
+    const width = variant.match(/-(\d{2,4})(?:x\d+)?\.(?:webp|jpe?g)$/i)?.[1];
+    return width ? `${variant} ${width}w` : '';
+  })
+  .filter(Boolean)
+  .join(', ');
+---
+
+<img
+  class={className}
+  src={fallback}
+  srcset={srcset || undefined}
+  sizes={srcset ? sizes : undefined}
+  alt={alt ?? asset.alt}
+  width={asset.width ?? undefined}
+  height={asset.height ?? undefined}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+/>

@@ -1,0 +1,70 @@
+import registryData from './images.generated.json';
+
+export type ImageReviewStatus = 'approved' | 'pending' | 'unknown' | 'rejected';
+
+export interface ImageAsset {
+  id: string;
+  category: string;
+  file: string;
+  variants: string[];
+  format: string;
+  width: number | null;
+  height: number | null;
+  bytes: number;
+  title: string;
+  alt: string;
+  sourceType: string;
+  sourceUrl: string;
+  creator: string;
+  copyrightOwner: string;
+  licenseName: string;
+  licenseUrl: string;
+  commercialUseVerified: boolean;
+  modificationAllowed: boolean;
+  attributionRequired: boolean;
+  attributionText: string;
+  acquiredAt: string;
+  proofPath: string;
+  reviewStatus: ImageReviewStatus;
+  usedOn: string[];
+  contentAccuracy: string;
+  auditNotes: string;
+}
+
+export interface ImageAuditSummary {
+  generatedAt: string;
+  localImageFiles: number;
+  logicalAssets: number;
+  externalAssets: number;
+  remoteImageReferences: number;
+  referencedAssets: number;
+  duplicateUsageAssets: number;
+  statusCounts: Record<ImageReviewStatus, number>;
+  riskCounts: {
+    outsideChongqing: number;
+    missingSource: number;
+    missingCreator: number;
+    missingLicense: number;
+  };
+}
+
+export interface ImageRegistry {
+  summary: ImageAuditSummary;
+  assets: ImageAsset[];
+}
+
+export const imageRegistry = registryData as ImageRegistry;
+export const imageAssets = imageRegistry.assets;
+export const imageAuditSummary = imageRegistry.summary;
+
+export const imageCategoryOrder = [
+  'Home, Maps & Shared',
+  'Attractions & Places',
+  'Food & Culture',
+  'First-time Guides',
+  'Practical Travel',
+  'Guides & Articles',
+] as const;
+
+export const getImageAsset = (id: string) =>
+  imageAssets.find((asset) => asset.id === id);

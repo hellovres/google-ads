@@ -12,6 +12,7 @@ export interface Food {
   name: string;
   chineseName: string;
   image: string;
+  assetId?: string;
   imageAlt?: string;
   imageCredit?: {
     creator: string;
@@ -43,6 +44,7 @@ export const foods: Food[] = [
     name: 'Chongqing hotpot',
     chineseName: '重庆火锅',
     image: '/images/food/hotpot/chongqing-concentric-hotpot-960.webp',
+    assetId: 'images-food-hotpot-chongqing-concentric-hotpot',
     imageAlt: 'Traditional Chongqing hotpot with a mild central broth surrounded by spicy broth',
     imageCredit: {
       creator: 'N509FZ',

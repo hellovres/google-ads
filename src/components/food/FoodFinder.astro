@@ -1,5 +1,6 @@
 ---
 import { foods } from '../../data/foods';
+import LicensedImage from '../images/LicensedImage.astro';
 ---
 
 <section id="food-finder" class="food-section food-finder-section">
@@ -109,7 +110,15 @@ import { foods } from '../../data/foods';
             data-allergens={food.allergens.map((allergen) => `${allergen.name}:${allergen.status}`).join(' ')}
           >
             <div class="food-result-card__media">
-              <img src={food.image} alt={food.imageAlt ?? `${food.name} (${food.chineseName})`} width="960" height="600" loading="lazy" decoding="async" />
+              {food.assetId ? (
+                <LicensedImage
+                  assetId={food.assetId}
+                  alt={food.imageAlt ?? `${food.name} (${food.chineseName})`}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+                />
+              ) : (
+                <img src={food.image} alt={food.imageAlt ?? `${food.name} (${food.chineseName})`} width="960" height="600" loading="lazy" decoding="async" />
+              )}
               <span class="spice-badge" data-spice={food.spiceLevel}>{food.spiceLevel}</span>
               {food.imageCredit && (
                 <span class="food-image-credit" title={food.imageCredit.modificationNote}>

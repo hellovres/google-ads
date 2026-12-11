@@ -1,95 +1,143 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import creditData from '../data/food-image-credits.json';
+import {
+  imageAssets,
+  imageAuditSummary,
+  imageCategoryOrder,
+  type ImageReviewStatus,
+} from '../data/images';
 
-const credits = creditData as typeof creditData;
-const usageOrder = ['hero', 'culture', 'category', 'hotpot', 'dish', 'occasion', 'need'];
-const groups = usageOrder
-  .map((usage) => ({
-    usage,
-    title: {
-      hero: 'Hero images',
-      culture: 'Food culture',
-      category: 'Food categories',
-      hotpot: 'Hotpot replacement',
-      dish: 'Dish finder',
-      occasion: 'Meal occasions',
-      need: 'Traveler needs',
-    }[usage],
-    items: credits.filter((credit) => credit.usage === usage),
+const groups = imageCategoryOrder
+  .map((category) => ({
+    category,
+    items: imageAssets
+      .filter((asset) => asset.category === category)
+      .sort((a, b) => {
+        const statusOrder: Record<ImageReviewStatus, number> = {
+          rejected: 0,
+          pending: 1,
+          unknown: 2,
+          approved: 3,
+        };
+        return statusOrder[a.reviewStatus] - statusOrder[b.reviewStatus] || a.title.localeCompare(b.title);
+      }),
   }))
   .filter((group) => group.items.length);
 
-const title = 'Image Credits';
+const statusLabel = (status: ImageReviewStatus) => ({
+  approved: 'Approved',
+  pending: 'Pending',
+  unknown: 'Unknown',
+  rejected: 'Rejected',
+})[status];
+
+const previewFor = (asset: typeof imageAssets[number]) =>
+  asset.file.startsWith('http')
+    ? ''
+    : asset.variants.find((variant) => /-480\.(?:webp|jpe?g)$/i.test(variant))
+      ?? asset.variants.find((variant) => /-960\.(?:webp|jpe?g)$/i.test(variant))
+      ?? asset.file;
+
+const title = 'Image Credits & Licensing';
 const description =
-  'Source, creator and license records for the photographs used in the Chongqing Field Guide food pages.';
+  'A full-site inventory of image sources, creators, licensing status, production usage and outstanding rights-review risks.';
 ---
 
 <BaseLayout title={title} description={description}>
   <div class="image-credits-page">
     <header class="wrap image-credits-header">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Image credits' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Image credits & licensing' }]} />
       <span class="eyebrow">Attribution and licensing</span>
-      <h1 class="display">Image credits</h1>
+      <h1 class="display">Image credits <em>&amp; licensing</em></h1>
       <p>
-        Each third-party photograph used on the Food guide is recorded here with its source, creator and
-        license. Follow the source link for the complete file description and current license terms.
+        Every local image and every remote image reference found in the production build is included
+        in the generated registry below. Responsive sizes are grouped as one visual asset. Status
+        reflects the evidence currently recorded, not a legal conclusion about infringement.
       </p>
+      <div class="image-audit-summary" aria-label="Image audit summary">
+        <div><strong>{imageAuditSummary.logicalAssets}</strong><span>logical assets</span></div>
+        <div><strong>{imageAuditSummary.localImageFiles}</strong><span>source files</span></div>
+        <div><strong>{imageAuditSummary.statusCounts.approved}</strong><span>approved</span></div>
+        <div><strong>{imageAuditSummary.statusCounts.pending + imageAuditSummary.statusCounts.unknown}</strong><span>need review</span></div>
+        <div><strong>{imageAuditSummary.statusCounts.rejected}</strong><span>rejected</span></div>
+      </div>
+      <div class="image-audit-notice" role="note">
+        <strong>Audit status: remediation required.</strong>
+        <span>
+          A source link or publication name alone does not establish commercial reuse rights. Assets
+          marked Pending, Unknown or Rejected require a documented license or replacement before this
+          project can claim a fully cleared image library.
+        </span>
+      </div>
     </header>
 
     <div class="wrap image-credits-groups">
-      {groups.map((group) => (
-        <section class="image-credit-group" aria-labelledby={`credits-${group.usage}`}>
-          <div class="image-credit-group__head">
-            <span>{String(groups.indexOf(group) + 1).padStart(2, '0')}</span>
-            <h2 id={`credits-${group.usage}`}>{group.title}</h2>
-            <small>{group.items.length} records</small>
-          </div>
+      {groups.map((group, groupIndex) => (
+        <details class="image-credit-group" open={groupIndex === 0}>
+          <summary class="image-credit-group__head">
+            <span>{String(groupIndex + 1).padStart(2, '0')}</span>
+            <h2>{group.category}</h2>
+            <small>{group.items.length} logical assets</small>
+          </summary>
           <div class="image-credit-list">
-            {group.items.map((credit) => (
-              <article class="image-credit-row">
-                <img
-                  src={`${credit.fileBase}-480.webp`}
-                  alt={credit.alt}
-                  width="480"
-                  height="300"
-                  loading="lazy"
-                  decoding="async"
-                />
+            {group.items.map((asset) => (
+              <article class:list={['image-credit-row', `is-${asset.reviewStatus}`]}>
+                {previewFor(asset) ? (
+                  <img
+                    src={previewFor(asset)}
+                    alt={asset.alt || ''}
+                    width="480"
+                    height="300"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="image-credit-row__remote" aria-hidden="true">Remote source</div>
+                )}
                 <div>
-                  <h3>{credit.title}</h3>
-                  <p>{credit.alt}</p>
+                  <div class="image-credit-row__heading">
+                    <h3>{asset.title}</h3>
+                    <span class:list={['image-status', `is-${asset.reviewStatus}`]}>{statusLabel(asset.reviewStatus)}</span>
+                  </div>
+                  {asset.alt && <p>{asset.alt}</p>}
                   <dl>
-                    <div><dt>Creator</dt><dd>{credit.creator}</dd></div>
+                    <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
                     <div>
                       <dt>License</dt>
                       <dd>
-                        {credit.licenseUrl ? (
-                          <a href={credit.licenseUrl} rel="license noopener noreferrer" target="_blank">{credit.licenseName}</a>
-                        ) : credit.licenseName}
+                        {asset.licenseUrl ? (
+                          <a href={asset.licenseUrl} rel="license noopener noreferrer" target="_blank">{asset.licenseName}</a>
+                        ) : asset.licenseName}
                       </dd>
                     </div>
                     <div>
                       <dt>Source</dt>
-                      <dd><a href={credit.sourceUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons record</a></dd>
+                      <dd>
+                        {asset.sourceUrl ? (
+                          <a href={asset.sourceUrl} rel="noopener noreferrer" target="_blank">Source record</a>
+                        ) : 'Not documented'}
+                      </dd>
                     </div>
+                    <div><dt>Commercial</dt><dd>{asset.commercialUseVerified ? 'Verified for the recorded license' : 'Not verified'}</dd></div>
+                    <div><dt>Modification</dt><dd>{asset.modificationAllowed ? 'Allowed under recorded license' : 'Not verified'}</dd></div>
+                    <div><dt>Content</dt><dd>{asset.contentAccuracy.replaceAll('-', ' ')}</dd></div>
                   </dl>
-                  {'componentIds' in credit && credit.componentIds && (
-                    <small>
-                      Composite components: {credit.componentIds
-                        .map((id) => credits.find((entry) => entry.id === id)?.title ?? id)
-                        .join('; ')}
-                    </small>
-                  )}
-                  {'attributionText' in credit && credit.attributionText && (
-                    <small>{credit.attributionText}</small>
+                  {asset.auditNotes && <small>{asset.auditNotes}</small>}
+                  {asset.attributionText && <small>{asset.attributionText}</small>}
+                  {asset.usedOn.length > 0 && (
+                    <details class="image-usage">
+                      <summary>Used on {asset.usedOn.length} {asset.usedOn.length === 1 ? 'page' : 'pages'}</summary>
+                      <ul>
+                        {asset.usedOn.map((page) => <li><code>{page}</code></li>)}
+                      </ul>
+                    </details>
                   )}
                 </div>
               </article>
             ))}
           </div>
-        </section>
+        </details>
       ))}
     </div>
   </div>
@@ -110,20 +158,83 @@ const description =
   }
 
   .image-credits-header h1 {
+    max-width: 980px;
     margin: 18px 0 20px;
-    font-size: clamp(3.6rem, 8vw, 6.6rem);
+    font-size: clamp(3.5rem, 8vw, 6.6rem);
+  }
+
+  .image-credits-header h1 em {
+    color: var(--terra);
+    font-style: italic;
   }
 
   .image-credits-header > p {
-    max-width: 760px;
+    max-width: 820px;
     color: var(--muted);
     line-height: 1.65;
   }
 
+  .image-audit-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 30px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .image-audit-summary > div {
+    padding: 16px 16px 16px 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .image-audit-summary > div:last-child {
+    border-right: 0;
+  }
+
+  .image-audit-summary strong,
+  .image-audit-summary span {
+    display: block;
+  }
+
+  .image-audit-summary strong {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 400;
+  }
+
+  .image-audit-summary span {
+    color: var(--muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .image-audit-notice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--terra);
+    background: color-mix(in srgb, var(--terra) 7%, var(--cream));
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .image-audit-notice strong {
+    color: var(--terra-dark);
+    white-space: nowrap;
+  }
+
   .image-credits-groups {
     display: grid;
-    gap: 70px;
+    gap: 52px;
     padding-top: 58px;
+  }
+
+  .image-credit-group {
+    border-top: 1px solid var(--ink);
   }
 
   .image-credit-group__head {
@@ -131,8 +242,13 @@ const description =
     grid-template-columns: 48px minmax(0, 1fr) auto;
     gap: 16px;
     align-items: baseline;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--ink);
+    padding: 18px 0 12px;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .image-credit-group__head::-webkit-details-marker {
+    display: none;
   }
 
   .image-credit-group__head > span {
@@ -157,30 +273,47 @@ const description =
   .image-credit-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
   }
 
   .image-credit-row {
     display: grid;
-    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
     gap: 18px;
-    padding: 20px 20px 20px 0;
+    padding: 20px 24px 20px 0;
     border-bottom: 1px solid var(--line);
   }
 
   .image-credit-row:nth-child(odd) {
-    padding-right: 28px;
     border-right: 1px solid var(--line);
   }
 
   .image-credit-row:nth-child(even) {
-    padding-left: 28px;
+    padding-left: 24px;
   }
 
-  .image-credit-row > img {
+  .image-credit-row > img,
+  .image-credit-row__remote {
     width: 100%;
-    height: 108px;
+    height: 104px;
     object-fit: cover;
     border-radius: 6px;
+  }
+
+  .image-credit-row__remote {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    background: var(--paper-deep);
+    color: var(--muted);
+    font-size: 0.62rem;
+  }
+
+  .image-credit-row__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
   }
 
   .image-credit-row h3 {
@@ -188,6 +321,36 @@ const description =
     font-size: 1.15rem;
     font-weight: 400;
     line-height: 1.15;
+  }
+
+  .image-status {
+    flex-shrink: 0;
+    padding: 3px 6px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .image-status.is-approved {
+    color: var(--jade);
+    border-color: color-mix(in srgb, var(--jade) 45%, var(--line));
+  }
+
+  .image-status.is-pending {
+    color: #76561b;
+    border-color: color-mix(in srgb, var(--gold) 65%, var(--line));
+  }
+
+  .image-status.is-unknown {
+    color: var(--muted);
+  }
+
+  .image-status.is-rejected {
+    color: var(--terra-dark);
+    border-color: color-mix(in srgb, var(--terra) 55%, var(--line));
   }
 
   .image-credit-row > div > p {
@@ -205,7 +368,7 @@ const description =
 
   .image-credit-row dl > div {
     display: grid;
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 74px minmax(0, 1fr);
     gap: 8px;
     font-size: 0.66rem;
     line-height: 1.35;
@@ -226,13 +389,36 @@ const description =
 
   .image-credit-row > div > small {
     display: block;
-    margin-top: 9px;
+    margin-top: 8px;
     color: var(--muted);
     font-size: 0.62rem;
     line-height: 1.4;
   }
 
+  .image-usage {
+    margin-top: 9px;
+  }
+
+  .image-usage summary {
+    color: var(--terra-dark);
+    cursor: pointer;
+    font-size: 0.64rem;
+    font-weight: 700;
+  }
+
+  .image-usage ul {
+    margin: 7px 0 0;
+    padding-left: 1rem;
+    color: var(--muted);
+    font-size: 0.61rem;
+    line-height: 1.5;
+  }
+
   @media (max-width: 900px) {
+    .image-audit-summary {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .image-credit-list {
       grid-template-columns: 1fr;
     }
@@ -245,12 +431,21 @@ const description =
   }
 
   @media (max-width: 560px) {
+    .image-audit-summary {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .image-audit-notice {
+      grid-template-columns: 1fr;
+    }
+
     .image-credit-row {
       grid-template-columns: 105px minmax(0, 1fr);
       gap: 13px;
     }
 
-    .image-credit-row > img {
+    .image-credit-row > img,
+    .image-credit-row__remote {
       height: 90px;
     }
 
