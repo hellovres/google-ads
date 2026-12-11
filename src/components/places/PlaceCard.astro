@@ -30,6 +30,17 @@ const { place, variant = 'standard' } = Astro.props;
     <figcaption>
       <span>{place.area}</span>
       <span>{place.recommendedDuration}</span>
+      {place.image.credit && (
+        <a
+          class="place-card__credit"
+          href={place.image.credit.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={place.image.credit.modificationNote}
+        >
+          Photo by {place.image.credit.creator} · {place.image.credit.licenseName}
+        </a>
+      )}
     </figcaption>
   </figure>
 

@@ -1,14 +1,14 @@
 {
   "summary": {
-    "generatedAt": "2026-12-11T04:45:00.122Z",
-    "localImageFiles": 732,
-    "logicalAssets": 260,
+    "generatedAt": "2026-12-11T07:03:25.224Z",
+    "localImageFiles": 786,
+    "logicalAssets": 269,
     "externalAssets": 36,
     "remoteImageReferences": 0,
-    "referencedAssets": 181,
-    "duplicateUsageAssets": 75,
+    "referencedAssets": 187,
+    "duplicateUsageAssets": 79,
     "statusCounts": {
-      "approved": 82,
+      "approved": 91,
       "pending": 80,
       "unknown": 97,
       "rejected": 1
@@ -1717,7 +1717,7 @@
       "height": 640,
       "bytes": 265831,
       "title": "Bingfen",
-      "alt": "A bowl of brown-sugar bingfen dessert",
+      "alt": "A bowl of brown sugar bingfen dessert",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "ZhengZhou",
@@ -1766,7 +1766,7 @@
       "height": 640,
       "bytes": 449758,
       "title": "Hotpot",
-      "alt": "A bubbling divided Chongqing hotpot",
+      "alt": "A bubbling red Chongqing hotpot",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Hawyih",
@@ -1960,7 +1960,7 @@
       "height": 640,
       "bytes": 316039,
       "title": "Xiaomian",
-      "alt": "A bowl of Chongqing xiaomian with pork and peas",
+      "alt": "A bowl of Chongqing xiaomian noodles with pork and peas",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Sandykkzk",
@@ -2304,7 +2304,7 @@
       "height": 860,
       "bytes": 343260,
       "title": "Hero",
-      "alt": "A Yangtze River Cableway cabin crossing the river at golden hour",
+      "alt": "A red Yangtze River Cableway cabin crossing the river at golden hour",
       "sourceType": "external",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -2319,12 +2319,10 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/yangtze-river-cableway-queue/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "public/images/attractions/editorial/CREDITS.md names a source publication but does not provide an individual license or author record."
@@ -2498,14 +2496,12 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/ciqikou-vs-longmenhao/",
         "/attractions/shibati-mountain-trails/",
         "/attractions/three-gorges-museum-guide/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "public/images/attractions/editorial/CREDITS.md names a source publication but does not provide an individual license or author record."
@@ -2789,12 +2785,10 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/liziba-monorail-viewpoints/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "public/images/attractions/editorial/CREDITS.md names a source publication but does not provide an individual license or author record."
@@ -2969,7 +2963,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/ciqikou-vs-longmenhao/",
@@ -2980,8 +2973,7 @@
         "/attractions/shibati-mountain-trails/",
         "/attractions/three-gorges-museum-guide/",
         "/attractions/yangtze-river-cableway-queue/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "public/images/attractions/editorial/CREDITS.md names a source publication but does not provide an individual license or author record."
@@ -3258,7 +3250,7 @@
       "height": 860,
       "bytes": 351522,
       "title": "Night",
-      "alt": "Shibati traditional buildings illuminated above the Chongqing skyline",
+      "alt": "Shibati traditional buildings illuminated above the Chongqing skyline at night",
       "sourceType": "external",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -3273,7 +3265,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/ciqikou-vs-longmenhao/",
@@ -3284,8 +3275,7 @@
         "/attractions/shibati-mountain-trails/",
         "/attractions/three-gorges-museum-guide/",
         "/attractions/yangtze-river-cableway-queue/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "public/images/attractions/editorial/CREDITS.md names a source publication but does not provide an individual license or author record."
@@ -3591,7 +3581,7 @@
       "height": 1200,
       "bytes": 632164,
       "title": "Chongqing Night",
-      "alt": "Chongqing",
+      "alt": "A wide night view of Hongyadong and central Chongqing",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -3606,10 +3596,8 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/attractions/",
         "/attractions/hongyadong-night-crowds/",
-        "/image-credits/",
-        "/practical/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Parsed from public/images/attractions/CREDITS.md."
@@ -3985,6 +3973,44 @@
       ],
       "contentAccuracy": "unreviewed",
       "auditNotes": "No individual source, author or license record was found."
+    },
+    {
+      "id": "attractions-hongyadong-youyiy33",
+      "category": "Attractions & Places",
+      "file": "/images/attractions/hongyadong-youyiy33.jpg",
+      "variants": [
+        "/images/attractions/hongyadong-youyiy33-1600.webp",
+        "/images/attractions/hongyadong-youyiy33-480.webp",
+        "/images/attractions/hongyadong-youyiy33-960.jpg",
+        "/images/attractions/hongyadong-youyiy33-960.webp",
+        "/images/attractions/hongyadong-youyiy33-full.webp",
+        "/images/attractions/hongyadong-youyiy33.jpg"
+      ],
+      "format": "jpeg",
+      "width": 3264,
+      "height": 2448,
+      "bytes": 2403867,
+      "title": "Hongyadong in Chongqing",
+      "alt": "Hongyadong illuminated at night in Chongqing, China.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongyadong_in_Chongqing.jpg",
+      "creator": "Youyiy33",
+      "copyrightOwner": "Youyiy33",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Youyiy33, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/attractions/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
     },
     {
       "id": "images-attractions-stories-ciqikou-aerial",
@@ -5023,6 +5049,86 @@
       "auditNotes": "No individual source, author or license record was found."
     },
     {
+      "id": "attractions-three-gorges-museum-justus",
+      "category": "Attractions & Places",
+      "file": "/images/attractions/three-gorges-museum-justus.jpg",
+      "variants": [
+        "/images/attractions/three-gorges-museum-justus-1600.webp",
+        "/images/attractions/three-gorges-museum-justus-480.webp",
+        "/images/attractions/three-gorges-museum-justus-960.jpg",
+        "/images/attractions/three-gorges-museum-justus-960.webp",
+        "/images/attractions/three-gorges-museum-justus-full.webp",
+        "/images/attractions/three-gorges-museum-justus.jpg"
+      ],
+      "format": "jpeg",
+      "width": 3872,
+      "height": 2592,
+      "bytes": 5387995,
+      "title": "Chongqing Three Gorges Museum China",
+      "alt": "The Three Gorges Museum in Chongqing, China.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_Three_Gorges_Museum_China.JPG",
+      "creator": "Eng.Justus Byebirooha",
+      "copyrightOwner": "Eng.Justus Byebirooha",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Eng.Justus Byebirooha, licensed under CC BY-SA 3.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
+      "id": "attractions-wulong-three-natural-bridges-royalcathayan",
+      "category": "Attractions & Places",
+      "file": "/images/attractions/wulong-three-natural-bridges-royalcathayan.jpg",
+      "variants": [
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan-1600.webp",
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan-480.webp",
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan-960.jpg",
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan-960.webp",
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan-full.webp",
+        "/images/attractions/wulong-three-natural-bridges-royalcathayan.jpg"
+      ],
+      "format": "jpeg",
+      "width": 4320,
+      "height": 3240,
+      "bytes": 4205655,
+      "title": "Three Natural Bridges",
+      "alt": "The natural limestone bridges in Wulong Karst, Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges.jpg",
+      "creator": "RoyalCathayan",
+      "copyrightOwner": "RoyalCathayan",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by RoyalCathayan, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
       "id": "images-chongqing-map-preview-mobile",
       "category": "Home, Maps & Shared",
       "file": "/images/chongqing-map-preview-mobile.svg",
@@ -5473,7 +5579,7 @@
       "height": 902,
       "bytes": 155680,
       "title": "Weather Fog",
-      "alt": "A misty Chongqing skyline in wet weather",
+      "alt": "Chongqing skyline fading into winter fog",
       "sourceType": "wikimedia",
       "sourceUrl": "",
       "creator": "yeung ming",
@@ -7120,6 +7226,44 @@
       "auditNotes": "No individual source, author or license record was found."
     },
     {
+      "id": "home-hongyadong-lianguanlun",
+      "category": "Home, Maps & Shared",
+      "file": "/images/home/hongyadong-lianguanlun.jpg",
+      "variants": [
+        "/images/home/hongyadong-lianguanlun-1600.webp",
+        "/images/home/hongyadong-lianguanlun-480.webp",
+        "/images/home/hongyadong-lianguanlun-960.jpg",
+        "/images/home/hongyadong-lianguanlun-960.webp",
+        "/images/home/hongyadong-lianguanlun-full.webp",
+        "/images/home/hongyadong-lianguanlun.jpg"
+      ],
+      "format": "jpeg",
+      "width": 4128,
+      "height": 6192,
+      "bytes": 7372672,
+      "title": "Hongyadong night lights Chongqing",
+      "alt": "Hongyadong's illuminated stilted buildings beside the river at night in Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hongyadong_night_lights_Chongqing.jpg",
+      "creator": "Lianguanlun",
+      "copyrightOwner": "Lianguanlun",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Lianguanlun, licensed under CC BY 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
       "id": "images-home-questions-adapt",
       "category": "Home, Maps & Shared",
       "file": "/images/home-questions/adapt-960.jpg",
@@ -8218,7 +8362,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/404.html",
         "/about/",
         "/affiliate-disclosure/",
@@ -8245,7 +8388,7 @@
       "height": 418,
       "bytes": 216390,
       "title": "Wulong",
-      "alt": "A limestone natural bridge and forested gorge in Wulong Karst",
+      "alt": "A dramatic limestone arch in the Wulong landscape",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8260,14 +8403,130 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
-        "/attractions/",
         "/guides/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Parsed from public/images/places/CREDITS.md."
+    },
+    {
+      "id": "places-changjiang-cableway-munich-beer",
+      "category": "Attractions & Places",
+      "file": "/images/places/changjiang-cableway-munich-beer.jpg",
+      "variants": [
+        "/images/places/changjiang-cableway-munich-beer-1600.webp",
+        "/images/places/changjiang-cableway-munich-beer-480.webp",
+        "/images/places/changjiang-cableway-munich-beer-960.jpg",
+        "/images/places/changjiang-cableway-munich-beer-960.webp",
+        "/images/places/changjiang-cableway-munich-beer-full.webp",
+        "/images/places/changjiang-cableway-munich-beer.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1440,
+      "height": 960,
+      "bytes": 1736863,
+      "title": "Chongqing Changjiang Cableway",
+      "alt": "The Yangtze River Cableway crossing the Yangtze River in Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_Changjiang_Cableway.jpg",
+      "creator": "慕尼黑啤酒",
+      "copyrightOwner": "慕尼黑啤酒",
+      "licenseName": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by 慕尼黑啤酒, licensed under CC BY 3.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
+      "id": "places-chongqing-center-oliver-ren",
+      "category": "Attractions & Places",
+      "file": "/images/places/chongqing-center-oliver-ren.jpg",
+      "variants": [
+        "/images/places/chongqing-center-oliver-ren-1600.webp",
+        "/images/places/chongqing-center-oliver-ren-480.webp",
+        "/images/places/chongqing-center-oliver-ren-960.jpg",
+        "/images/places/chongqing-center-oliver-ren-960.webp",
+        "/images/places/chongqing-center-oliver-ren-full.webp",
+        "/images/places/chongqing-center-oliver-ren.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1601,
+      "height": 901,
+      "bytes": 1464951,
+      "title": "Chongqing center",
+      "alt": "Panoramic skyline of Chongqing photographed from Nanshan.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_center.jpg",
+      "creator": "Oliver Ren",
+      "copyrightOwner": "Oliver Ren",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Oliver Ren, licensed under CC BY-SA 3.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/image-credits/",
+        "/places/",
+        "/practical/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
+      "id": "places-ciqikou-willi-weasel",
+      "category": "Attractions & Places",
+      "file": "/images/places/ciqikou-willi-weasel.jpg",
+      "variants": [
+        "/images/places/ciqikou-willi-weasel-1600.webp",
+        "/images/places/ciqikou-willi-weasel-480.webp",
+        "/images/places/ciqikou-willi-weasel-960.jpg",
+        "/images/places/ciqikou-willi-weasel-960.webp",
+        "/images/places/ciqikou-willi-weasel-full.webp",
+        "/images/places/ciqikou-willi-weasel.jpg"
+      ],
+      "format": "jpeg",
+      "width": 4624,
+      "height": 3472,
+      "bytes": 6599701,
+      "title": "Street in the Old Town of Ciqikou",
+      "alt": "A traditional street scene in Ciqikou Ancient Town, Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street_in_the_Old_Town_of_Ciqikou.jpg",
+      "creator": "Willi Weasel",
+      "copyrightOwner": "Willi Weasel",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Willi Weasel, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
     },
     {
       "id": "images-places-experiences-city-icons",
@@ -8318,7 +8577,7 @@
       "height": 860,
       "bytes": 544452,
       "title": "Nature Day Trips",
-      "alt": "A dramatic limestone gorge in Wulong Karst",
+      "alt": "",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8333,8 +8592,7 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Parsed from public/images/places/CREDITS.md."
@@ -8353,7 +8611,7 @@
       "height": 750,
       "bytes": 510514,
       "title": "Old Streets",
-      "alt": "A stone lane and traditional shops in old Chongqing",
+      "alt": "Visitors walking through the stepped lanes of an old Chongqing neighborhood",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8369,8 +8627,7 @@
       "reviewStatus": "pending",
       "usedOn": [
         "/guides/",
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Parsed from public/images/places/CREDITS.md."
@@ -8527,7 +8784,7 @@
       "height": 399,
       "bytes": 154054,
       "title": "Brief Hero",
-      "alt": "Aerial view of the Yangtze and Jialing rivers meeting around central Chongqing",
+      "alt": "",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8542,11 +8799,50 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/image-credits/",
-        "/places/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Parsed from public/images/places/CREDITS.md."
+    },
+    {
+      "id": "places-liziba-chen-hualin",
+      "category": "Attractions & Places",
+      "file": "/images/places/liziba-monorail-chen-hualin.jpg",
+      "variants": [
+        "/images/places/liziba-monorail-chen-hualin-1600.webp",
+        "/images/places/liziba-monorail-chen-hualin-480.webp",
+        "/images/places/liziba-monorail-chen-hualin-960.jpg",
+        "/images/places/liziba-monorail-chen-hualin-960.webp",
+        "/images/places/liziba-monorail-chen-hualin-full.webp",
+        "/images/places/liziba-monorail-chen-hualin.jpg"
+      ],
+      "format": "jpeg",
+      "width": 3053,
+      "height": 2038,
+      "bytes": 3119104,
+      "title": "A train of Chongqing Rail Transit Line 2 coming through a residential building at Liziba",
+      "alt": "A Chongqing Rail Transit Line 2 train passing through the residential building at Liziba.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba.jpg",
+      "creator": "Chen Hualin (Harveychl)",
+      "copyrightOwner": "Chen Hualin (Harveychl)",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Chen Hualin (Harveychl), licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
     },
     {
       "id": "images-places-map-city-map",
@@ -8988,6 +9284,46 @@
       "auditNotes": "Parsed from public/images/places/CREDITS.md."
     },
     {
+      "id": "places-shibati-suicasmo",
+      "category": "Attractions & Places",
+      "file": "/images/places/shibati-suicasmo.jpg",
+      "variants": [
+        "/images/places/shibati-suicasmo-1600.webp",
+        "/images/places/shibati-suicasmo-480.webp",
+        "/images/places/shibati-suicasmo-960.jpg",
+        "/images/places/shibati-suicasmo-960.webp",
+        "/images/places/shibati-suicasmo-full.webp",
+        "/images/places/shibati-suicasmo.jpg"
+      ],
+      "format": "jpeg",
+      "width": 5184,
+      "height": 3456,
+      "bytes": 8945219,
+      "title": "Eighteen Stairs 20260507",
+      "alt": "The historic stone stairways and buildings of Shibati in Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eighteen_Stairs_20260507.jpg",
+      "creator": "Suicasmo",
+      "copyrightOwner": "Suicasmo",
+      "licenseName": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": false,
+      "attributionText": "Photo by Suicasmo, dedicated to the public domain under CC0 1.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/",
+        "/attractions/",
+        "/image-credits/",
+        "/places/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 01; Cropped and resized for responsive web delivery. Original preserved unmodified."
+    },
+    {
       "id": "images-practical-accessible-elevator",
       "category": "Practical Travel",
       "file": "/images/practical/accessible-elevator-1600.webp",
@@ -9323,7 +9659,7 @@
       "height": 757,
       "bytes": 725940,
       "title": "Practical page Chongqing skyline hero",
-      "alt": "Aerial view of Chongqing",
+      "alt": "",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "User-provided asset",
@@ -9338,8 +9674,7 @@
       "proofPath": "",
       "reviewStatus": "rejected",
       "usedOn": [
-        "/image-credits/",
-        "/practical/"
+        "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Highest priority: explicitly marked as user-provided with source and license to be confirmed. Remove or replace until provenance is supplied."

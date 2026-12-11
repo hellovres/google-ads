@@ -9,6 +9,7 @@ const distRoot = path.join(root, 'dist');
 const registryPath = path.join(root, 'src', 'data', 'images.generated.json');
 const reportPath = path.join(root, 'docs', 'image-audit-report.md');
 const foodCreditsPath = path.join(root, 'src', 'data', 'food-image-credits.json');
+const imageBatch01Path = path.join(root, 'src', 'data', 'image-batch-01.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
@@ -251,6 +252,29 @@ for (const credit of foodCredits) {
   });
 }
 
+const imageBatch01 = JSON.parse(await readFile(imageBatch01Path, 'utf8'));
+for (const asset of imageBatch01.assets) {
+  const capabilities = licenseCapabilities(asset.licenseName);
+  setOverride(asset.fileBase, {
+    id: asset.id,
+    title: asset.title,
+    alt: asset.alt,
+    sourceType: 'wikimedia',
+    sourceUrl: asset.sourceUrl,
+    creator: asset.creator,
+    copyrightOwner: asset.creator,
+    licenseName: normalizeLicense(asset.licenseName),
+    licenseUrl: asset.licenseUrl,
+    ...capabilities,
+    attributionRequired: capabilities.recognized && !/^CC0/i.test(asset.licenseName),
+    attributionText: asset.attributionText,
+    proofPath: asset.sourceUrl,
+    reviewStatus: 'approved',
+    auditNotes: `Reviewed in image replacement batch ${imageBatch01.batch}; ${asset.modificationNote}`,
+    contentAccuracy: 'location-named',
+  });
+}
+
 const creditDirectories = [
   ['public/images/practical/CREDITS.md', 'practical'],
   ['public/images/places/CREDITS.md', 'places'],
@@ -443,7 +467,7 @@ for (const [key, variants] of variantsByGroup) {
   const representative = sortedVariants[0];
   const metadata = await sharp(path.join(publicRoot, representative.file)).metadata();
   const override = overrides.get(key) ?? {};
-  const id = idFor(key);
+  const id = override.id ?? idFor(key);
   idCounts.set(id, (idCounts.get(id) ?? 0) + 1);
   const usedOn = [...(usedOnByGroup.get(key) ?? [])].sort();
   const title = override.title ?? prettify(path.posix.basename(key));

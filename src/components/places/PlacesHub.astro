@@ -7,17 +7,15 @@ import PlacesHero from './PlacesHero.astro';
 import PlacesMap from './PlacesMap.astro';
 import RegionalDestinations from './RegionalDestinations.astro';
 import SuggestedRoutes from './SuggestedRoutes.astro';
-import { enhancedPlaces } from '../../data/places';
+import { enhancedPlaces, getBatchImage } from '../../data/places';
 import '../../styles/places.css';
 
-const heroImage = {
-  src: '/images/places/hero/brief-hero-full.webp',
-  srcset:
-    '/images/places/hero/brief-hero-480.webp 480w, /images/places/hero/brief-hero-full.webp 640w',
-  alt: 'Aerial view of the Yangtze and Jialing rivers meeting around central Chongqing',
-  width: 640,
-  height: 399,
-};
+const heroImage = getBatchImage(
+  'places-chongqing-center-oliver-ren',
+  1600,
+  900,
+  'Panoramic skyline of Chongqing photographed from Nanshan.',
+);
 const mapImage = {
   src: '/images/places/map/city-map-full.webp',
   srcset:

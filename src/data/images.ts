@@ -68,3 +68,24 @@ export const imageCategoryOrder = [
 
 export const getImageAsset = (id: string) =>
   imageAssets.find((asset) => asset.id === id);
+
+export const requireApprovedImage = (id: string) => {
+  const asset = getImageAsset(id);
+  if (!asset || asset.reviewStatus !== 'approved') {
+    throw new Error(`Approved registered image required: ${id}`);
+  }
+  return asset;
+};
+
+export const imageSrcSet = (asset: ImageAsset) =>
+  asset.variants
+    .map((variant) => {
+      const width = variant.match(/-(\d{2,4})(?:x\d+)?\.(?:avif|jpe?g|webp)$/i)?.[1];
+      return width ? `${variant} ${width}w` : '';
+    })
+    .filter(Boolean)
+    .join(', ');
+
+export const imageFallback = (asset: ImageAsset) =>
+  asset.variants.find((variant) => /-960\.(?:jpe?g|webp)$/i.test(variant))
+  ?? asset.file;

@@ -21,6 +21,7 @@ const { image, placeCount, centralCount, regionalCount } = Astro.props;
       alt={image.alt}
       width={image.width}
       height={image.height}
+      style={`object-position:${image.position || 'center'}`}
       loading="eager"
       decoding="async"
       fetchpriority="high"
@@ -47,4 +48,15 @@ const { image, placeCount, centralCount, regionalCount } = Astro.props;
       </dl>
     </div>
   </div>
+  {image.credit && (
+    <a
+      class="places-hero__credit"
+      href={image.credit.sourceUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={image.credit.modificationNote}
+    >
+      Photo by {image.credit.creator} · {image.credit.licenseName}
+    </a>
+  )}
 </header>

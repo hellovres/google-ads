@@ -13,6 +13,8 @@
     "check:content": "node scripts/validate-content.mjs --strict",
     "audit:images": "node scripts/audit-images.mjs",
     "check:images": "node scripts/audit-images.mjs --strict",
+    "fetch:images:batch-01": "node scripts/fetch-image-batch-01.mjs",
+    "report:images:batch-01": "node scripts/report-image-batch-01.mjs",
     "check:qa": "npm run check:content && npm run check:links",
     "inventory:links": "node scripts/inventory-links.mjs"
   },

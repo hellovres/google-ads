@@ -71,6 +71,27 @@
   inset: 0;
 }
 
+.places-hero__credit {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 2;
+  padding: 5px 8px;
+  border: 1px solid rgba(255, 253, 248, 0.24);
+  border-radius: 4px;
+  background: rgba(8, 22, 17, 0.58);
+  color: rgba(255, 253, 248, 0.72);
+  font-size: 0.58rem;
+  line-height: 1.35;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
+.places-hero__credit:hover {
+  color: var(--places-cream);
+  border-color: rgba(255, 253, 248, 0.52);
+}
+
 .places-hero__media {
   z-index: 0;
 }
@@ -409,12 +430,24 @@
 
 .place-card figcaption {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 10px;
   padding: 8px 14px;
   color: var(--muted);
   font-size: 0.57rem;
   line-height: 1.35;
+}
+
+.place-card__credit {
+  flex-basis: 100%;
+  width: fit-content;
+  color: var(--terra);
+  text-decoration: none;
+}
+
+.place-card__credit:hover {
+  text-decoration: underline;
 }
 
 .place-card__body {

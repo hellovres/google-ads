@@ -1,4 +1,5 @@
 import { placeCollection, places, type Place } from './chongqing-places';
+import imageBatch01 from './image-batch-01.json';
 
 export type PlaceExperienceCategoryId =
   | 'city-icons'
@@ -14,6 +15,13 @@ export type PlacesImage = {
   width: number;
   height: number;
   position?: string;
+  credit?: {
+    creator: string;
+    sourceUrl: string;
+    licenseName: string;
+    licenseUrl: string;
+    modificationNote: string;
+  };
 };
 
 export type EnhancedPlace = Place & {
@@ -70,6 +78,29 @@ const image = (
   position,
 });
 
+const batchById = new Map(imageBatch01.assets.map((asset) => [asset.id, asset]));
+
+export const getBatchImage = (
+  assetId: string,
+  width: number,
+  height: number,
+  alt: string,
+  position = 'center',
+): PlacesImage => {
+  const asset = batchById.get(assetId);
+  if (!asset) throw new Error(`Missing image batch asset: ${assetId}`);
+  return {
+    ...image(asset.fileBase, width, height, alt, position),
+    credit: {
+      creator: asset.creator,
+      sourceUrl: asset.sourceUrl,
+      licenseName: asset.licenseName,
+      licenseUrl: asset.licenseUrl,
+      modificationNote: asset.modificationNote,
+    },
+  };
+};
+
 const mapsUrl = (place: Place) => {
   const [longitude, latitude] = place.coordinates;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -85,14 +116,14 @@ const placeImages: Record<string, PlacesImage> = {
     'Hongyadong illuminated above the Jialing River at night',
     'center 52%',
   ),
-  liziba: image(
-    '/images/attractions/editorial/liziba/hero',
+  liziba: getBatchImage(
+    'places-liziba-chen-hualin',
     1288,
     860,
     'A Chongqing Monorail Line 2 train passing through the Liziba residential building',
   ),
-  ciqikou: image(
-    '/images/attractions/editorial/ciqikou/street',
+  ciqikou: getBatchImage(
+    'places-ciqikou-willi-weasel',
     1290,
     860,
     'A traditional commercial street lined with shops in Ciqikou Ancient Town',
@@ -103,14 +134,14 @@ const placeImages: Record<string, PlacesImage> = {
     860,
     'Kuixinglou walkway connecting the traditional square with the office building',
   ),
-  cableway: image(
-    '/images/attractions/editorial/cableway/hero',
+  cableway: getBatchImage(
+    'places-changjiang-cableway-munich-beer',
     1147,
     860,
     'A Yangtze River Cableway cabin crossing the river at golden hour',
   ),
-  shibati: image(
-    '/images/attractions/editorial/shibati/night',
+  shibati: getBatchImage(
+    'places-shibati-suicasmo',
     1528,
     860,
     'Shibati traditional buildings illuminated above the Chongqing skyline',
@@ -129,16 +160,16 @@ const placeImages: Record<string, PlacesImage> = {
     width: 1600,
     height: 1067,
   },
-  'three-gorges-museum': image(
-    '/images/attractions/editorial/museum/exterior',
-    800,
-    450,
+  'three-gorges-museum': getBatchImage(
+    'attractions-three-gorges-museum-justus',
+    1600,
+    1071,
     'The entrance of the Chongqing China Three Gorges Museum',
   ),
-  wulong: image(
-    '/images/places/beyond/wulong',
-    650,
-    418,
+  wulong: getBatchImage(
+    'attractions-wulong-three-natural-bridges-royalcathayan',
+    1600,
+    1200,
     'A limestone natural bridge and forested gorge in Wulong Karst',
   ),
   dazu: {
@@ -382,8 +413,8 @@ export const experienceCategories: ExperienceCategory[] = [
     number: '02',
     title: 'Old Streets',
     description: 'Historic lanes, stone stairs and local life.',
-    image: image(
-      '/images/places/experiences/old-streets',
+    image: getBatchImage(
+      'places-shibati-suicasmo',
       1000,
       750,
       'A stone lane and traditional shops in old Chongqing',
@@ -418,8 +449,8 @@ export const experienceCategories: ExperienceCategory[] = [
     number: '05',
     title: 'Nature & Day Trips',
     description: 'Mountains, gorges and landscapes beyond central Chongqing.',
-    image: image(
-      '/images/places/experiences/nature-day-trips',
+    image: getBatchImage(
+      'attractions-wulong-three-natural-bridges-royalcathayan',
       1147,
       860,
       'A dramatic limestone gorge in Wulong Karst',
