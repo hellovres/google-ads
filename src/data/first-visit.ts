@@ -177,7 +177,7 @@ export const firstVisitFieldNotes: FirstVisitFieldNote[] = [
   {
     label: 'Weather & packing',
     title: 'Weather and footwear matter more than the photo plan.',
-    imageBase: '/images/first-visit/weather-fog',
+    imageBase: '/images/shared/chongqing-fog-yeung-ming',
     imageAlt: 'Chongqing skyline in fog',
     imageCredit: 'yeung ming',
     bullets: [

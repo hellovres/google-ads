@@ -64,7 +64,7 @@ export const seasons: SeasonDecision[] = [
     id: 'winter',
     name: 'Winter',
     months: 'Dec–Feb',
-    image: '/images/first-visit/weather-fog-960.jpg',
+    image: '/images/shared/chongqing-fog-yeung-ming-960.jpg',
     alt: 'Chongqing skyline fading into winter fog',
     temperature: '5–14°C',
     conditions: 'Cool, grey and sometimes foggy',

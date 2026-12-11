@@ -296,6 +296,16 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     padding-bottom: 42px;
   }
 
+  .article-header--portrait .article-header__grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.72fr);
+    align-items: start;
+    gap: clamp(30px, 5vw, 60px);
+  }
+
+  .article-header--portrait .article-hero :global(img) {
+    aspect-ratio: 4 / 5;
+  }
+
   .article-header--place .article-header__grid {
     gap: 24px;
   }
@@ -329,6 +339,7 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
     .article-header--food .article-header__grid,
     .article-header--itinerary .article-header__grid,
     .article-header--transport .article-header__grid,
+    .article-header--portrait .article-header__grid,
     .article-header--practical .article-header__grid {
       grid-template-columns: 1fr;
       gap: 28px;
@@ -362,6 +373,10 @@ const isStayHub = layout === 'stay' && article.id === 'where-to-stay-chongqing';
 
     .article-header--place .article-title {
       font-size: clamp(2.4rem, 9vw, 3.7rem);
+    }
+
+    .article-header--portrait .article-hero :global(img) {
+      aspect-ratio: 4 / 5;
     }
   }
 

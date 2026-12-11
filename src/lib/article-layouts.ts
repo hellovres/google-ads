@@ -7,6 +7,7 @@ export const articleLayoutIds = [
   'food',
   'itinerary',
   'place',
+  'portrait',
   'practical',
 ] as const;
 
@@ -55,6 +56,11 @@ export const articleLayoutMeta: Record<ResolvedArticleLayout, ArticleLayoutMeta>
     heroAspect: '21 / 10',
     quickFactsPlacement: 'band',
   },
+  portrait: {
+    label: 'Place brief',
+    heroAspect: '4 / 5',
+    quickFactsPlacement: 'band',
+  },
   practical: {
     label: 'Practical brief',
     heroAspect: '16 / 9',
@@ -77,7 +83,7 @@ const articleOverrides: Record<string, ResolvedArticleLayout> = {
   'hotels-foreign-passport': 'stay',
   'metro-didi-guide': 'transport',
   'chongqing-airport-to-city': 'transport',
-  'jiefangbei-guide': 'place',
+  'jiefangbei-guide': 'portrait',
   'fuling-816-day-trip': 'place',
   'dazu-rock-carvings-day-trip': 'place',
   'wulong-day-trip': 'place',

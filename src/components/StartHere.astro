@@ -1,4 +1,8 @@
 ---
+import { imageFallback, imageSrcSet, requireApprovedImage } from '../data/images';
+
+const rafflesCityImage = requireApprovedImage('attractions-raffles-city-chongqing-suicasmo');
+
 const decisions = [
   {
     index: '01',
@@ -8,6 +12,7 @@ const decisions = [
     note: 'Seasons, rain, heat and the crowd calendar that changes a trip.',
     href: '/guides/best-time-to-visit-chongqing/',
     image: 'book-when',
+    asset: null,
     alt: 'A Chongqing monorail passing through spring blossoms above the river',
   },
   {
@@ -18,6 +23,7 @@ const decisions = [
     note: 'Jiefangbei, Guanyinqiao or the riverfront, judged by access.',
     href: '/guides/where-to-stay-chongqing/',
     image: 'book-stay',
+    asset: rafflesCityImage,
     alt: 'A wide river view of central Chongqing, Raffles City and the Jiefangbei skyline',
   },
   {
@@ -28,6 +34,7 @@ const decisions = [
     note: 'Metro exits, Didi, transfers and the reality of 8D terrain.',
     href: '/practical/metro-didi-guide/',
     image: 'book-navigate',
+    asset: null,
     alt: 'A Chongqing monorail crossing a bridge in front of high-rise apartment towers',
   },
   {
@@ -38,6 +45,7 @@ const decisions = [
     note: 'Hotpot, xiaomian and how to order without panic.',
     href: '/food/15-foods-to-try-chongqing/',
     image: 'book-eat',
+    asset: null,
     alt: 'A collage of six Chongqing dishes, including hotpot, noodles and Mao Xuewang',
   },
 ];
@@ -91,14 +99,16 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
             <picture class="decision-row__media">
               <source
                 type="image/webp"
-                srcset={`/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
+                srcset={item.asset
+                  ? imageSrcSet(item.asset)
+                  : `/images/home-questions/${item.image}-480.webp 480w, /images/home-questions/${item.image}-960.webp 960w`}
                 sizes="(max-width: 560px) 100px, (max-width: 1040px) 150px, 140px"
               />
               <img
-                src={`/images/home-questions/${item.image}-960.jpg`}
+                src={item.asset ? imageFallback(item.asset) : `/images/home-questions/${item.image}-960.jpg`}
                 alt={item.alt}
-                width="960"
-                height="640"
+                width={item.asset?.width ?? 960}
+                height={item.asset?.height ?? 640}
                 loading="lazy"
                 decoding="async"
               />
@@ -108,6 +118,7 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
               <strong>{item.title}</strong>
               <span class="decision-row__answer">{item.answer}</span>
               <span class="decision-row__note">{item.note}</span>
+              {item.asset && <span class="decision-row__credit">{item.asset.attributionText}</span>}
               <span class="decision-row__cta">Read the guide <span aria-hidden="true">→</span></span>
             </span>
           </a>
@@ -327,6 +338,12 @@ const [featuredDecision, ...secondaryDecisions] = decisions;
     color: var(--muted);
     font-size: 0.7rem;
     line-height: 1.45;
+  }
+
+  .decision-row__credit {
+    color: var(--muted);
+    font-size: 0.58rem;
+    line-height: 1.35;
   }
 
   .decision-row__cta {

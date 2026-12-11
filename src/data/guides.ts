@@ -104,8 +104,8 @@ export const decisionCards = [
     question: 'When should you go?',
     answer: 'Compare heat, rain, fog, crowds and the walking conditions in each season.',
     image: {
-      src: '/images/first-visit/weather-fog-960.webp',
-      srcset: '/images/first-visit/weather-fog-480.webp 480w, /images/first-visit/weather-fog-960.webp 960w, /images/first-visit/weather-fog-1600.webp 1600w',
+      src: '/images/shared/chongqing-fog-yeung-ming-960.webp',
+      srcset: '/images/shared/chongqing-fog-yeung-ming-480.webp 480w, /images/shared/chongqing-fog-yeung-ming-960.webp 960w, /images/shared/chongqing-fog-yeung-ming-1600.webp 1600w',
       alt: 'The Chongqing skyline layered in fog and mist',
     },
   },
@@ -275,8 +275,8 @@ export const travelStyleCards = [
     title: 'Keep a flexible plan for wet weather.',
     description: 'Swap exposed viewpoints for museums, malls, food stops and shorter transfers.',
     image: {
-      src: '/images/first-visit/weather-fog-960.webp',
-      srcset: '/images/first-visit/weather-fog-480.webp 480w, /images/first-visit/weather-fog-960.webp 960w, /images/first-visit/weather-fog-1600.webp 1600w',
+      src: '/images/shared/chongqing-fog-yeung-ming-960.webp',
+      srcset: '/images/shared/chongqing-fog-yeung-ming-480.webp 480w, /images/shared/chongqing-fog-yeung-ming-960.webp 960w, /images/shared/chongqing-fog-yeung-ming-1600.webp 1600w',
       alt: 'A misty Chongqing skyline in wet weather',
     },
   },

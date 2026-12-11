@@ -5,8 +5,12 @@ category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 7
-heroImage: "/images/art-one-day.svg"
-heroAlt: "Illustrated family route through Chongqing"
+heroImage: "/images/attractions/chongqing-zoo-giant-panda-tarnishedpath-960.webp"
+heroAlt: "A giant panda photographed at Chongqing Zoo."
+heroImageSrcSet: "/images/attractions/chongqing-zoo-giant-panda-tarnishedpath-480.webp 480w, /images/attractions/chongqing-zoo-giant-panda-tarnishedpath-960.webp 960w, /images/attractions/chongqing-zoo-giant-panda-tarnishedpath-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo by TarnishedPath, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Giant_Panda_at_Chongqing_Zoo_image_1.jpg"
 featured: false
 verificationStatus: updated
 quickFacts:

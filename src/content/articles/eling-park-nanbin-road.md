@@ -172,6 +172,23 @@ The riverbanks are where the city looks most like itself.
 
 **Daijiaxiang Trail** follows the old city wall along the cliff above the Jialing River, next to Hongyadong, with the Jiangbeizui towers across the water. It is an easy add-on to a Hongyadong evening.
 
+<div class="article-photo-pair">
+  <figure class="article-photo">
+    <img src="/images/attractions/chongqing-grand-theatre-suicasmo-960.webp" alt="Chongqing Grand Theatre illuminated at night." width="1600" height="1000" loading="lazy" decoding="async" />
+    <figcaption>
+      Chongqing Grand Theatre above the river.
+      <a href="https://commons.wikimedia.org/wiki/File:Chongqing_Grand_Theatre_20260507.jpg" target="_blank" rel="noopener noreferrer">Photo by Suicasmo · CC0 1.0</a>
+    </figcaption>
+  </figure>
+  <figure class="article-photo">
+    <img src="/images/places/qiansimen-bridge-bill-thompson-960.webp" alt="Qiansimen Bridge spanning the river in Chongqing." width="1600" height="1200" loading="lazy" decoding="async" />
+    <figcaption>
+      Qiansimen Bridge from the riverfront.
+      <a href="https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge_(18084953558).jpg" target="_blank" rel="noopener noreferrer">Photo by Bill Thompson · CC BY-SA 2.0</a>
+    </figcaption>
+  </figure>
+</div>
+
 ## Paid decks and the night cruise
 
 If you want a central view without climbing a hill, there are three high-rise decks on the peninsula.

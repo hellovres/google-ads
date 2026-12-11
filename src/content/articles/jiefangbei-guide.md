@@ -5,12 +5,13 @@ category: "guides"
 pubDate: 2026-12-06
 updatedDate: 2026-12-06
 readingTime: 8
-heroImage: "/images/attractions/heroes/jiefangbei-960.webp"
-heroAlt: "Jiefangbei monument and pedestrian square surrounded by Chongqing towers"
-heroImageSrcSet: "/images/attractions/heroes/jiefangbei-480.webp 480w, /images/attractions/heroes/jiefangbei-960.webp 960w, /images/attractions/heroes/jiefangbei-1600.webp 1600w"
+layout: "portrait"
+heroImage: "/images/attractions/jiefangbei-monument-aiden-young-960.webp"
+heroAlt: "The People's Liberation Monument illuminated at night in central Chongqing."
+heroImageSrcSet: "/images/attractions/jiefangbei-monument-aiden-young-480.webp 480w, /images/attractions/jiefangbei-monument-aiden-young-960.webp 960w, /images/attractions/jiefangbei-monument-aiden-young-1600.webp 1600w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: iChongqing"
-heroImageCreditUrl: "https://www.ichongqing.info/attraction/jiefangbei-pedestrian-street/"
+heroImageCredit: "Photo by Aiden Dermot Young, CC0 1.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:The_Monument_to_the_Liberation_of_the_People_at_Midnight.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Metro exits, the monument history and the food-street layout were checked against a dated local guide and OpenStreetMap. Shop openings, prices and crowd conditions change constantly, so treat specific vendors as examples rather than guarantees."
@@ -136,6 +137,23 @@ The district is pedestrianized, but the edges are steep. Routes toward Hongyadon
 **Eat at Bayi Food Street.** This is the real attraction. The lane is packed with stalls and small restaurants selling hot and sour noodles, skewers, pig trotters, steamed buns, pressed tofu and cold noodles. It is busy, smoky and loud, and it is the easiest place in the city to try several Chongqing snacks in one go.
 
 **Walk to Hongyadong at dusk.** The route downhill takes about fifteen minutes and ends at the illuminated riverside complex. It is crowded, but the transition from the shopping district to the cliffside lights is one of the city's signature walks.
+
+<div class="article-photo-pair">
+  <figure class="article-photo">
+    <img src="/images/attractions/huguang-guild-hall-zhangzhugang-960.webp" alt="Traditional architecture at Huguang Guild Hall in Chongqing." width="1600" height="1067" loading="lazy" decoding="async" />
+    <figcaption>
+      Huguang Guild Hall.
+      <a href="https://commons.wikimedia.org/wiki/File:Chongqing_Huguang_Huiguan_2014.04.21_13-14-42.jpg" target="_blank" rel="noopener noreferrer">Photo by Zhangzhugang · CC BY-SA 3.0</a>
+    </figcaption>
+  </figure>
+  <figure class="article-photo">
+    <img src="/images/places/dongshuimen-bridge-huguang-howeyyuan-960.webp" alt="Dongshuimen Yangtze River Bridge beside Huguang Guild Hall in Chongqing." width="1600" height="1200" loading="lazy" decoding="async" />
+    <figcaption>
+      Dongshuimen Bridge and the guild hall roofs.
+      <a href="https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg" target="_blank" rel="noopener noreferrer">Photo by HoweyYuan · CC BY-SA 4.0</a>
+    </figcaption>
+  </figure>
+</div>
 
 ## A half-day route
 

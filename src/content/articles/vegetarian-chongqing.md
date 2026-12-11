@@ -182,6 +182,14 @@ Foods to avoid at a mixed hotpot table:
 
 Buddhist temples sometimes operate simple vegetarian canteens. Luohan Temple near Jiefangbei is the best-known central location, but confirm that the kitchen is open to visitors and check the current hours before making a special trip. Temple restaurants can be quiet, inexpensive and very traditional.
 
+<figure class="article-photo article-photo--portrait">
+  <img src="/images/attractions/luohan-temple-huangdan2060-960.webp" alt="Temple halls and an incense burner at Luohan Temple in Chongqing." width="1600" height="2100" loading="lazy" decoding="async" />
+  <figcaption>
+    Luohan Temple near Jiefangbei, where vegetarian meal availability should be checked before visiting.
+    <a href="https://commons.wikimedia.org/wiki/File:Halls_and_Incense_burner,_Luohan_Temple,_21_July_2020.jpg" target="_blank" rel="noopener noreferrer">Photo by Huangdan2060 · CC BY 3.0</a>
+  </figcaption>
+</figure>
+
 Larger shopping districts and newer neighbourhoods also have dedicated vegetarian restaurants. Search for **素食** (sù shí) or **素菜馆** (sù cài guǎn) on a Chinese map app. Read recent reviews and check the opening hours.
 
 A dedicated restaurant is the best choice if you are vegan, have multiple allergies or are travelling with someone who cannot risk cross-contact.
