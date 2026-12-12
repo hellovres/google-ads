@@ -1,0 +1,374 @@
+---
+import Breadcrumbs from '../Breadcrumbs.astro';
+import ResponsiveImage from '../article/ResponsiveImage.astro';
+import '../../styles/culture.css';
+
+type ImageSpec = {
+  src: string;
+  srcset: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+const asset = (base: string, width: number, height: number, alt: string): ImageSpec => ({
+  src: `${base}-960.webp`,
+  srcset: [
+    `${base}-480.webp 480w`,
+    `${base}-960.webp 960w`,
+    width > 960 ? `${base}-full.webp ${width}w` : '',
+  ]
+    .filter(Boolean)
+    .join(', '),
+  alt,
+  width,
+  height,
+});
+
+const greatHall = asset(
+  '/images/culture/architecture/chongqing-great-hall-of-the-people',
+  1600,
+  1200,
+  "The People's Great Hall of Chongqing",
+);
+const baixiangju = asset(
+  '/images/culture/architecture/chongqing-baixiangju-dongshuimen-view',
+  1600,
+  1200,
+  'View of Dongshuimen Bridge from Baixiang Ju in Chongqing',
+);
+const huguang = asset(
+  '/images/culture/architecture/chongqing-huguang-guild-hall-stage',
+  1600,
+  1200,
+  'Traditional theatre stage inside Huguang Guild Hall in Chongqing',
+);
+const kangzhuang = asset(
+  '/images/culture/architecture/chongqing-kangzhuang-old-house',
+  960,
+  1280,
+  'Kangzhuang historic house built in the early 1930s in Chongqing',
+);
+const baigongguan = asset(
+  '/images/culture/history/chongqing-baigongguan',
+  960,
+  1280,
+  'Historic Baigongguan building in Chongqing',
+);
+const zhazidong = asset(
+  '/images/culture/history/chongqing-zhazidong-historic-site',
+  1600,
+  1200,
+  'Historic Zhazidong site in Chongqing',
+);
+const palaceMemorial = asset(
+  '/images/culture/history/chongqing-palace-museum-relocation-memorial',
+  1600,
+  800,
+  'Historic building of the Palace Museum Relocation Memorial in Chongqing',
+);
+const yangResidence = asset(
+  '/images/culture/architecture/chongqing-tongnan-yang-family-residence',
+  1600,
+  1200,
+  'Entrance to Yang Family Residence in Shuangjiang, Tongnan, Chongqing',
+);
+const ciqikouDwelling = asset(
+  '/images/culture/architecture/chongqing-ciqikou-old-dwelling',
+  1600,
+  1200,
+  'Traditional old dwelling in Ciqikou, Chongqing',
+);
+const huangjueping = asset(
+  '/images/culture/art/chongqing-huangjueping-graffiti',
+  1600,
+  266,
+  'Graffiti-covered street in Huangjueping, Chongqing',
+);
+---
+
+<article class="culture-page">
+  <header class="culture-hero">
+    <div class="wrap culture-hero__grid">
+      <div class="culture-hero__copy">
+        <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Culture & heritage' }]} />
+        <span class="eyebrow culture-kicker">Culture & heritage</span>
+        <h1 class="display">Read the city <em>in layers.</em></h1>
+        <p class="culture-hero__deck">
+          The architecture, memorials and everyday places that give Chongqing its depth.
+        </p>
+        <p class="culture-hero__lead">
+          From guild halls and hillside homes to wartime history and changing street art, these places
+          reward a slower look.
+        </p>
+        <a class="btn is-light" href="#architecture">Begin with the city <span class="arrow" aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="culture-hero__media">
+        <ResponsiveImage
+          src={greatHall.src}
+          srcset={greatHall.srcset}
+          alt={greatHall.alt}
+          width={greatHall.width}
+          height={greatHall.height}
+          sizes="(max-width: 860px) 100vw, 54vw"
+          priority
+        />
+        <figcaption>
+          The People&apos;s Great Hall, one of Chongqing&apos;s defining civic landmarks.
+          <a href="https://commons.wikimedia.org/wiki/File:The_People%27s_Great_Hall_of_Chongqing.jpg" target="_blank" rel="noopener noreferrer">
+            Photo: 星星 (Qiu Xingxiang) · CC BY-SA 4.0
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section id="architecture" class="culture-section culture-architecture" aria-labelledby="architecture-title">
+    <div class="wrap">
+      <div class="culture-section__head">
+        <div>
+          <span class="culture-kicker">01 / Architecture</span>
+          <h2 id="architecture-title">Buildings that explain the mountain city.</h2>
+        </div>
+        <p>
+          Look for how entrances, bridges and courtyards solve the problem of building across slopes,
+          rivers and dense neighborhoods.
+        </p>
+      </div>
+
+      <div class="culture-architecture__grid">
+        <figure class="culture-feature culture-feature--baixiang">
+          <img
+            src={baixiangju.src}
+            srcset={baixiangju.srcset}
+            sizes="(max-width: 760px) 100vw, 62vw"
+            alt={baixiangju.alt}
+            width={baixiangju.width}
+            height={baixiangju.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Mountain-city space</span>
+            <h3>Baixiang Ju and the view toward Dongshuimen</h3>
+            <p>
+              A residential building becomes a viewing point for the bridge and the stacked streets
+              around it. This is a view from the building, not a photograph of its interior.
+            </p>
+          </figcaption>
+        </figure>
+
+        <div class="culture-architecture__side">
+          <figure class="culture-small-card">
+            <img
+              src={huguang.src}
+              srcset={huguang.srcset}
+              sizes="(max-width: 760px) 100vw, 30vw"
+              alt={huguang.alt}
+              width={huguang.width}
+              height={huguang.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span class="culture-card__label">Guild hall culture</span>
+              <h3>Huguang Guild Hall</h3>
+              <p>The theatre stage survives as a record of merchant networks, performance and civic life.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="culture-small-card culture-small-card--portrait">
+            <img
+              src={kangzhuang.src}
+              srcset={kangzhuang.srcset}
+              sizes="(max-width: 760px) 100vw, 24vw"
+              alt={kangzhuang.alt}
+              width={kangzhuang.width}
+              height={kangzhuang.height}
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span class="culture-card__label">Small relic</span>
+              <h3>Kangzhuang old house</h3>
+              <p>A modest 1930s building record; the source image is intentionally kept small.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memory" class="culture-section culture-memory" aria-labelledby="memory-title">
+    <div class="wrap">
+      <div class="culture-section__head">
+        <div>
+          <span class="culture-kicker">02 / Memory & history</span>
+          <h2 id="memory-title">Visit difficult history with care.</h2>
+        </div>
+        <p>
+          Baigongguan and Zhazidong are historical memorial sites, not entertainment attractions.
+          Read the interpretation panels, follow site rules and allow space for reflection.
+        </p>
+      </div>
+
+      <div class="culture-memory__grid">
+        <figure class="culture-history-card">
+          <img
+            src={baigongguan.src}
+            srcset={baigongguan.srcset}
+            sizes="(max-width: 680px) 100vw, 25vw"
+            alt={baigongguan.alt}
+            width={baigongguan.width}
+            height={baigongguan.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Red Rock heritage</span>
+            <h3>Baigongguan</h3>
+            <p>Use the site as a place for context and remembrance.</p>
+          </figcaption>
+        </figure>
+        <figure class="culture-history-card">
+          <img
+            src={zhazidong.src}
+            srcset={zhazidong.srcset}
+            sizes="(max-width: 680px) 100vw, 25vw"
+            alt={zhazidong.alt}
+            width={zhazidong.width}
+            height={zhazidong.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Red Rock heritage</span>
+            <h3>Zhazidong</h3>
+            <p>Pair the memorial with Baigongguan only when you have time to engage thoughtfully.</p>
+          </figcaption>
+        </figure>
+        <figure class="culture-memorial">
+          <img
+            src={palaceMemorial.src}
+            srcset={palaceMemorial.srcset}
+            sizes="(max-width: 680px) 100vw, 54vw"
+            alt={palaceMemorial.alt}
+            width={palaceMemorial.width}
+            height={palaceMemorial.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Wartime cultural heritage</span>
+            <h3>Palace Museum Relocation Memorial</h3>
+            <p>
+              In Nan&apos;an, the memorial connects the story of collections moved during the war with
+              Chongqing&apos;s wider wartime history.
+            </p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="residences" class="culture-section culture-residences" aria-labelledby="residences-title">
+    <div class="wrap">
+      <div class="culture-section__head">
+        <div>
+          <span class="culture-kicker">03 / Traditional homes</span>
+          <h2 id="residences-title">A region told through its doorways.</h2>
+        </div>
+        <p>
+          These are not all in the city centre. Yang Family Residence is in Shuangjiang, Tongnan;
+          treat it as a regional day-trip subject.
+        </p>
+      </div>
+
+      <div class="culture-residences__grid">
+        <figure class="culture-residence-lead">
+          <img
+            src={yangResidence.src}
+            srcset={yangResidence.srcset}
+            sizes="(max-width: 760px) 100vw, 58vw"
+            alt={yangResidence.alt}
+            width={yangResidence.width}
+            height={yangResidence.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Tongnan / Shuangjiang</span>
+            <h3>Yang Family Residence</h3>
+            <p>A traditional residence in a district beyond central Chongqing.</p>
+          </figcaption>
+        </figure>
+        <figure class="culture-residence-side">
+          <img
+            src={ciqikouDwelling.src}
+            srcset={ciqikouDwelling.srcset}
+            sizes="(max-width: 760px) 100vw, 34vw"
+            alt={ciqikouDwelling.alt}
+            width={ciqikouDwelling.width}
+            height={ciqikouDwelling.height}
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            <span class="culture-card__label">Ciqikou</span>
+            <h3>An old dwelling</h3>
+            <p>A record of residential architecture, separate from the commercial street scene.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="culture-section culture-art" aria-labelledby="art-title">
+    <div class="wrap">
+      <div class="culture-section__head">
+        <div>
+          <span class="culture-kicker">04 / Contemporary culture</span>
+          <h2 id="art-title">The city keeps changing its surface.</h2>
+        </div>
+        <p>
+          Huangjueping&apos;s graffiti street was photographed in 2007. Use it as a historical point
+          in the story of Chongqing&apos;s art scene, not as a current street guide.
+        </p>
+      </div>
+      <figure class="culture-art__band">
+        <img
+          src={huangjueping.src}
+          srcset={huangjueping.srcset}
+          sizes="(max-width: 760px) 100vw, 100vw"
+          alt={huangjueping.alt}
+          width={huangjueping.width}
+          height={huangjueping.height}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption>
+          Graffiti Street, Huangjueping, photographed in 2007.
+          <a href="https://commons.wikimedia.org/wiki/File:Grafitti_Street,_Tuyajie,_Jiulongpo,_Huangjueping,_Chongqing,_People%27s_Republic_of_China.jpg" target="_blank" rel="noopener noreferrer">
+            Photo: Davidmcbride · CC BY-SA 3.0
+          </a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="culture-section culture-next" aria-labelledby="next-title">
+    <div class="wrap culture-next__grid">
+      <div>
+        <span class="culture-kicker">Continue exploring</span>
+        <h2 id="next-title">Put the places on a map.</h2>
+      </div>
+      <div>
+        <p>
+          Use the Places guide to connect these cultural places with neighborhoods, transport and
+          realistic walking distances.
+        </p>
+        <a class="btn is-light" href="/places/">Explore Places <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</article>

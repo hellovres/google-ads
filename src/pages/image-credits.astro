@@ -39,6 +39,12 @@ const previewFor = (asset: typeof imageAssets[number]) =>
       ?? asset.variants.find((variant) => /-960\.(?:webp|jpe?g)$/i.test(variant))
       ?? asset.file;
 
+const shareAlikeLabel = (asset: typeof imageAssets[number]) => {
+  if (asset.shareAlike) return 'Required for adaptations';
+  if (/^Not documented$/i.test(asset.licenseName)) return 'Not verified';
+  return 'Not required';
+};
+
 const title = 'Image Credits & Licensing';
 const description =
   'A full-site inventory of image sources, creators, licensing status, production usage and outstanding rights-review risks.';
@@ -121,6 +127,7 @@ const description =
                     </div>
                     <div><dt>Commercial</dt><dd>{asset.commercialUseVerified ? 'Verified for the recorded license' : 'Not verified'}</dd></div>
                     <div><dt>Modification</dt><dd>{asset.modificationAllowed ? 'Allowed under recorded license' : 'Not verified'}</dd></div>
+                    <div><dt>ShareAlike</dt><dd>{shareAlikeLabel(asset)}</dd></div>
                     <div><dt>Content</dt><dd>{asset.contentAccuracy.replaceAll('-', ' ')}</dd></div>
                   </dl>
                   {asset.auditNotes && <small>{asset.auditNotes}</small>}

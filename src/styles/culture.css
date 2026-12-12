@@ -1,0 +1,409 @@
+.culture-page {
+  --culture-ink: #18231e;
+  --culture-cream: #fbf7ee;
+  --culture-paper: #eee8dc;
+  --culture-jade: #315f51;
+  --culture-terra: #bc5138;
+  --culture-gold: #dcb75f;
+  --culture-blue: #315c70;
+  --culture-line: rgba(24, 35, 30, 0.18);
+  background: var(--culture-cream);
+  color: var(--culture-ink);
+}
+
+.culture-page .culture-kicker {
+  display: block;
+  color: var(--culture-terra);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.culture-page .culture-hero {
+  overflow: hidden;
+  color: var(--culture-cream);
+  background: var(--culture-ink);
+}
+
+.culture-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: clamp(36px, 6vw, 82px);
+  align-items: center;
+  min-height: 700px;
+  padding-block: 50px;
+}
+
+.culture-hero .breadcrumbs {
+  margin-bottom: 30px;
+  color: rgba(251, 247, 238, 0.55);
+}
+
+.culture-hero .culture-kicker {
+  color: var(--culture-gold);
+}
+
+.culture-hero h1 {
+  margin: 15px 0 18px;
+  font-size: clamp(4rem, 7vw, 6.2rem);
+  line-height: 0.9;
+}
+
+.culture-hero h1 em {
+  color: var(--culture-gold);
+  font-style: italic;
+}
+
+.culture-hero__deck {
+  max-width: 540px;
+  color: var(--culture-gold);
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  line-height: 1.18;
+}
+
+.culture-hero__lead {
+  max-width: 520px;
+  margin-top: 16px;
+  color: rgba(251, 247, 238, 0.72);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.culture-hero .btn {
+  margin-top: 25px;
+}
+
+.culture-hero__media {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(251, 247, 238, 0.25);
+  background: #0d1713;
+}
+
+.culture-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.culture-hero__media figcaption,
+.culture-feature figcaption,
+.culture-small-card figcaption,
+.culture-history-card figcaption,
+.culture-memorial figcaption,
+.culture-residence-lead figcaption,
+.culture-residence-side figcaption,
+.culture-art__band figcaption {
+  display: grid;
+  gap: 6px;
+}
+
+.culture-hero__media figcaption {
+  padding: 13px 16px;
+  color: rgba(251, 247, 238, 0.62);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.culture-hero__media figcaption a,
+.culture-art__band figcaption a {
+  color: inherit;
+  text-underline-offset: 0.15em;
+}
+
+.culture-section {
+  padding-block: clamp(70px, 8vw, 108px);
+  border-bottom: 1px solid var(--culture-line);
+}
+
+.culture-section__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.55fr);
+  gap: 30px 64px;
+  align-items: end;
+  margin-bottom: 38px;
+}
+
+.culture-section__head h2 {
+  max-width: 850px;
+  margin-top: 11px;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 5vw, 4.6rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.97;
+}
+
+.culture-section__head > p {
+  max-width: 480px;
+  color: #5c6962;
+  font-size: 0.88rem;
+  line-height: 1.62;
+}
+
+.culture-architecture__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 18px;
+}
+
+.culture-feature,
+.culture-small-card,
+.culture-history-card,
+.culture-memorial,
+.culture-residence-lead,
+.culture-residence-side {
+  margin: 0;
+  overflow: hidden;
+  background: var(--culture-paper);
+}
+
+.culture-feature img,
+.culture-small-card img,
+.culture-history-card img,
+.culture-memorial img,
+.culture-residence-lead img,
+.culture-residence-side img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.culture-feature--baixiang img {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-feature figcaption {
+  padding: 24px;
+}
+
+.culture-card__label {
+  color: var(--culture-terra);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.culture-feature h3,
+.culture-small-card h3,
+.culture-history-card h3,
+.culture-memorial h3,
+.culture-residence-lead h3,
+.culture-residence-side h3 {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 400;
+  line-height: 1.03;
+}
+
+.culture-feature p,
+.culture-small-card p,
+.culture-history-card p,
+.culture-memorial p,
+.culture-residence-lead p,
+.culture-residence-side p {
+  color: #5f6b63;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.culture-architecture__side {
+  display: grid;
+  gap: 18px;
+}
+
+.culture-small-card img {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-small-card--portrait img {
+  aspect-ratio: 3 / 4;
+}
+
+.culture-small-card figcaption {
+  padding: 18px;
+}
+
+.culture-memory {
+  background: var(--culture-paper);
+}
+
+.culture-memory__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.culture-history-card img {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-history-card figcaption,
+.culture-memorial figcaption {
+  padding: 20px;
+}
+
+.culture-memorial {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(250px, 0.75fr);
+  align-items: stretch;
+}
+
+.culture-memorial img {
+  height: 100%;
+  min-height: 260px;
+}
+
+.culture-memorial figcaption {
+  align-content: center;
+}
+
+.culture-residences {
+  background: var(--culture-cream);
+}
+
+.culture-residences__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  gap: 18px;
+}
+
+.culture-residence-lead img {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-residence-side img {
+  aspect-ratio: 4 / 3;
+}
+
+.culture-residence-lead figcaption,
+.culture-residence-side figcaption {
+  padding: 20px;
+}
+
+.culture-art {
+  padding-bottom: clamp(34px, 5vw, 58px);
+  background: var(--culture-blue);
+  color: var(--culture-cream);
+}
+
+.culture-art .culture-kicker {
+  color: var(--culture-gold);
+}
+
+.culture-art .culture-section__head > p {
+  color: rgba(251, 247, 238, 0.7);
+}
+
+.culture-art__band {
+  margin: 0;
+}
+
+.culture-art__band img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 6 / 1;
+  object-fit: cover;
+}
+
+.culture-art__band figcaption {
+  padding-top: 12px;
+  color: rgba(251, 247, 238, 0.62);
+  font-size: 0.65rem;
+}
+
+.culture-next {
+  background: var(--culture-ink);
+  color: var(--culture-cream);
+}
+
+.culture-next__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 32px 72px;
+  align-items: end;
+}
+
+.culture-next .culture-kicker {
+  color: var(--culture-gold);
+}
+
+.culture-next h2 {
+  margin-top: 11px;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.97;
+}
+
+.culture-next p {
+  max-width: 520px;
+  color: rgba(251, 247, 238, 0.68);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .culture-hero__grid,
+  .culture-section__head,
+  .culture-architecture__grid,
+  .culture-next__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-hero__grid {
+    min-height: 0;
+  }
+
+  .culture-hero__media {
+    order: -1;
+  }
+
+  .culture-memorial {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-memorial img {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .culture-page .culture-section {
+    padding-block: 62px;
+  }
+
+  .culture-hero h1 {
+    font-size: clamp(3.3rem, 13vw, 4.8rem);
+  }
+
+  .culture-section__head h2,
+  .culture-next h2 {
+    font-size: clamp(2.45rem, 11vw, 3.5rem);
+  }
+
+  .culture-memory__grid,
+  .culture-residences__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .culture-feature figcaption,
+  .culture-small-card figcaption,
+  .culture-history-card figcaption,
+  .culture-memorial figcaption,
+  .culture-residence-lead figcaption,
+  .culture-residence-side figcaption {
+    padding: 17px;
+  }
+
+  .culture-art__band img {
+    aspect-ratio: 3 / 1;
+  }
+}

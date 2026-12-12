@@ -14,6 +14,7 @@ const imageBatch02Path = path.join(root, 'src', 'data', 'image-batch-02.json');
 const imageBatch03Path = path.join(root, 'src', 'data', 'image-batch-03.json');
 const imageBatch04Path = path.join(root, 'src', 'data', 'image-batch-04.json');
 const imageBatch05Path = path.join(root, 'src', 'data', 'image-batch-05.json');
+const imageBatch06Path = path.join(root, 'src', 'data', 'image-batch-06.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
@@ -114,6 +115,7 @@ const licenseCapabilities = (license) => {
     commercialUseVerified: recognized && !/-NC/i.test(normalized),
     modificationAllowed: recognized && !/-ND/i.test(normalized),
     attributionRequired: recognized && !/^(CC0|Public domain)/i.test(normalized),
+    shareAlike: recognized && /^CC BY-SA/i.test(normalized),
   };
 };
 
@@ -274,6 +276,7 @@ const applyBatchOverrides = async (batchPath) => {
       ...capabilities,
       attributionRequired: capabilities.recognized && !/^CC0/i.test(asset.licenseName),
       attributionText: asset.attributionText,
+      acquiredAt: asset.acquiredAt ?? imageBatch.acquiredAt ?? '',
       proofPath: asset.sourceUrl,
       reviewStatus: asset.reviewStatus ?? 'approved',
       auditNotes: [
@@ -340,7 +343,7 @@ for (const [relativeFile, directory] of creditDirectories) {
   }
 }
 
-for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path, imageBatch04Path, imageBatch05Path]) {
+for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path, imageBatch04Path, imageBatch05Path, imageBatch06Path]) {
   await applyBatchOverrides(batchPath);
 }
 
@@ -468,6 +471,7 @@ const categoryFor = (key) => {
   if (key.startsWith('/images/articles/food/')) return 'Food & Culture';
   if (key.startsWith('/images/first-visit/')) return 'First-time Guides';
   if (key.startsWith('/images/practical/')) return 'Practical Travel';
+  if (key.startsWith('/images/culture/')) return 'Culture & Heritage';
   if (key.startsWith('/images/attractions/') || key.startsWith('/images/places/')) return 'Attractions & Places';
   if (key.startsWith('/images/articles/') || key.startsWith('/images/guides/')) return 'Guides & Articles';
   return 'Home, Maps & Shared';
@@ -507,9 +511,10 @@ for (const [key, variants] of variantsByGroup) {
     commercialUseVerified: override.commercialUseVerified ?? false,
     modificationAllowed: override.modificationAllowed ?? false,
     attributionRequired: override.attributionRequired ?? false,
+    shareAlike: override.shareAlike ?? false,
     attributionText: override.attributionText ?? '',
-    acquiredAt: '',
-    proofPath: '',
+    acquiredAt: override.acquiredAt ?? '',
+    proofPath: override.proofPath ?? '',
     reviewStatus,
     usedOn,
     contentAccuracy: override.contentAccuracy ?? 'unreviewed',
@@ -539,6 +544,7 @@ for (const [url, pages] of externalReferences) {
     commercialUseVerified: false,
     modificationAllowed: false,
     attributionRequired: false,
+    shareAlike: false,
     attributionText: '',
     acquiredAt: '',
     proofPath: '',

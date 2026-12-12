@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-12T11:28:50.028Z
+Generated: 2026-12-12T12:29:10.660Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 
@@ -8,13 +8,13 @@ This is an evidence-based inventory and risk classification. It does not assert 
 
 | Metric | Count |
 | --- | ---: |
-| Local image files | 976 |
-| Logical image assets | 302 |
-| Assets referenced on built pages | 189 |
+| Local image files | 1034 |
+| Logical image assets | 312 |
+| Assets referenced on built pages | 199 |
 | Assets with an external source type | 36 |
 | Remote image references | 0 |
 | Assets used on multiple pages | 79 |
-| Approved | 122 |
+| Approved | 132 |
 | Pending | 81 |
 | Unknown | 97 |
 | Rejected | 2 |
@@ -125,6 +125,7 @@ These assets may be legally usable, but their imagery does not represent a Chong
 | `images-attractions-stories-wulong-bridges` | Wulong Bridges | UNKNOWN | Not documented | Not documented | /itineraries/wulong-day-trip/ |
 | `images-attractions-stories-wulong-gorge` | Wulong Gorge | UNKNOWN | Not documented | Not documented | /itineraries/wulong-day-trip/ |
 | `images-attractions-stories-wulong-inn` | Wulong Inn | UNKNOWN | Not documented | Not documented | /itineraries/wulong-day-trip/ |
+| `culture-great-hall-of-the-people` | The People's Great Hall of Chongqing | APPROVED | 星星 (Qiu Xingxiang) | CC BY-SA 4.0 | /culture/ |
 | `images-first-visit-before-you-go` | Before You Go | UNKNOWN | Not documented | Not documented | /first-visit/ |
 | `images-first-visit-og-chongqing-guide` | Og Chongqing Guide | UNKNOWN | Not documented | Not documented | /first-visit/ |
 | `images-home-questions-arrive` | Arrive | UNKNOWN | Not documented | Not documented | / |
@@ -134,7 +135,6 @@ These assets may be legally usable, but their imagery does not represent a Chong
 | `images-home-questions-connect` | Connect | UNKNOWN | Not documented | Not documented | / |
 | `images-home-questions-eat-theme` | Eat Theme | UNKNOWN | Not documented | Not documented | / |
 | `images-home-questions-plan` | Plan | UNKNOWN | Not documented | Not documented | / |
-| `images-home-questions-plan-trip` | Plan Trip | UNKNOWN | Not documented | Not documented | / |
 
 ## Validation Findings
 

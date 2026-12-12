@@ -315,6 +315,23 @@
   line-height: 1.48;
 }
 
+.places-experience__culture-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--places-terra-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--places-terra);
+  padding-bottom: 3px;
+}
+
+.places-experience__culture-link:hover {
+  color: var(--places-terra);
+}
+
 /* Map section */
 .places-map-section {
   padding-top: clamp(68px, 8vw, 116px);

@@ -15,6 +15,24 @@ export const GET: APIRoute = async () => {
       keywords: ['Chongqing places', ...places.flatMap((place) => [place.name, place.zh, place.area])],
     },
     {
+      title: 'Chongqing Culture & Heritage',
+      description:
+        'Historic architecture, traditional homes, wartime memory and contemporary street culture across Chongqing.',
+      categoryName: 'Culture & Heritage',
+      url: '/culture/',
+      keywords: [
+        'Chongqing culture',
+        'Chongqing heritage',
+        'Chongqing architecture',
+        'Baixiang Ju',
+        'Huguang Guild Hall',
+        'Baigongguan',
+        'Zhazidong',
+        'Huangjueping',
+        "People's Great Hall",
+      ],
+    },
+    {
       title: 'Four Guides Before Your First Ride',
       description:
         'Four first-visit decisions for Chongqing terrain, transport, food and pacing, plus a checklist, route planner and useful Chinese phrases.',

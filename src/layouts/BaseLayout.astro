@@ -13,6 +13,12 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  preloadImage?: {
+    href: string;
+    srcset?: string;
+    sizes?: string;
+    type?: string;
+  };
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: Date;

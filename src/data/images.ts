@@ -22,6 +22,7 @@ export interface ImageAsset {
   commercialUseVerified: boolean;
   modificationAllowed: boolean;
   attributionRequired: boolean;
+  shareAlike: boolean;
   attributionText: string;
   acquiredAt: string;
   proofPath: string;
@@ -60,6 +61,7 @@ export const imageAuditSummary = imageRegistry.summary;
 export const imageCategoryOrder = [
   'Home, Maps & Shared',
   'Attractions & Places',
+  'Culture & Heritage',
   'Food & Culture',
   'First-time Guides',
   'Practical Travel',

@@ -5,6 +5,12 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  preloadImage?: {
+    href: string;
+    srcset?: string;
+    sizes?: string;
+    type?: string;
+  };
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: Date;
@@ -17,6 +23,7 @@ const {
   title,
   description,
   image = '/images/og-cover.svg',
+  preloadImage,
   type = 'website',
   noindex = false,
   publishedTime,
@@ -43,6 +50,17 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 {preconnectMap && <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+{preloadImage && (
+  <link
+    rel="preload"
+    as="image"
+    href={preloadImage.href}
+    imagesrcset={preloadImage.srcset}
+    imagesizes={preloadImage.sizes}
+    type={preloadImage.type}
+    fetchpriority="high"
+  />
+)}
 {noindex && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={type} />

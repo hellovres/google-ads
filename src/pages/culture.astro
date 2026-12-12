@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CulturePage from '../components/culture/CulturePage.astro';
+import { site } from '../lib/site';
+
+const title = 'Chongqing Culture & Heritage: Architecture, History and Old Neighborhoods';
+const description =
+  'Explore Chongqing through historic architecture, guild halls, hillside homes, wartime memory, traditional residences and contemporary street culture.';
+const canonical = new URL('/culture/', site.url).toString();
+const greatHallBase = '/images/culture/architecture/chongqing-great-hall-of-the-people';
+const heroPreload = {
+  href: `${greatHallBase}-960.webp`,
+  srcset: `${greatHallBase}-480.webp 480w, ${greatHallBase}-960.webp 960w, ${greatHallBase}-full.webp 1600w`,
+  sizes: '(max-width: 860px) 100vw, 54vw',
+  type: 'image/webp',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  description,
+  url: canonical,
+  isPartOf: { '@type': 'WebSite', name: site.name, url: site.url },
+  about: [
+    { '@type': 'Thing', name: 'Chongqing culture' },
+    { '@type': 'Thing', name: 'Chongqing heritage' },
+    { '@type': 'Thing', name: 'Traditional architecture in Chongqing' },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image="/images/culture/architecture/chongqing-great-hall-of-the-people-960.webp"
+  preloadImage={heroPreload}
+  jsonLd={jsonLd}
+>
+  <CulturePage />
+</BaseLayout>
