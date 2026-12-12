@@ -9,6 +9,7 @@ const inventoryPath = path.join(root, 'docs', 'image-asset-inventory.csv');
 const creditsPath = path.join(root, 'dist', 'image-credits', 'index.html');
 const reportPath = path.join(root, 'docs', 'image-audit-master-report.md');
 const csvPath = path.join(root, 'docs', 'image-audit-master.csv');
+const auditJsonPath = path.join(root, 'src', 'data', 'image-master-audit.generated.json');
 const buildStatus = process.env.BUILD_STATUS || 'not supplied';
 const categoryOrder = [
   'Home, Maps & Shared',
@@ -308,6 +309,7 @@ const logicalAssets = registry.assets.map((asset) => {
 
   let recommendedAction = 'keep';
   if (contentIssue && productionUsed) recommendedAction = 'replace content';
+  else if (contentIssue) recommendedAction = 'archive rejected content';
   else if (locationRisk && productionUsed) recommendedAction = 'verify caption or relabel location';
   else if (!sourceKnown(asset) && productionUsed) recommendedAction = 'verify source or replace';
   else if (!authorizationComplete && productionUsed) recommendedAction = 'complete license evidence or replace';
@@ -688,6 +690,7 @@ ${priorityTable}
 npm run build
 npm run inventory:images
 $env:BUILD_STATUS='passed'; npm run audit:images:master
+npm run build
 \`\`\`
 `;
 
@@ -795,9 +798,77 @@ const csvRows = logicalAssets
 const csv = [csvHeaders, ...csvRows]
   .map((values) => values.map(csvEscape).join(','))
   .join('\n') + '\n';
+const auditJson = {
+  summary: {
+    generatedAt,
+    buildStatus,
+    physicalFiles: totalPhysicalFiles,
+    logicalAssets: totalLogicalAssets,
+    productionAssets: productionAssets.length,
+    physicalUsageCounts,
+    rightsCounts,
+    productionRightsCounts,
+    productionNonApproved: productionNonApproved.length,
+    productionNeedsRightsWork: productionNeedsRightsWork.length,
+    productionContentReplacement: productionContentReplacement.length,
+    productionLocationRisk: productionLocationRisk.length,
+    productionSourceUnknown: productionSourceUnknown.length,
+    productionAuthorizationIncomplete: productionAuthorizationIncomplete.length,
+    unusedAssets: unusedAssets.length,
+    duplicateFileGroups,
+    duplicateRedundantFiles,
+    duplicateRedundantBytes,
+    metadataCoverage,
+    batch: {
+      plannedPositions: batchPlannedPositions,
+      manifestRows: batchManifestRows,
+      productionRecords: batchProductionRecords,
+      currentUniqueAssets: batchCurrentUniqueAssets,
+      productionPositions: batchProductionPositions,
+      reportsAvailable: batchReportsAvailable,
+      buildEvidence: batchBuildEvidence,
+    },
+  },
+  assets: logicalAssets
+    .sort((a, b) =>
+      categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category)
+      || a.id.localeCompare(b.id),
+    )
+    .map((asset) => ({
+      id: asset.id,
+      primaryPath: asset.primaryPath,
+      physicalFileCount: asset.physicalFileCount,
+      physicalBytes: asset.physicalBytes,
+      productionUsed: asset.productionUsed,
+      productionPages: asset.productionPages,
+      cssLocations: asset.cssLocations,
+      sourceReferences: asset.sourceReferences,
+      sourceKnown: asset.sourceKnown,
+      creatorKnown: asset.creatorKnown,
+      licenseKnown: asset.licenseKnown,
+      proofComplete: asset.proofComplete,
+      imageCreditsDisplayed: asset.imageCreditsDisplayed,
+      attributionSatisfied: asset.attributionSatisfied,
+      authorizationComplete: asset.authorizationComplete,
+      rightsCategory: asset.rightsCategory,
+      rightsCategoryLabel: rightsLabels[asset.rightsCategory],
+      contentIssue: asset.contentIssue,
+      contentIssueReason: asset.contentIssueReason,
+      locationRisk: asset.locationRisk,
+      locationNote: asset.locationNote,
+      unused: asset.unused,
+      duplicateOtherAssetIds: asset.duplicateOtherAssetIds,
+      missingFields: asset.missingFields,
+      recommendedAction: asset.recommendedAction,
+      batchMemberships: asset.batches,
+      candidateNumbers: asset.candidateNumbers,
+      actualBatchReplacement: asset.actualBatchReplacement,
+    })),
+};
 
 await writeFile(reportPath, markdown, 'utf8');
 await writeFile(csvPath, csv, 'utf8');
+await writeFile(auditJsonPath, `${JSON.stringify(auditJson, null, 2)}\n`, 'utf8');
 
 console.log(JSON.stringify({
   generatedAt,
@@ -823,4 +894,5 @@ console.log(JSON.stringify({
   batchProductionPositions,
   report: toPosix(path.relative(root, reportPath)),
   csv: toPosix(path.relative(root, csvPath)),
+  auditJson: toPosix(path.relative(root, auditJsonPath)),
 }, null, 2));

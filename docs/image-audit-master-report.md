@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit Master Report
 
-Generated: 2026-12-12T13:02:43.598Z
+Generated: 2026-12-12T13:52:45.707Z
 
 ## Final Answers
 
@@ -305,4 +305,5 @@ The next image batch should not be another new-photo selection batch. It should 
 npm run build
 npm run inventory:images
 $env:BUILD_STATUS='passed'; npm run audit:images:master
+npm run build
 ```

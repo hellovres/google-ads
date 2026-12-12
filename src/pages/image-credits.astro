@@ -3,10 +3,61 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import {
   imageAssets,
-  imageAuditSummary,
   imageCategoryOrder,
   type ImageReviewStatus,
 } from '../data/images';
+import masterAuditData from '../data/image-master-audit.generated.json';
+
+const masterAudit = masterAuditData as {
+  summary: {
+    physicalFiles: number;
+    logicalAssets: number;
+    productionAssets: number;
+    rightsCounts: Record<'A' | 'B' | 'C' | 'D', number>;
+    productionNeedsRightsWork: number;
+    productionLocationRisk: number;
+    unusedAssets: number;
+    metadataCoverage: {
+      attributionRequired: number;
+      attributionSatisfied: number;
+    };
+    batch: {
+      plannedPositions: number;
+      productionPositions: number;
+    };
+  };
+  assets: Array<{
+    id: string;
+    physicalFileCount: number;
+    physicalBytes: number;
+    productionUsed: boolean;
+    productionPages: string[];
+    cssLocations: string[];
+    sourceReferences: string[];
+    sourceKnown: boolean;
+    creatorKnown: boolean;
+    licenseKnown: boolean;
+    proofComplete: boolean;
+    imageCreditsDisplayed: boolean;
+    attributionSatisfied: boolean;
+    authorizationComplete: boolean;
+    rightsCategory: 'A' | 'B' | 'C' | 'D';
+    rightsCategoryLabel: string;
+    contentIssue: boolean;
+    contentIssueReason: string;
+    locationRisk: boolean;
+    locationNote: string;
+    unused: boolean;
+    duplicateOtherAssetIds: string[];
+    missingFields: string[];
+    recommendedAction: string;
+    batchMemberships: string[];
+    candidateNumbers: string[];
+    actualBatchReplacement: boolean;
+  }>;
+};
+
+const masterAuditById = new Map(masterAudit.assets.map((audit) => [audit.id, audit]));
 
 const groups = imageCategoryOrder
   .map((category) => ({
@@ -45,6 +96,20 @@ const shareAlikeLabel = (asset: typeof imageAssets[number]) => {
   return 'Not required';
 };
 
+const rightsShortLabel = {
+  A: 'A · compliant',
+  B: 'B · authorization incomplete',
+  C: 'C · source unknown',
+  D: 'D · content mismatch',
+};
+
+const auditFor = (asset: typeof imageAssets[number]) => masterAuditById.get(asset.id);
+
+const formatBytes = (bytes: number) => {
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+};
+
 const title = 'Image Credits & Licensing';
 const description =
   'A full-site inventory of image sources, creators, licensing status, production usage and outstanding rights-review risks.';
@@ -57,23 +122,32 @@ const description =
       <span class="eyebrow">Attribution and licensing</span>
       <h1 class="display">Image credits <em>&amp; licensing</em></h1>
       <p>
-        Every local image and every remote image reference found in the production build is included
-        in the generated registry below. Responsive sizes are grouped as one visual asset. Status
-        reflects the evidence currently recorded, not a legal conclusion about infringement.
+        Every local image is grouped with its responsive variants and checked against the current
+        production build, source records and licensing evidence. Rights categories describe the
+        evidence currently available; missing information is not treated as proof of infringement.
       </p>
       <div class="image-audit-summary" aria-label="Image audit summary">
-        <div><strong>{imageAuditSummary.logicalAssets}</strong><span>logical assets</span></div>
-        <div><strong>{imageAuditSummary.localImageFiles}</strong><span>source files</span></div>
-        <div><strong>{imageAuditSummary.statusCounts.approved}</strong><span>approved</span></div>
-        <div><strong>{imageAuditSummary.statusCounts.pending + imageAuditSummary.statusCounts.unknown}</strong><span>need review</span></div>
-        <div><strong>{imageAuditSummary.statusCounts.rejected}</strong><span>rejected</span></div>
+        <div><strong>{masterAudit.summary.logicalAssets}</strong><span>logical assets</span></div>
+        <div><strong>{masterAudit.summary.physicalFiles}</strong><span>physical files</span></div>
+        <div><strong>{masterAudit.summary.rightsCounts.A}</strong><span>rights complete</span></div>
+        <div><strong>{masterAudit.summary.productionNeedsRightsWork}</strong><span>production backlog</span></div>
+        <div><strong>{masterAudit.summary.unusedAssets}</strong><span>not in production</span></div>
       </div>
       <div class="image-audit-notice" role="note">
         <strong>Audit status: remediation required.</strong>
         <span>
-          A source link or publication name alone does not establish commercial reuse rights. Assets
-          marked Pending, Unknown or Rejected require a documented license or replacement before this
-          project can claim a fully cleared image library.
+          A means source, creator, license, commercial use, modification, attribution and evidence
+          checks are complete. B has a known source but incomplete authorization; C lacks sufficient
+          source evidence; D has a confirmed content mismatch. The current production backlog is
+          {masterAudit.summary.productionNeedsRightsWork} logical assets.
+        </span>
+      </div>
+      <div class="image-audit-links" aria-label="Audit scope">
+        <span>{masterAudit.summary.batch.productionPositions}/{masterAudit.summary.batch.plannedPositions} planned positions currently evidenced</span>
+        <span>{masterAudit.summary.productionLocationRisk} production location-risk check</span>
+        <span>
+          {masterAudit.summary.metadataCoverage.attributionSatisfied}/{masterAudit.summary.metadataCoverage.attributionRequired}
+          required attribution records satisfied
         </span>
       </div>
     </header>
@@ -87,62 +161,146 @@ const description =
             <small>{group.items.length} logical assets</small>
           </summary>
           <div class="image-credit-list">
-            {group.items.map((asset) => (
-              <article class:list={['image-credit-row', `is-${asset.reviewStatus}`]}>
-                {previewFor(asset) ? (
-                  <img
-                    src={previewFor(asset)}
-                    alt={asset.alt || ''}
-                    width="480"
-                    height="300"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                ) : (
-                  <div class="image-credit-row__remote" aria-hidden="true">Remote source</div>
-                )}
-                <div>
-                  <div class="image-credit-row__heading">
-                    <h3>{asset.title}</h3>
-                    <span class:list={['image-status', `is-${asset.reviewStatus}`]}>{statusLabel(asset.reviewStatus)}</span>
-                  </div>
-                  {asset.alt && <p>{asset.alt}</p>}
-                  <dl>
-                    <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
-                    <div>
-                      <dt>License</dt>
-                      <dd>
-                        {asset.licenseUrl ? (
-                          <a href={asset.licenseUrl} rel="license noopener noreferrer" target="_blank">{asset.licenseName}</a>
-                        ) : asset.licenseName}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt>Source</dt>
-                      <dd>
-                        {asset.sourceUrl ? (
-                          <a href={asset.sourceUrl} rel="noopener noreferrer" target="_blank">Source record</a>
-                        ) : 'Not documented'}
-                      </dd>
-                    </div>
-                    <div><dt>Commercial</dt><dd>{asset.commercialUseVerified ? 'Verified for the recorded license' : 'Not verified'}</dd></div>
-                    <div><dt>Modification</dt><dd>{asset.modificationAllowed ? 'Allowed under recorded license' : 'Not verified'}</dd></div>
-                    <div><dt>ShareAlike</dt><dd>{shareAlikeLabel(asset)}</dd></div>
-                    <div><dt>Content</dt><dd>{asset.contentAccuracy.replaceAll('-', ' ')}</dd></div>
-                  </dl>
-                  {asset.auditNotes && <small>{asset.auditNotes}</small>}
-                  {asset.attributionText && <small>{asset.attributionText}</small>}
-                  {asset.usedOn.length > 0 && (
-                    <details class="image-usage">
-                      <summary>Used on {asset.usedOn.length} {asset.usedOn.length === 1 ? 'page' : 'pages'}</summary>
-                      <ul>
-                        {asset.usedOn.map((page) => <li><code>{page}</code></li>)}
-                      </ul>
-                    </details>
+            {group.items.map((asset) => {
+              const audit = auditFor(asset);
+              return (
+                <article
+                  class:list={[
+                    'image-credit-row',
+                    `is-${asset.reviewStatus}`,
+                    audit ? `is-rights-${audit.rightsCategory.toLowerCase()}` : '',
+                  ]}
+                >
+                  {previewFor(asset) ? (
+                    <img
+                      src={previewFor(asset)}
+                      alt={asset.alt || ''}
+                      width="480"
+                      height="300"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <div class="image-credit-row__remote" aria-hidden="true">Remote source</div>
                   )}
-                </div>
-              </article>
-            ))}
+                  <div>
+                    <div class="image-credit-row__heading">
+                      <h3>{asset.title}</h3>
+                      <div class="image-status-group">
+                        <span class:list={['image-status', `is-${asset.reviewStatus}`]}>{statusLabel(asset.reviewStatus)}</span>
+                        {audit && (
+                          <span class:list={['image-status', 'is-rights', `is-rights-${audit.rightsCategory.toLowerCase()}`]}>
+                            {rightsShortLabel[audit.rightsCategory]}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {asset.alt && <p>{asset.alt}</p>}
+
+                    {audit && (
+                      <div class="image-audit-strip" aria-label="Image audit status">
+                        <span class:list={audit.sourceKnown ? 'is-clear' : 'is-risk'}>
+                          Source {audit.sourceKnown ? 'known' : 'unknown'}
+                        </span>
+                        <span class:list={audit.proofComplete ? 'is-clear' : 'is-risk'}>
+                          Evidence {audit.proofComplete ? 'recorded' : 'incomplete'}
+                        </span>
+                        <span class:list={audit.productionUsed ? 'is-clear' : 'is-muted'}>
+                          {audit.productionUsed ? `${audit.productionPages.length} production pages` : 'Not in production'}
+                        </span>
+                        <span class:list={audit.imageCreditsDisplayed ? 'is-clear' : 'is-risk'}>
+                          {audit.imageCreditsDisplayed ? 'Listed here' : 'Not listed'}
+                        </span>
+                      </div>
+                    )}
+
+                    <dl>
+                      <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
+                      <div>
+                        <dt>License</dt>
+                        <dd>
+                          {asset.licenseUrl ? (
+                            <a href={asset.licenseUrl} rel="license noopener noreferrer" target="_blank">{asset.licenseName}</a>
+                          ) : asset.licenseName}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt>Source</dt>
+                        <dd>
+                          {asset.sourceUrl ? (
+                            <a href={asset.sourceUrl} rel="noopener noreferrer" target="_blank">Source record</a>
+                          ) : 'Not documented'}
+                        </dd>
+                      </div>
+                      <div><dt>Acquired</dt><dd>{asset.acquiredAt || 'Not recorded'}</dd></div>
+                      <div>
+                        <dt>Proof</dt>
+                        <dd>
+                          {asset.proofPath ? (
+                            <a href={asset.proofPath} rel="noopener noreferrer" target="_blank">Evidence record</a>
+                          ) : audit?.proofComplete ? 'Source record present' : 'Incomplete'}
+                        </dd>
+                      </div>
+                      <div><dt>Commercial</dt><dd>{asset.commercialUseVerified ? 'Verified for the recorded license' : 'Not verified'}</dd></div>
+                      <div><dt>Modification</dt><dd>{asset.modificationAllowed ? 'Allowed under recorded license' : 'Not verified'}</dd></div>
+                      <div><dt>ShareAlike</dt><dd>{shareAlikeLabel(asset)}</dd></div>
+                      <div>
+                        <dt>Attribution</dt>
+                        <dd>
+                          {asset.attributionRequired
+                            ? audit?.attributionSatisfied
+                              ? 'Required and satisfied'
+                              : 'Required, not yet satisfied'
+                            : 'Not required'}
+                        </dd>
+                      </div>
+                      <div><dt>Production</dt><dd>{audit?.productionUsed ? `${audit.productionPages.length} page references and ${audit.cssLocations.length} CSS references` : 'Not referenced in production'}</dd></div>
+                      <div><dt>Files</dt><dd>{audit ? `${audit.physicalFileCount} physical files · ${formatBytes(audit.physicalBytes)}` : `${asset.variants.length} variants`}</dd></div>
+                      <div><dt>Content</dt><dd>{asset.contentAccuracy.replaceAll('-', ' ')}</dd></div>
+                      {audit && audit.batchMemberships.length > 0 && (
+                        <div><dt>Batches</dt><dd>{audit.batchMemberships.join(', ')}</dd></div>
+                      )}
+                    </dl>
+
+                    {audit?.missingFields.length > 0 && (
+                      <small class="image-audit-missing">Missing evidence: {audit.missingFields.join(', ')}</small>
+                    )}
+                    {audit?.contentIssue && (
+                      <small class="image-audit-warning">Content issue: {audit.contentIssueReason}</small>
+                    )}
+                    {audit?.locationRisk && (
+                      <small class="image-audit-warning is-location">Location check: {audit.locationNote}</small>
+                    )}
+                    {audit && audit.duplicateOtherAssetIds.length > 0 && (
+                      <small class="image-audit-duplicate">
+                        Shares identical image content with: {audit.duplicateOtherAssetIds.join(', ')}
+                      </small>
+                    )}
+
+                    {asset.auditNotes && <small>{asset.auditNotes}</small>}
+                    {asset.attributionText && <small>{asset.attributionText}</small>}
+
+                    {audit && (audit.productionPages.length > 0 || audit.cssLocations.length > 0 || audit.sourceReferences.length > 0) && (
+                      <details class="image-usage">
+                        <summary>Usage and source references</summary>
+                        <ul>
+                          {audit.productionPages.map((page) => <li><code>{page}</code></li>)}
+                          {audit.cssLocations.map((location) => <li><code>{location}</code></li>)}
+                          {audit.sourceReferences.map((source) => <li><code>{source}</code></li>)}
+                        </ul>
+                      </details>
+                    )}
+
+                    {audit && (
+                      <small class="image-recommendation">
+                        <strong>Next action:</strong> {audit.recommendedAction}
+                      </small>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </details>
       ))}
@@ -234,6 +392,32 @@ const description =
     white-space: nowrap;
   }
 
+  .image-audit-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 18px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.64rem;
+    line-height: 1.45;
+  }
+
+  .image-audit-links span {
+    position: relative;
+    padding-left: 11px;
+  }
+
+  .image-audit-links span::before {
+    position: absolute;
+    top: 0.55em;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    content: '';
+  }
+
   .image-credits-groups {
     display: grid;
     gap: 52px;
@@ -323,6 +507,15 @@ const description =
     gap: 12px;
   }
 
+  .image-status-group {
+    display: flex;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    max-width: 150px;
+  }
+
   .image-credit-row h3 {
     font-family: var(--serif);
     font-size: 1.15rem;
@@ -358,6 +551,57 @@ const description =
   .image-status.is-rejected {
     color: var(--terra-dark);
     border-color: color-mix(in srgb, var(--terra) 55%, var(--line));
+  }
+
+  .image-status.is-rights-a {
+    color: var(--jade);
+    border-color: color-mix(in srgb, var(--jade) 45%, var(--line));
+  }
+
+  .image-status.is-rights-b {
+    color: #76561b;
+    border-color: color-mix(in srgb, var(--gold) 65%, var(--line));
+  }
+
+  .image-status.is-rights-c {
+    color: #59655e;
+    border-color: color-mix(in srgb, var(--muted) 48%, var(--line));
+  }
+
+  .image-status.is-rights-d {
+    color: var(--terra-dark);
+    border-color: color-mix(in srgb, var(--terra) 55%, var(--line));
+  }
+
+  .image-audit-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .image-audit-strip span {
+    min-width: 0;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper-deep) 45%, var(--cream));
+    color: var(--muted);
+    font-size: 0.57rem;
+    line-height: 1.3;
+  }
+
+  .image-audit-strip .is-clear {
+    border-color: color-mix(in srgb, var(--jade) 30%, var(--line));
+    color: var(--jade);
+  }
+
+  .image-audit-strip .is-risk {
+    border-color: color-mix(in srgb, var(--terra) 35%, var(--line));
+    color: var(--terra-dark);
+  }
+
+  .image-audit-strip .is-muted {
+    color: var(--muted);
   }
 
   .image-credit-row > div > p {
@@ -402,6 +646,34 @@ const description =
     line-height: 1.4;
   }
 
+  .image-credit-row > div > .image-audit-missing,
+  .image-credit-row > div > .image-audit-warning,
+  .image-credit-row > div > .image-audit-duplicate,
+  .image-credit-row > div > .image-recommendation {
+    padding: 7px 9px;
+    border-left: 2px solid var(--line-strong);
+    background: color-mix(in srgb, var(--paper-deep) 35%, transparent);
+  }
+
+  .image-credit-row > div > .image-audit-warning {
+    border-left-color: var(--terra);
+    color: var(--terra-dark);
+  }
+
+  .image-credit-row > div > .image-audit-warning.is-location {
+    border-left-color: var(--gold);
+    color: #76561b;
+  }
+
+  .image-credit-row > div > .image-recommendation {
+    border-left-color: var(--jade);
+    color: var(--ink-soft);
+  }
+
+  .image-recommendation strong {
+    color: var(--jade);
+  }
+
   .image-usage {
     margin-top: 9px;
   }
@@ -419,6 +691,13 @@ const description =
     color: var(--muted);
     font-size: 0.61rem;
     line-height: 1.5;
+  }
+
+  .image-usage li,
+  .image-usage code {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   @media (max-width: 900px) {
@@ -454,6 +733,19 @@ const description =
     .image-credit-row > img,
     .image-credit-row__remote {
       height: 90px;
+    }
+
+    .image-audit-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .image-credit-row__heading {
+      display: grid;
+    }
+
+    .image-status-group {
+      justify-content: flex-start;
+      max-width: none;
     }
 
     .image-credit-group__head {
