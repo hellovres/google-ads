@@ -26,6 +26,7 @@
     "report:images:batch-05": "node scripts/report-image-batch-05.mjs",
     "fetch:images:batch-06": "node scripts/fetch-image-batch-06.mjs",
     "report:images:batch-06": "node scripts/report-image-batch-06.mjs",
+    "verify:images:food": "node scripts/verify-food-image-credits.mjs",
     "check:qa": "npm run check:content && npm run check:links",
     "inventory:images": "node scripts/inventory-image-assets.mjs",
     "inventory:links": "node scripts/inventory-links.mjs"

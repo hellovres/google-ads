@@ -229,7 +229,7 @@ for (const spec of batchSpecs) {
 }
 
 const originalProjectAsset = (asset) =>
-  asset.sourceType === 'original'
+  ['original', 'composite'].includes(asset.sourceType)
   && /Chongqing Field Guide/i.test(asset.creator || '');
 const sourceKnown = (asset) => Boolean(asset.sourceUrl) || originalProjectAsset(asset);
 const creatorKnown = (asset) => Boolean(asset.creator && asset.creator !== 'Not documented');

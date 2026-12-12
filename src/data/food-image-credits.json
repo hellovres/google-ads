@@ -12,7 +12,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chongqing hotpot 2.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "attributionText": "Hawyih. \"Chongqing hotpot 2.jpg\" is available under Public domain. Source: https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "hotpot-base",
@@ -27,7 +36,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chongqing.Original Sichuan hotpot base.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing.Original_Sichuan_hotpot_base.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "attributionText": "Popolon. \"Chongqing.Original Sichuan hotpot base.jpg\" is available under CC BY-SA 3.0. License: https://creativecommons.org/licenses/by-sa/3.0. Source: https://commons.wikimedia.org/wiki/File:Chongqing.Original_Sichuan_hotpot_base.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "mala-chicken",
@@ -42,7 +60,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:La Zi Ji (Chicken with Chiles) (2269517013).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "attributionText": "FotoosVanRobin from Netherlands. \"La Zi Ji (Chicken with Chiles) (2269517013).jpg\" is available under CC BY-SA 2.0. License: https://creativecommons.org/licenses/by-sa/2.0. Source: https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "xiaomian-eggs",
@@ -57,7 +84,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chongqing Xiaomian with fried eggs.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "attributionText": "王桁霽. \"Chongqing Xiaomian with fried eggs.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "wonton-soup",
@@ -66,13 +102,23 @@
     "alt": "Wontons floating in a clear soup",
     "fileBase": "/images/food/hero/wonton-soup",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg",
-    "creator": "No machine-readable author provided. AlbertCahalan~commonswiki assumed (based on copyright claims).",
+    "creator": "AlbertCahalan~commonswiki",
     "licenseName": "Public domain",
     "licenseUrl": "",
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "pending",
+    "originalTitle": "File:CookbookWontonSoup.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg",
+    "creatorStatus": "Wikimedia Commons author field identifies the uploader as an assumption based on copyright claims; not independently confirmed.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "auditNotes": "Source file and public-domain tag were verified on Commons. The author field remains an uploader-based assumption, so creator verification is still pending.",
+    "attributionText": "AlbertCahalan~commonswiki. \"CookbookWontonSoup.jpg\" is available under Public domain. Source: https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "hotpot-family",
@@ -87,7 +133,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:ChongqingHotpot.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:ChongqingHotpot.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "CarinaX. \"ChongqingHotpot.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:ChongqingHotpot.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "xiaomian-culture",
@@ -103,7 +158,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:ChongQing Noodles, Sucrépicé, Paris 003.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:ChongQing_Noodles,_Sucr%C3%A9pic%C3%A9,_Paris_003.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "Guilhem Vellut from Paris, France. \"ChongQing Noodles, Sucrépicé, Paris 003.jpg\" is available under CC BY 2.0. License: https://creativecommons.org/licenses/by/2.0. Source: https://commons.wikimedia.org/wiki/File:ChongQing_Noodles,_Sucr%C3%A9pic%C3%A9,_Paris_003.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "night-market-culture",
@@ -119,7 +183,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Temple Street Night Market food 01-04-2025(3).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market_food_01-04-2025(3).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "LN9267. \"Temple Street Night Market food 01-04-2025(3).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Temple_Street_Night_Market_food_01-04-2025(3).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "douhua-culture",
@@ -134,7 +207,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:豆腐花.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "Pauloleong2002. \"豆腐花.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "dessert-culture",
@@ -149,7 +231,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Brown Sugar Bing Fen.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "ZhengZhou. \"Brown Sugar Bing Fen.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "mala-culture",
@@ -164,7 +255,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:La zi ji.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:La_zi_ji.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food culture",
+    "websiteUsage": "Food guide / Food culture",
+    "attributionText": "lazy fri13th. \"La zi ji.jpg\" is available under CC BY 2.0. License: https://creativecommons.org/licenses/by/2.0. Source: https://commons.wikimedia.org/wiki/File:La_zi_ji.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-hotpot",
@@ -180,7 +280,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Yuanyang Chongqing Hotpot Box Hill.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Akira CA. \"Yuanyang Chongqing Hotpot Box Hill.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Yuanyang_Chongqing_Hotpot_Box_Hill.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-noodles",
@@ -196,7 +305,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Noodles + wonton in soup, My Noodles, Paris 4 October 2016 002.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Noodles_%2B_wonton_in_soup,_My_Noodles,_Paris_4_October_2016_002.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Guilhem Vellut from Paris, France. \"Noodles + wonton in soup, My Noodles, Paris 4 October 2016 002.jpg\" is available under CC BY 2.0. License: https://creativecommons.org/licenses/by/2.0. Source: https://commons.wikimedia.org/wiki/File:Noodles_%2B_wonton_in_soup,_My_Noodles,_Paris_4_October_2016_002.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-rice",
@@ -211,7 +329,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chinese fried rice homemade.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_homemade.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Hrishikes. \"Chinese fried rice homemade.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Chinese_fried_rice_homemade.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-vegetables",
@@ -227,7 +354,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:2016-08-27 mixed vegetable dish Great Wall Restaurant Beijing anagoria.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:2016-08-27_mixed_vegetable_dish_Great_Wall_Restaurant_Beijing_anagoria.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Anagoria. \"2016-08-27 mixed vegetable dish Great Wall Restaurant Beijing anagoria.jpg\" is available under CC BY 3.0. License: https://creativecommons.org/licenses/by/3.0. Source: https://commons.wikimedia.org/wiki/File:2016-08-27_mixed_vegetable_dish_Great_Wall_Restaurant_Beijing_anagoria.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-street-food",
@@ -243,7 +379,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Mala skewers, Chiang Rai, 2018-08-03 (1).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Mala_skewers,_Chiang_Rai,_2018-08-03_(1).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Bitterschoko. \"Mala skewers, Chiang Rai, 2018-08-03 (1).jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Mala_skewers,_Chiang_Rai,_2018-08-03_(1).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "category-desserts",
@@ -258,7 +403,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Tangyuan-small.JPG",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Tangyuan-small.JPG",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Food categories",
+    "websiteUsage": "Food guide / Food categories",
+    "attributionText": "Wu Xiao. \"Tangyuan-small.JPG\" is available under Public domain. Source: https://commons.wikimedia.org/wiki/File:Tangyuan-small.JPG. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "hotpot-nine-grid",
@@ -273,7 +427,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:3x3 hot pot in Chongqing (20180217161707).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:3x3_hot_pot_in_Chongqing_(20180217161707).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "N509FZ. \"3x3 hot pot in Chongqing (20180217161707).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:3x3_hot_pot_in_Chongqing_(20180217161707).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "beef-noodles",
@@ -288,7 +451,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chinese Beef Noodle Soup - 中式牛肉湯麵.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chinese_Beef_Noodle_Soup_-_%E4%B8%AD%E5%BC%8F%E7%89%9B%E8%82%89%E6%B9%AF%E9%BA%B5.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "NeoBatfreak. \"Chinese Beef Noodle Soup - 中式牛肉湯麵.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Chinese_Beef_Noodle_Soup_-_%E4%B8%AD%E5%BC%8F%E7%89%9B%E8%82%89%E6%B9%AF%E9%BA%B5.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "pea-noodles",
@@ -303,7 +475,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:豌杂面.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "木下^ 俱欢颜*. \"豌杂面.jpg\" is available under CC BY-SA 3.0. License: https://creativecommons.org/licenses/by-sa/3.0. Source: https://commons.wikimedia.org/wiki/File:%E8%B1%8C%E6%9D%82%E9%9D%A2.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "spicy-xiaomian",
@@ -318,7 +499,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Spicy chicken xiaomian-20250327.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Spicy_chicken_xiaomian-20250327.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Shwangtianyuan. \"Spicy chicken xiaomian-20250327.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Spicy_chicken_xiaomian-20250327.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "ciba",
@@ -333,7 +523,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Ciba cake.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Ciba_cake.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Yve00. \"Ciba cake.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Ciba_cake.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "fried-ciba",
@@ -348,7 +547,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Fried glutinous rice cake.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Fried_glutinous_rice_cake.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Fumikas Sagisavas. \"Fried glutinous rice cake.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Fried_glutinous_rice_cake.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "savory-douhua",
@@ -364,7 +572,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Douhua - Shantou - 20170302.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Douhua_-_Shantou_-_20170302.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "DragonSamYU. \"Douhua - Shantou - 20170302.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Douhua_-_Shantou_-_20170302.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "stewed-tofu",
@@ -379,7 +596,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Stewed tofu in stone pot.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Stewed_tofu_in_stone_pot.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Misaochan2. \"Stewed tofu in stone pot.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Stewed_tofu_in_stone_pot.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "laziji-rice",
@@ -395,7 +621,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Laziji at Beijing Yibin Hostel (20210625111300).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "N509FZ. \"Laziji at Beijing Yibin Hostel (20210625111300).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "rice-green-beans",
@@ -410,7 +645,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Typical chinese dish, white rice unsalted with green beans and ground meat.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Typical_chinese_dish,_white_rice_unsalted_with_green_beans_and_ground_meat.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Maria Gabriela Fong. \"Typical chinese dish, white rice unsalted with green beans and ground meat.jpg\" is available under CC BY-SA 3.0. License: https://creativecommons.org/licenses/by-sa/3.0. Source: https://commons.wikimedia.org/wiki/File:Typical_chinese_dish,_white_rice_unsalted_with_green_beans_and_ground_meat.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "steamed-buns",
@@ -425,7 +669,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Steamed buns and pancakes.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Steamed_buns_and_pancakes.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Fumikas Sagisavas. \"Steamed buns and pancakes.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Steamed_buns_and_pancakes.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "steamed-eggs",
@@ -440,7 +693,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Chinese steamed eggs with char siu by yomi955.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Chinese_steamed_eggs_with_char_siu_by_yomi955.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "yomi955. \"Chinese steamed eggs with char siu by yomi955.jpg\" is available under CC BY 2.0. License: https://creativecommons.org/licenses/by/2.0. Source: https://commons.wikimedia.org/wiki/File:Chinese_steamed_eggs_with_char_siu_by_yomi955.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "tangyuan",
@@ -455,7 +717,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Transparent tangyuan (glutinous rice balls, 汤圆) - Flickr - GeorgeTan^4 - Thanks for your support.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Transparent_tangyuan_(glutinous_rice_balls,_%E6%B1%A4%E5%9C%86)_-_Flickr_-_GeorgeTan%5E4_-_Thanks_for_your_support.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "GT#4 - thank you for your support from Singapore. \"Transparent tangyuan (glutinous rice balls, 汤圆) - Flickr - GeorgeTan^4 - Thanks for your support.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Transparent_tangyuan_(glutinous_rice_balls,_%E6%B1%A4%E5%9C%86)_-_Flickr_-_GeorgeTan%5E4_-_Thanks_for_your_support.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "bingfen",
@@ -470,7 +741,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Hua Shi Bing Fen.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Hua_Shi_Bing_Fen.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "ZhengZhou. \"Hua Shi Bing Fen.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Hua_Shi_Bing_Fen.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "vegetable-plate",
@@ -486,7 +766,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:2016-08-14 vegetable dish in Beijing anagoria.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:2016-08-14_vegetable_dish_in_Beijing_anagoria.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Anagoria. \"2016-08-14 vegetable dish in Beijing anagoria.jpg\" is available under CC BY 3.0. License: https://creativecommons.org/licenses/by/3.0. Source: https://commons.wikimedia.org/wiki/File:2016-08-14_vegetable_dish_in_Beijing_anagoria.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "fried-rice",
@@ -501,7 +790,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Special Fried Rice - Dumplings Plus AUD7 (3522091044).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Special_Fried_Rice_-_Dumplings_Plus_AUD7_(3522091044).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Dish finder",
+    "websiteUsage": "Food guide / Dish finder",
+    "attributionText": "Alpha from Melbourne, Australia. \"Special Fried Rice - Dumplings Plus AUD7 (3522091044).jpg\" is available under CC BY-SA 2.0. License: https://creativecommons.org/licenses/by-sa/2.0. Source: https://commons.wikimedia.org/wiki/File:Special_Fried_Rice_-_Dumplings_Plus_AUD7_(3522091044).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "breakfast-noodles",
@@ -517,7 +815,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Breakfast noodles in Haikou - 01.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Breakfast_noodles_in_Haikou_-_01.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Meal occasions",
+    "websiteUsage": "Food guide / Meal occasions",
+    "attributionText": "Anna Frodesiak. \"Breakfast noodles in Haikou - 01.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Breakfast_noodles_in_Haikou_-_01.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "family-dinner",
@@ -532,7 +839,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Special foods & cuisines in Chongqing - Family Dinner 2nd.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_2nd.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Meal occasions",
+    "websiteUsage": "Food guide / Meal occasions",
+    "attributionText": "Jason M. C., Han. \"Special foods & cuisines in Chongqing - Family Dinner 2nd.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_2nd.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "dinner-table",
@@ -547,7 +863,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Concentric hot pot in Chongqing (20180217165607).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Meal occasions",
+    "websiteUsage": "Food guide / Meal occasions",
+    "attributionText": "N509FZ. \"Concentric hot pot in Chongqing (20180217165607).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "late-night-market",
@@ -563,7 +888,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Hong Kung Night Market food 30-08-2025.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Hong_Kung_Night_Market_food_30-08-2025.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Meal occasions",
+    "websiteUsage": "Food guide / Meal occasions",
+    "attributionText": "LN9267. \"Hong Kung Night Market food 30-08-2025.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Hong_Kung_Night_Market_food_30-08-2025.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "mild-douhua",
@@ -578,7 +912,16 @@
     "attributionRequired": false,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Peanut Douhua.jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Peanut_Douhua.jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Traveler needs",
+    "websiteUsage": "Food guide / Traveler needs",
+    "attributionText": "Battlesnake1. \"Peanut Douhua.jpg\" is available under CC0. License: http://creativecommons.org/publicdomain/zero/1.0/deed.en. Source: https://commons.wikimedia.org/wiki/File:Peanut_Douhua.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "vegetarian-choice",
@@ -593,7 +936,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Stir-fry spinach with tofu - Golden white jade and Green Parrot (菠菜炒豆腐 - 金鑲白玉板，紅嘴綠鸚哥)(2).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Stir-fry_spinach_with_tofu_-_Golden_white_jade_and_Green_Parrot_(%E8%8F%A0%E8%8F%9C%E7%82%92%E8%B1%86%E8%85%90_-_%E9%87%91%E9%91%B2%E7%99%BD%E7%8E%89%E6%9D%BF%EF%BC%8C%E7%B4%85%E5%98%B4%E7%B6%A0%E9%B8%9A%E5%93%A5)(2).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Traveler needs",
+    "websiteUsage": "Food guide / Traveler needs",
+    "attributionText": "NeoBatfreak. \"Stir-fry spinach with tofu - Golden white jade and Green Parrot (菠菜炒豆腐 - 金鑲白玉板，紅嘴綠鸚哥)(2).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Stir-fry_spinach_with_tofu_-_Golden_white_jade_and_Green_Parrot_(%E8%8F%A0%E8%8F%9C%E7%82%92%E8%B1%86%E8%85%90_-_%E9%87%91%E9%91%B2%E7%99%BD%E7%8E%89%E6%9D%BF%EF%BC%8C%E7%B4%85%E5%98%B4%E7%B6%A0%E9%B8%9A%E5%93%A5)(2).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "family-buns",
@@ -608,7 +960,16 @@
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "reviewStatus": "approved"
+    "reviewStatus": "approved",
+    "originalTitle": "File:Steamed-Pork-Buns-BBQ Siopao-Asado-Recipe.webp",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Steamed-Pork-Buns-BBQ_Siopao-Asado-Recipe.webp",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Traveler needs",
+    "websiteUsage": "Food guide / Traveler needs",
+    "attributionText": "rivertenkitchen. \"Steamed-Pork-Buns-BBQ Siopao-Asado-Recipe.webp\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Steamed-Pork-Buns-BBQ_Siopao-Asado-Recipe.webp. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "quick-noodles",
@@ -624,7 +985,16 @@
     "commercialUseVerified": true,
     "modificationAllowed": true,
     "reviewStatus": "approved",
-    "contentAccuracy": "outside-chongqing"
+    "contentAccuracy": "outside-chongqing",
+    "originalTitle": "File:Breakfast noodle soup with fried egg on Z1 (20181108074653).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Breakfast_noodle_soup_with_fried_egg_on_Z1_(20181108074653).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Traveler needs",
+    "websiteUsage": "Food guide / Traveler needs",
+    "attributionText": "N509FZ. \"Breakfast noodle soup with fried egg on Z1 (20181108074653).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Breakfast_noodle_soup_with_fried_egg_on_Z1_(20181108074653).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives."
   },
   {
     "id": "food-table",
@@ -632,14 +1002,14 @@
     "title": "Chongqing Field Guide food-table composition",
     "alt": "A composed table showing hotpot, xiaomian, wontons, spicy chicken and a sweet dessert",
     "fileBase": "/images/food/hero/food-table",
-    "sourceUrl": "https://commons.wikimedia.org/",
-    "creator": "Chongqing Field Guide, composed from credited Wikimedia Commons photographs",
-    "licenseName": "Composite of CC BY, CC BY-SA and public-domain sources",
-    "licenseUrl": "https://creativecommons.org/licenses/",
+    "sourceUrl": "",
+    "creator": "Chongqing Field Guide",
+    "licenseName": "Multiple licenses; component-level terms apply",
+    "licenseUrl": "",
     "attributionRequired": true,
-    "commercialUseVerified": true,
-    "modificationAllowed": true,
-    "reviewStatus": "approved",
+    "commercialUseVerified": false,
+    "modificationAllowed": false,
+    "reviewStatus": "pending",
     "componentIds": [
       "hotpot-origin",
       "xiaomian-eggs",
@@ -647,7 +1017,98 @@
       "mala-chicken",
       "douhua-culture",
       "dessert-culture"
-    ]
+    ],
+    "sourceType": "composite",
+    "originalTitle": "Chongqing Field Guide food-table composition",
+    "proofPath": "docs/food-image-credits-verification.md",
+    "creatorStatus": "Project-generated composite derived from six documented Wikimedia Commons files.",
+    "modificationNote": "Six source images were cropped and combined into a 1600 x 1000 collage. The composite must satisfy every component license, including ShareAlike obligations where applicable.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Component files, creators and licenses were checked individually. Composite-level licensing remains pending explicit review.",
+    "usageLabel": "Hero images",
+    "websiteUsage": "Food guide / Hero images",
+    "components": [
+      {
+        "id": "hotpot-origin",
+        "originalTitle": "File:Chongqing hotpot 2.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg",
+        "creator": "Hawyih",
+        "licenseName": "Public domain",
+        "licenseUrl": "",
+        "attributionRequired": false,
+        "attributionText": "Hawyih. \"Chongqing hotpot 2.jpg\" is available under Public domain. Source: https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "id": "xiaomian-eggs",
+        "originalTitle": "File:Chongqing Xiaomian with fried eggs.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
+        "creator": "王桁霽",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": true,
+        "attributionText": "王桁霽. \"Chongqing Xiaomian with fried eggs.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "id": "wonton-soup",
+        "originalTitle": "File:CookbookWontonSoup.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg",
+        "creator": "AlbertCahalan~commonswiki",
+        "licenseName": "Public domain",
+        "licenseUrl": "",
+        "attributionRequired": false,
+        "attributionText": "AlbertCahalan~commonswiki. \"CookbookWontonSoup.jpg\" is available under Public domain. Source: https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "id": "mala-chicken",
+        "originalTitle": "File:La Zi Ji (Chicken with Chiles) (2269517013).jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg",
+        "creator": "FotoosVanRobin from Netherlands",
+        "licenseName": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "attributionRequired": true,
+        "attributionText": "FotoosVanRobin from Netherlands. \"La Zi Ji (Chicken with Chiles) (2269517013).jpg\" is available under CC BY-SA 2.0. License: https://creativecommons.org/licenses/by-sa/2.0. Source: https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "id": "douhua-culture",
+        "originalTitle": "File:豆腐花.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg",
+        "creator": "Pauloleong2002",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": true,
+        "attributionText": "Pauloleong2002. \"豆腐花.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      },
+      {
+        "id": "dessert-culture",
+        "originalTitle": "File:Brown Sugar Bing Fen.jpg",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg",
+        "proofPath": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg",
+        "creator": "ZhengZhou",
+        "licenseName": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "attributionRequired": true,
+        "attributionText": "ZhengZhou. \"Brown Sugar Bing Fen.jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+        "modificationNote": "Cropped and resized for inclusion in the food-table collage.",
+        "verifiedAt": "2026-12-12"
+      }
+    ],
+    "attributionText": "Composite by Chongqing Field Guide. Hawyih. \"Chongqing hotpot 2.jpg\" under Public domain. https://commons.wikimedia.org/wiki/File:Chongqing_hotpot_2.jpg 王桁霽. \"Chongqing Xiaomian with fried eggs.jpg\" under CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg AlbertCahalan~commonswiki. \"CookbookWontonSoup.jpg\" under Public domain. https://commons.wikimedia.org/wiki/File:CookbookWontonSoup.jpg FotoosVanRobin from Netherlands. \"La Zi Ji (Chicken with Chiles) (2269517013).jpg\" under CC BY-SA 2.0. https://commons.wikimedia.org/wiki/File:La_Zi_Ji_(Chicken_with_Chiles)_(2269517013).jpg Pauloleong2002. \"豆腐花.jpg\" under CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg ZhengZhou. \"Brown Sugar Bing Fen.jpg\" under CC BY-SA 4.0. https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg Modifications: Individual images cropped and combined into a collage.",
+    "auditNotes": "Pending: the collage must not be represented by one blanket license. Each component retains its own source, creator, license and attribution requirement."
   },
   {
     "id": "chongqing-concentric-hotpot",
@@ -658,11 +1119,19 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg",
     "creator": "N509FZ",
     "licenseName": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "attributionRequired": true,
     "commercialUseVerified": true,
     "modificationAllowed": true,
-    "attributionText": "Photo by N509FZ, Concentric hot pot in Chongqing, licensed under CC BY-SA 4.0. Cropped for responsive display.",
-    "reviewStatus": "approved"
+    "attributionText": "N509FZ. \"Concentric hot pot in Chongqing (20180217165607).jpg\" is available under CC BY-SA 4.0. License: https://creativecommons.org/licenses/by-sa/4.0. Source: https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg. Modifications: Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "reviewStatus": "approved",
+    "originalTitle": "File:Concentric hot pot in Chongqing (20180217165607).jpg",
+    "proofPath": "https://commons.wikimedia.org/wiki/File:Concentric_hot_pot_in_Chongqing_(20180217165607).jpg",
+    "creatorStatus": "Creator recorded in the Wikimedia Commons file metadata.",
+    "modificationNote": "Cropped or resized to a 1600 x 1000 editorial frame where required, then converted to responsive WebP and JPG derivatives.",
+    "verifiedAt": "2026-12-12",
+    "verificationNote": "Resolved against the Wikimedia Commons file page and imageinfo extmetadata on 2026-12-12.",
+    "usageLabel": "Hotpot guide",
+    "websiteUsage": "Food guide / Hotpot guide"
   }
 ]

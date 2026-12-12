@@ -217,6 +217,9 @@ const description =
 
                     <dl>
                       <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
+                      {asset.originalTitle && (
+                        <div><dt>Original file</dt><dd>{asset.originalTitle}</dd></div>
+                      )}
                       <div>
                         <dt>License</dt>
                         <dd>
@@ -229,11 +232,14 @@ const description =
                         <dt>Source</dt>
                         <dd>
                           {asset.sourceUrl ? (
-                            <a href={asset.sourceUrl} rel="noopener noreferrer" target="_blank">Source record</a>
+                            <a href={asset.sourceUrl} rel="noopener noreferrer" target="_blank">
+                              {asset.originalTitle || 'Direct file-page record'}
+                            </a>
                           ) : 'Not documented'}
                         </dd>
                       </div>
                       <div><dt>Acquired</dt><dd>{asset.acquiredAt || 'Not recorded'}</dd></div>
+                      {asset.verifiedAt && <div><dt>Verified</dt><dd>{asset.verifiedAt}</dd></div>}
                       <div>
                         <dt>Proof</dt>
                         <dd>
@@ -255,6 +261,8 @@ const description =
                             : 'Not required'}
                         </dd>
                       </div>
+                      {asset.usageLabel && <div><dt>Usage</dt><dd>{asset.websiteUsage || asset.usageLabel}</dd></div>}
+                      {asset.modificationNote && <div><dt>Edit note</dt><dd>{asset.modificationNote}</dd></div>}
                       <div><dt>Production</dt><dd>{audit?.productionUsed ? `${audit.productionPages.length} page references and ${audit.cssLocations.length} CSS references` : 'Not referenced in production'}</dd></div>
                       <div><dt>Files</dt><dd>{audit ? `${audit.physicalFileCount} physical files · ${formatBytes(audit.physicalBytes)}` : `${asset.variants.length} variants`}</dd></div>
                       <div><dt>Content</dt><dd>{asset.contentAccuracy.replaceAll('-', ' ')}</dd></div>
@@ -272,6 +280,9 @@ const description =
                     {audit?.locationRisk && (
                       <small class="image-audit-warning is-location">Location check: {audit.locationNote}</small>
                     )}
+                    {asset.creatorStatus && (
+                      <small class="image-audit-warning is-creator">Creator note: {asset.creatorStatus}</small>
+                    )}
                     {audit && audit.duplicateOtherAssetIds.length > 0 && (
                       <small class="image-audit-duplicate">
                         Shares identical image content with: {audit.duplicateOtherAssetIds.join(', ')}
@@ -279,7 +290,46 @@ const description =
                     )}
 
                     {asset.auditNotes && <small>{asset.auditNotes}</small>}
-                    {asset.attributionText && <small>{asset.attributionText}</small>}
+
+                    {asset.attributionText && (
+                      <label class="image-attribution-copy">
+                        <span>Attribution text</span>
+                        <textarea readonly rows="4">{asset.attributionText}</textarea>
+                      </label>
+                    )}
+
+                    {asset.components.length > 0 && (
+                      <details class="image-components">
+                        <summary>Component sources and licenses ({asset.components.length})</summary>
+                        <div>
+                          {asset.components.map((component) => (
+                            <article>
+                              <h4>{component.originalTitle.replace(/^File:/, '')}</h4>
+                              <dl>
+                                <div><dt>Creator</dt><dd>{component.creator}</dd></div>
+                                <div>
+                                  <dt>License</dt>
+                                  <dd>
+                                    {component.licenseUrl ? (
+                                      <a href={component.licenseUrl} rel="license noopener noreferrer" target="_blank">{component.licenseName}</a>
+                                    ) : component.licenseName}
+                                  </dd>
+                                </div>
+                                <div>
+                                  <dt>Source</dt>
+                                  <dd>
+                                    <a href={component.sourceUrl} rel="noopener noreferrer" target="_blank">Wikimedia Commons file page</a>
+                                  </dd>
+                                </div>
+                                <div><dt>Verified</dt><dd>{component.verifiedAt}</dd></div>
+                                <div><dt>Edit note</dt><dd>{component.modificationNote}</dd></div>
+                              </dl>
+                              <textarea readonly rows="3" aria-label={`Attribution text for ${component.originalTitle}`}>{component.attributionText}</textarea>
+                            </article>
+                          ))}
+                        </div>
+                      </details>
+                    )}
 
                     {audit && (audit.productionPages.length > 0 || audit.cssLocations.length > 0 || audit.sourceReferences.length > 0) && (
                       <details class="image-usage">
@@ -491,6 +541,10 @@ const description =
     border-radius: 6px;
   }
 
+  .image-credit-row > div {
+    min-width: 0;
+  }
+
   .image-credit-row__remote {
     display: grid;
     place-items: center;
@@ -521,6 +575,8 @@ const description =
     font-size: 1.15rem;
     font-weight: 400;
     line-height: 1.15;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .image-status {
@@ -631,11 +687,16 @@ const description =
 
   .image-credit-row dd {
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .image-credit-row dd a {
     color: var(--terra-dark);
     font-weight: 600;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .image-credit-row > div > small {
@@ -644,6 +705,8 @@ const description =
     color: var(--muted);
     font-size: 0.62rem;
     line-height: 1.4;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .image-credit-row > div > .image-audit-missing,
@@ -672,6 +735,73 @@ const description =
 
   .image-recommendation strong {
     color: var(--jade);
+  }
+
+  .image-attribution-copy {
+    display: grid;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .image-attribution-copy > span,
+  .image-components summary {
+    color: var(--terra-dark);
+    font-size: 0.62rem;
+    font-weight: 700;
+  }
+
+  .image-attribution-copy textarea,
+  .image-components textarea {
+    width: 100%;
+    resize: vertical;
+    padding: 8px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--paper-deep) 45%, var(--cream));
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 0.61rem;
+    line-height: 1.45;
+  }
+
+  .image-components {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .image-components summary {
+    cursor: pointer;
+  }
+
+  .image-components > div {
+    display: grid;
+    gap: 8px;
+    margin-top: 9px;
+  }
+
+  .image-components article {
+    padding: 10px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper-deep) 30%, transparent);
+  }
+
+  .image-components h4 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-size: 0.88rem;
+    font-weight: 400;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .image-components dl {
+    margin-top: 0;
+  }
+
+  .image-components textarea {
+    margin-top: 7px;
   }
 
   .image-usage {

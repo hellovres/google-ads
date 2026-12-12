@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-12T13:03:21.346Z
+Generated: 2026-12-12T14:26:21.539Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 
@@ -14,11 +14,11 @@ This is an evidence-based inventory and risk classification. It does not assert 
 | Assets with an external source type | 36 |
 | Remote image references | 0 |
 | Assets used on multiple pages | 79 |
-| Approved | 132 |
-| Pending | 81 |
+| Approved | 131 |
+| Pending | 82 |
 | Unknown | 97 |
 | Rejected | 2 |
-| Assets without source URL | 198 |
+| Assets without source URL | 199 |
 | Assets without creator | 164 |
 | Assets without license | 167 |
 | Assets identified as outside Chongqing | 13 |
@@ -140,7 +140,7 @@ These assets may be legally usable, but their imagery does not represent a Chong
 
 - Duplicate asset IDs: None.
 - Referenced local files missing from the inventory: None.
-- Production pages with non-approved assets: 108.
+- Production pages with non-approved assets: 109.
 
 ## Immediate Remediation Order
 

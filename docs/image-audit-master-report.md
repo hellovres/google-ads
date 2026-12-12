@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit Master Report
 
-Generated: 2026-12-12T13:52:45.707Z
+Generated: 2026-12-12T14:23:11.116Z
 
 ## Final Answers
 
@@ -10,8 +10,8 @@ Generated: 2026-12-12T13:52:45.707Z
 | Logical image assets | 312 |
 | Logical assets referenced in the current production build | 200 |
 | Physical files directly referenced by production pages/CSS | 530 |
-| Rights category A: reviewed and compliant | 132 |
-| Rights category B: source known, authorization incomplete | 2 |
+| Rights category A: reviewed and compliant | 131 |
+| Rights category B: source known, authorization incomplete | 3 |
 | Rights category C: source unknown | 177 |
 | Rights category D: confirmed content/subject mismatch | 1 |
 | Source image located outside Chongqing | 13 |
@@ -19,15 +19,15 @@ Generated: 2026-12-12T13:52:45.707Z
 | Exact duplicate content groups | 93 |
 | Redundant physical files | 97 |
 | Redundant duplicate payload | 17.57 MB |
-| Production-used assets still non-approved in registry | 109 |
-| Production-used assets with any rights work remaining | 109 |
+| Production-used assets still non-approved in registry | 110 |
+| Production-used assets with any rights work remaining | 110 |
 | First six batches: current production evidence for unique candidate assets | 54 |
 | First six batches: current production evidence for planned positions | 56/60 |
 | Confirmed content replacements needed among production-used assets | 0 |
-| Production-used source/authorization investigations needed | 109 |
+| Production-used source/authorization investigations needed | 110 |
 | Production-used outside-Chongqing location checks | 1 |
 
-The generated registry's own strict audit reports **108** referenced assets that are not approved. The master audit reports **109** production-used non-approved assets because it also independently found the site favicon in production output.
+The generated registry's own strict audit reports **108** referenced assets that are not approved. The master audit reports **110** production-used non-approved assets because it also independently found the site favicon in production output.
 
 ## Scope And Method
 
@@ -70,8 +70,8 @@ Physical file usage states:
 
 | Rights class | All logical assets | Production-used | Unused |
 | --- | ---: | ---: | ---: |
-| A. Reviewed and compliant | 132 | 91 | 41 |
-| B. Source known, authorization incomplete | 2 | 0 | 2 |
+| A. Reviewed and compliant | 131 | 90 | 41 |
+| B. Source known, authorization incomplete | 3 | 1 | 2 |
 | C. Source unknown | 177 | 109 | 68 |
 | D. Confirmed content/subject mismatch | 1 | 0 | 1 |
 
@@ -82,7 +82,7 @@ Physical file usage states:
 | Displayed on `/image-credits/` | 312/312 |
 | Original source recorded | 135/312 |
 | Creator recorded | 148/312 |
-| Recognized license recorded | 144/312 |
+| Recognized license recorded | 145/312 |
 | Proof/source record complete | 135/312 |
 | Commercial use verified | 144/312 |
 | Modification permission verified | 144/312 |
@@ -96,7 +96,7 @@ Physical file usage states:
 | Home, Maps & Shared | 81 | 33 | 1 | 46 | 1 | 52 |
 | Attractions & Places | 115 | 16 | 0 | 99 | 0 | 79 |
 | Culture & Heritage | 10 | 10 | 0 | 0 | 0 | 10 |
-| Food & Culture | 54 | 47 | 1 | 6 | 0 | 29 |
+| Food & Culture | 54 | 46 | 2 | 6 | 0 | 29 |
 | First-time Guides | 10 | 4 | 0 | 6 | 0 | 9 |
 | Practical Travel | 12 | 9 | 0 | 3 | 0 | 9 |
 | Guides & Articles | 30 | 13 | 0 | 17 | 0 | 12 |
@@ -207,14 +207,14 @@ The count of **60 planned positions** from the planning document is not the same
 | Metric | Assets |
 | --- | ---: |
 | Production-used | 200 |
-| Production-used and approved | 91 |
-| Production-used and non-approved | 109 |
-| Production-used category A | 91 |
-| Production-used category B | 0 |
+| Production-used and approved | 90 |
+| Production-used and non-approved | 110 |
+| Production-used category A | 90 |
+| Production-used category B | 1 |
 | Production-used category C | 109 |
 | Production-used category D | 0 |
 | Source unknown and production-used | 109 |
-| Rights incomplete and production-used | 0 |
+| Rights incomplete and production-used | 1 |
 | Confirmed content mismatch and production-used | 0 |
 | Outside-Chongqing location risk and production-used | 1 |
 | Unique production page/CSS references | 650 |
@@ -224,8 +224,8 @@ For replacement planning:
 - **0** production-used assets have a confirmed subject/content mismatch and should be replaced or removed.
 - **1** production-used assets have a recorded non-Chongqing source location and must be checked for misleading copy or relabeled.
 - **109** production-used assets lack sufficient source evidence and require source verification or replacement.
-- **0** production-used assets have a recorded source but still need authorization/evidence work.
-- The combined production rights backlog is **109** logical assets.
+- **1** production-used assets have a recorded source but still need authorization/evidence work.
+- The combined production rights backlog is **110** logical assets.
 
 ## Confirmed Content Issues In Production
 

@@ -1,6 +1,6 @@
 # Image Asset Inventory
 
-Generated: 2026-12-12T12:58:05.819Z
+Generated: 2026-12-12T14:22:56.714Z
 
 This inventory is generated from the files present in the project working tree, the unified image registry and the current production build. It is a file-level inventory: every physical image file is listed in the companion CSV, while the tables below also provide a logical-asset view.
 
@@ -12,7 +12,7 @@ This inventory is generated from the files present in the project working tree, 
 - Image files discovered: 1034.
 - Logical image assets in registry: 312.
 - Total physical image payload: 301.95 MB.
-- Current build usage scan: available; latest dist mtime 2026-12-12T12:57:50.660Z.
+- Current build usage scan: available; latest dist mtime 2026-12-12T14:22:36.545Z.
 
 ## Coverage Summary
 
@@ -95,7 +95,7 @@ This inventory is generated from the files present in the project working tree, 
 | Home, Maps & Shared | 81 | 207 | 92.91 MB | 33 | 1 | 46 | 1 | 52 |
 | Attractions & Places | 115 | 356 | 103.68 MB | 16 | 67 | 32 | 0 | 79 |
 | Culture & Heritage | 10 | 58 | 38.27 MB | 10 | 0 | 0 | 0 | 10 |
-| Food & Culture | 54 | 216 | 31.61 MB | 47 | 7 | 0 | 0 | 29 |
+| Food & Culture | 54 | 216 | 31.61 MB | 46 | 8 | 0 | 0 | 29 |
 | First-time Guides | 10 | 37 | 6.27 MB | 4 | 4 | 2 | 0 | 9 |
 | Practical Travel | 12 | 48 | 8.49 MB | 9 | 2 | 0 | 1 | 9 |
 | Guides & Articles | 30 | 112 | 20.73 MB | 13 | 0 | 17 | 0 | 12 |
@@ -104,8 +104,8 @@ This inventory is generated from the files present in the project working tree, 
 
 | Status | Logical assets | Physical files | Payload |
 | --- | ---: | ---: | ---: |
-| approved | 132 | 549 | 238.74 MB |
-| pending | 81 | 244 | 39.99 MB |
+| approved | 131 | 545 | 238.67 MB |
+| pending | 82 | 248 | 40.07 MB |
 | unknown | 97 | 231 | 15.11 MB |
 | rejected | 2 | 10 | 8.11 MB |
 | unregistered | 0 | 0 | 0 B |
@@ -131,7 +131,7 @@ This inventory is generated from the files present in the project working tree, 
 | CC BY 4.0 | 4 | 19 | 9.85 MB |
 | CC BY-SA 2.0 | 4 | 18 | 2.65 MB |
 | Public domain | 4 | 15 | 1.38 MB |
-| Composite of CC BY, CC BY-SA and public-domain sources | 1 | 4 | 605.3 KB |
+| Multiple licenses; component-level terms apply | 1 | 4 | 605.3 KB |
 
 ## Largest Physical Files
 
@@ -284,7 +284,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-food-dish-savory-douhua` | Food & Culture | 4 | 245.5 KB | approved | CC BY-SA 4.0 |
 | `images-food-dish-spicy-xiaomian` | Food & Culture | 4 | 297.7 KB | approved | CC BY-SA 4.0 |
 | `images-food-dish-vegetable-plate` | Food & Culture | 4 | 378.9 KB | approved | CC BY 3.0 |
-| `images-food-hero-food-table` | Food & Culture | 4 | 605.3 KB | pending | Composite of CC BY, CC BY-SA and public-domain sources |
+| `images-food-hero-food-table` | Food & Culture | 4 | 605.3 KB | pending | Multiple licenses; component-level terms apply |
 | `images-food-hero-hotpot-base` | Food & Culture | 4 | 454.9 KB | approved | CC BY-SA 3.0 |
 | `images-food-hero-hotpot-origin` | Food & Culture | 4 | 746.2 KB | approved | Public domain |
 | `images-food-hotpot-chongqing-concentric-hotpot` | Food & Culture | 5 | 8.03 MB | approved | CC BY-SA 4.0 |
@@ -352,7 +352,7 @@ These assets are present in the registry and may still appear on `/image-credits
 - Duplicate logical asset IDs: 0.
 - Unreadable image metadata: 0.
 - Logical assets missing creator: 164.
-- Logical assets missing source URL: 198.
+- Logical assets missing source URL: 199.
 - Logical assets missing license: 167.
 
 ## Complete Logical Asset Index
@@ -610,7 +610,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-food-hero-hotpot-base` | Chongqing.Original Sichuan hotpot base.jpg | Food & Culture | approved | 4 | 454.9 KB | 0 | `public/images/food/hero/hotpot-base-1600.webp` |
 | `images-food-hero-hotpot-origin` | Chongqing hotpot 2.jpg | Food & Culture | approved | 4 | 746.2 KB | 0 | `public/images/food/hero/hotpot-origin-1600.webp` |
 | `images-food-hero-mala-chicken` | La Zi Ji (Chicken with Chiles) (2269517013).jpg | Food & Culture | approved | 4 | 631.9 KB | 1 | `public/images/food/hero/mala-chicken-1600.webp` |
-| `images-food-hero-wonton-soup` | CookbookWontonSoup.jpg | Food & Culture | approved | 4 | 80.7 KB | 1 | `public/images/food/hero/wonton-soup-1600.webp` |
+| `images-food-hero-wonton-soup` | CookbookWontonSoup.jpg | Food & Culture | pending | 4 | 80.7 KB | 1 | `public/images/food/hero/wonton-soup-1600.webp` |
 | `images-food-hotpot-chongqing-concentric-hotpot` | Concentric hot pot in Chongqing | Food & Culture | approved | 5 | 8.03 MB | 0 | `public/images/food/hotpot/chongqing-concentric-hotpot.jpg` |
 | `images-food-need-family-buns` | Steamed-Pork-Buns-BBQ Siopao-Asado-Recipe.webp | Food & Culture | approved | 4 | 230.9 KB | 0 | `public/images/food/need/family-buns-1600.webp` |
 | `images-food-need-mild-douhua` | Peanut Douhua.jpg | Food & Culture | approved | 4 | 240.4 KB | 0 | `public/images/food/need/mild-douhua-1600.webp` |

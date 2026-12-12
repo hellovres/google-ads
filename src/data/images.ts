@@ -16,6 +16,7 @@ export interface ImageAsset {
   sourceType: string;
   sourceUrl: string;
   creator: string;
+  creatorStatus: string;
   copyrightOwner: string;
   licenseName: string;
   licenseUrl: string;
@@ -24,6 +25,24 @@ export interface ImageAsset {
   attributionRequired: boolean;
   shareAlike: boolean;
   attributionText: string;
+  originalTitle: string;
+  modificationNote: string;
+  verifiedAt: string;
+  usageLabel: string;
+  websiteUsage: string;
+  components: Array<{
+    id: string;
+    originalTitle: string;
+    sourceUrl: string;
+    proofPath: string;
+    creator: string;
+    licenseName: string;
+    licenseUrl: string;
+    attributionRequired: boolean;
+    attributionText: string;
+    modificationNote: string;
+    verifiedAt: string;
+  }>;
   acquiredAt: string;
   proofPath: string;
   reviewStatus: ImageReviewStatus;

@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-12T13:52:45.707Z",
+    "generatedAt": "2026-12-12T14:23:11.116Z",
     "buildStatus": "passed",
     "physicalFiles": 1034,
     "logicalAssets": 312,
@@ -12,23 +12,23 @@
       "unreferenced": 210
     },
     "rightsCounts": {
-      "A": 132,
-      "B": 2,
+      "A": 131,
+      "B": 3,
       "C": 177,
       "D": 1
     },
     "productionRightsCounts": {
-      "A": 91,
-      "B": 0,
+      "A": 90,
+      "B": 1,
       "C": 109,
       "D": 0
     },
-    "productionNonApproved": 109,
-    "productionNeedsRightsWork": 109,
+    "productionNonApproved": 110,
+    "productionNeedsRightsWork": 110,
     "productionContentReplacement": 0,
     "productionLocationRisk": 1,
     "productionSourceUnknown": 109,
-    "productionAuthorizationIncomplete": 0,
+    "productionAuthorizationIncomplete": 1,
     "unusedAssets": 112,
     "duplicateFileGroups": 93,
     "duplicateRedundantFiles": 97,
@@ -37,7 +37,7 @@
       "imageCreditsDisplayed": 312,
       "sourceKnown": 135,
       "creatorKnown": 148,
-      "licenseKnown": 144,
+      "licenseKnown": 145,
       "proofComplete": 135,
       "commercialVerified": 144,
       "modificationVerified": 144,
@@ -10354,7 +10354,7 @@
       ],
       "sourceKnown": true,
       "creatorKnown": true,
-      "licenseKnown": false,
+      "licenseKnown": true,
       "proofComplete": true,
       "imageCreditsDisplayed": true,
       "attributionSatisfied": true,
@@ -10368,7 +10368,6 @@
       "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
-        "license",
         "commercial-use verification",
         "modification permission"
       ],
@@ -10497,9 +10496,9 @@
       "proofComplete": true,
       "imageCreditsDisplayed": true,
       "attributionSatisfied": true,
-      "authorizationComplete": true,
-      "rightsCategory": "A",
-      "rightsCategoryLabel": "A. Reviewed and compliant",
+      "authorizationComplete": false,
+      "rightsCategory": "B",
+      "rightsCategoryLabel": "B. Source known, authorization incomplete",
       "contentIssue": false,
       "contentIssueReason": "",
       "locationRisk": false,
@@ -10507,7 +10506,7 @@
       "unused": false,
       "duplicateOtherAssetIds": [],
       "missingFields": [],
-      "recommendedAction": "keep",
+      "recommendedAction": "complete license evidence or replace",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false

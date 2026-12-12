@@ -245,5 +245,9 @@ credits.push({
 
 await writeFile(creditsPath, `${JSON.stringify(credits, null, 2)}\n`);
 await rm(sourceRoot, { recursive: true, force: true });
+execFileSync(process.execPath, [path.join(root, 'scripts', 'verify-food-image-credits.mjs'), '--write'], {
+  cwd: root,
+  stdio: 'inherit',
+});
 
 console.log(`Prepared ${assets.length} source images and ${credits.length} credit records.`);
