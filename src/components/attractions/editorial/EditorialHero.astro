@@ -58,7 +58,22 @@ const { article, category, page, verification } = Astro.props;
           {verification.label}
         </span>
         <span>{article.data.readingTime} min read</span>
-        <span class="ae-hero__credit">Image supplied in optimization brief</span>
+        {article.data.heroImageCredit ? (
+          article.data.heroImageCreditUrl ? (
+            <a
+              class="ae-hero__credit"
+              href={article.data.heroImageCreditUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {article.data.heroImageCredit}
+            </a>
+          ) : (
+            <span class="ae-hero__credit">{article.data.heroImageCredit}</span>
+          )
+        ) : (
+          <span class="ae-hero__credit">Image supplied in optimization brief</span>
+        )}
       </div>
       <div class="ae-hero__actions">
         <a class="btn is-cream" href="#story">Explore the experience</a>

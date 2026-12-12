@@ -5,8 +5,12 @@ category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 6
-heroImage: "/images/art-attractions.svg"
-heroAlt: "Illustrated rainy-day route through Chongqing"
+heroImage: "/images/guides/chongqing-three-gorges-museum-interior-960.jpg"
+heroAlt: "Interior entrance area of the Three Gorges Museum in Chongqing"
+heroImageSrcSet: "/images/guides/chongqing-three-gorges-museum-interior-480.webp 480w, /images/guides/chongqing-three-gorges-museum-interior-960.webp 960w, /images/guides/chongqing-three-gorges-museum-interior-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Jpbowen / Wikimedia Commons, CC BY-SA 4.0 · museum entrance area"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Inside_entrance_of_the_Three_Gorges_Museum,_Chongqing.JPG"
 featured: false
 verificationStatus: updated
 quickFacts:

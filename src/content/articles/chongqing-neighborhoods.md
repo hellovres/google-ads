@@ -5,8 +5,12 @@ category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 8
-heroImage: "/images/art-stay.svg"
-heroAlt: "Illustrated Chongqing neighborhoods and river crossings"
+heroImage: "/images/guides/chongqing-downtown-pedestrian-street-960.jpg"
+heroAlt: "Pedestrian shopping street in downtown Chongqing"
+heroImageSrcSet: "/images/guides/chongqing-downtown-pedestrian-street-480.webp 480w, /images/guides/chongqing-downtown-pedestrian-street-960.webp 960w, /images/guides/chongqing-downtown-pedestrian-street-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Chen Hualin / Wikimedia Commons, CC BY-SA 3.0 · 2007 scene, not current shops"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Pedestrian_mall_in_Chongqing_downtown.JPG"
 featured: false
 verificationStatus: updated
 quickFacts:

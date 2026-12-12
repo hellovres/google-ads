@@ -1,5 +1,6 @@
 import { placeCollection, places, type Place } from './chongqing-places';
 import imageBatch01 from './image-batch-01.json';
+import imageBatch05 from './image-batch-05.json';
 
 export type PlaceExperienceCategoryId =
   | 'city-icons'
@@ -78,7 +79,9 @@ const image = (
   position,
 });
 
-const batchById = new Map(imageBatch01.assets.map((asset) => [asset.id, asset]));
+const batchById = new Map(
+  [...imageBatch01.assets, ...imageBatch05.assets].map((asset) => [asset.id, asset]),
+);
 
 export const getBatchImage = (
   assetId: string,
@@ -425,11 +428,11 @@ export const experienceCategories: ExperienceCategory[] = [
     number: '03',
     title: 'River & Night Views',
     description: 'Riverside scenery, bridges and illuminated skylines.',
-    image: image(
-      '/images/places/experiences/river-night',
-      500,
-      500,
-      'A Yangtze River cable car crossing beneath a pink evening sky',
+    image: getBatchImage(
+      'experience-yuzhong-night',
+      960,
+      420,
+      'Night view of the Yuzhong Peninsula from across the Jialing River',
     ),
   },
   {
@@ -450,10 +453,10 @@ export const experienceCategories: ExperienceCategory[] = [
     title: 'Nature & Day Trips',
     description: 'Mountains, gorges and landscapes beyond central Chongqing.',
     image: getBatchImage(
-      'attractions-wulong-three-natural-bridges-royalcathayan',
-      1147,
-      860,
-      'A dramatic limestone gorge in Wulong Karst',
+      'experience-nanshan-bonsai',
+      1600,
+      1067,
+      'Bonsai garden at Nanshan Botanical Garden in Chongqing',
     ),
   },
 ];
@@ -468,11 +471,11 @@ export const suggestedPlaceRoutes: SuggestedPlaceRoute[] = [
     transport: 'Walk and short taxi',
     summary: 'City landmarks, vertical space and the Hongyadong night view.',
     skip: 'Skip the cableway if the queue is longer than an hour.',
-    image: image(
-      '/images/places/routes/classic-city-walk',
-      1024,
-      1025,
-      'Hongyadong and central Chongqing illuminated at night',
+    image: getBatchImage(
+      'experience-cbd-night',
+      1600,
+      1063,
+      'Night view of Chongqing central business district across the Yangtze River',
     ),
     stops: [
       { label: 'Jiefangbei', href: '/guides/jiefangbei-guide/' },

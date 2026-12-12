@@ -5,8 +5,12 @@ category: "practical"
 pubDate: 2026-11-19
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/art-airport.svg"
-heroAlt: "Illustrated airplane approaching Chongqing airport with a metro line below"
+heroImage: "/images/practical/airport-arrivals-960.jpg"
+heroAlt: "Domestic arrivals hall at Chongqing Jiangbei International Airport"
+heroImageSrcSet: "/images/practical/airport-arrivals-480.webp 480w, /images/practical/airport-arrivals-960.webp 960w, /images/practical/airport-arrivals-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Tim Wu / Wikimedia Commons, CC BY-SA 4.0 · T2A domestic arrivals hall"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Domestic_Arrivals,_Terminal_2A,_Chongqing_Jiangbei_International_Airport_20251208-A.jpg"
 featured: false
 verificationStatus: needs-review
 verificationNote: "Metro service hours, terminal assignments and K01 airport-express details were checked against the airport operator's pages on 2026-12-06. Road times, taxi estimates and Didi pickup arrangements can change with traffic and terminal operations, so confirm the last train and pickup zone on arrival."

@@ -5,12 +5,12 @@ category: "itineraries"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 11
-heroImage: "/images/attractions/heroes/wulong-karst-960.webp"
-heroAlt: "Forested limestone gorge and natural bridges in Wulong Karst"
-heroImageSrcSet: "/images/attractions/heroes/wulong-karst-480.webp 480w, /images/attractions/heroes/wulong-karst-960.webp 960w, /images/attractions/heroes/wulong-karst-1600.webp 1600w"
+heroImage: "/images/experiences/day-trips/wulong-chongqing-town-view-960.jpg"
+heroAlt: "Mountainous townscape of Wulong in Chongqing"
+heroImageSrcSet: "/images/experiences/day-trips/wulong-chongqing-town-view-480.webp 480w, /images/experiences/day-trips/wulong-chongqing-town-view-960.webp 960w, /images/experiences/day-trips/wulong-chongqing-town-view-1600.webp 1600w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: iChongqing"
-heroImageCreditUrl: "https://www.ichongqing.info/attraction/wulong-karst-national-geology-park/"
+heroImageCredit: "Photo by Mattximus / Wikimedia Commons, CC BY-SA 4.0 · Wulong townscape, not Tiansheng Sanqiao"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Wulong,_Chongqing.jpg"
 featured: false
 verificationStatus: verified
 verificationNote: "Ticket prices, seasonal opening hours, booking channels and the visitor hotline were checked against the Wulong District 2026 A-level scenic-area list. Train times remain operator data and must be checked for the travel date."

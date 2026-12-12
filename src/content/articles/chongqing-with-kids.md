@@ -5,12 +5,12 @@ category: "guides"
 pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 7
-heroImage: "/images/attractions/chongqing-zoo-giant-panda-tarnishedpath-960.webp"
-heroAlt: "A giant panda photographed at Chongqing Zoo."
-heroImageSrcSet: "/images/attractions/chongqing-zoo-giant-panda-tarnishedpath-480.webp 480w, /images/attractions/chongqing-zoo-giant-panda-tarnishedpath-960.webp 960w, /images/attractions/chongqing-zoo-giant-panda-tarnishedpath-1600.webp 1600w"
+heroImage: "/images/experiences/family/chongqing-zoo-red-panda-960.jpg"
+heroAlt: "A red panda at Chongqing Zoo."
+heroImageSrcSet: "/images/experiences/family/chongqing-zoo-red-panda-480.webp 480w, /images/experiences/family/chongqing-zoo-red-panda-960.webp 960w, /images/experiences/family/chongqing-zoo-red-panda-1600.webp 1600w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo by TarnishedPath, CC BY-SA 4.0"
-heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Giant_Panda_at_Chongqing_Zoo_image_1.jpg"
+heroImageCredit: "Photo by TarnishedPath, CC BY-SA 4.0 · red panda at Chongqing Zoo"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Red_Panda_at_Chongqing_Zoo_image_1.jpg"
 featured: false
 verificationStatus: updated
 quickFacts:

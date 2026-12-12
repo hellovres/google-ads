@@ -12,6 +12,8 @@ const foodCreditsPath = path.join(root, 'src', 'data', 'food-image-credits.json'
 const imageBatch01Path = path.join(root, 'src', 'data', 'image-batch-01.json');
 const imageBatch02Path = path.join(root, 'src', 'data', 'image-batch-02.json');
 const imageBatch03Path = path.join(root, 'src', 'data', 'image-batch-03.json');
+const imageBatch04Path = path.join(root, 'src', 'data', 'image-batch-04.json');
+const imageBatch05Path = path.join(root, 'src', 'data', 'image-batch-05.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
@@ -255,7 +257,7 @@ for (const credit of foodCredits) {
   });
 }
 
-for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path]) {
+const applyBatchOverrides = async (batchPath) => {
   const imageBatch = JSON.parse(await readFile(batchPath, 'utf8'));
   for (const asset of imageBatch.assets) {
     const capabilities = licenseCapabilities(asset.licenseName);
@@ -273,7 +275,7 @@ for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path]) 
       attributionRequired: capabilities.recognized && !/^CC0/i.test(asset.licenseName),
       attributionText: asset.attributionText,
       proofPath: asset.sourceUrl,
-      reviewStatus: 'approved',
+      reviewStatus: asset.reviewStatus ?? 'approved',
       auditNotes: [
         `Reviewed in image replacement batch ${imageBatch.batch}; ${asset.modificationNote}`,
         asset.locationNote,
@@ -281,7 +283,7 @@ for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path]) 
       contentAccuracy: asset.contentAccuracy ?? 'location-named',
     });
   }
-}
+};
 
 const creditDirectories = [
   ['public/images/practical/CREDITS.md', 'practical'],
@@ -336,6 +338,10 @@ for (const [relativeFile, directory] of creditDirectories) {
       contentAccuracy: 'unverified',
     });
   }
+}
+
+for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path, imageBatch04Path, imageBatch05Path]) {
+  await applyBatchOverrides(batchPath);
 }
 
 setOverride('/images/practical/city-roads', {

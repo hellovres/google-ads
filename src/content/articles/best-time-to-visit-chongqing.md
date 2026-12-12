@@ -6,8 +6,12 @@ pubDate: 2026-12-02
 updatedDate: 2026-12-02
 readingTime: 9
 layout: "seasonal"
-heroImage: "/images/home-questions/book-when-960.jpg"
-heroAlt: "A Chongqing monorail passing through spring blossoms above the river"
+heroImage: "/images/shared/chongqing-fog-yeung-ming-960.jpg"
+heroAlt: "Fog hanging over the urban landscape of Chongqing"
+heroImageSrcSet: "/images/shared/chongqing-fog-yeung-ming-480.webp 480w, /images/shared/chongqing-fog-yeung-ming-960.webp 960w, /images/shared/chongqing-fog-yeung-ming-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: yeung ming / Wikimedia Commons, CC BY 2.0 · atmospheric scene, not a seasonal forecast"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Chongqing_in_fog_20140822.jpg"
 featured: false
 verificationStatus: updated
 quickFacts:

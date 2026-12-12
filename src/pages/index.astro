@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CityMap from '../components/CityMap.astro';
 import HomeHero from '../components/HomeHero.astro';
+import HomePanorama from '../components/HomePanorama.astro';
 import StartHere from '../components/StartHere.astro';
 import ThemeNav from '../components/ThemeNav.astro';
 import { places } from '../data/chongqing-places';
@@ -144,6 +145,7 @@ const organizationJsonLd = {
   jsonLd={[websiteJsonLd, organizationJsonLd]}
 >
   <HomeHero />
+  <HomePanorama />
   <StartHere />
   <ThemeNav />
 

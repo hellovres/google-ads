@@ -52,9 +52,9 @@ export const practicalPrepCards: PracticalPrepCard[] = [
     title: 'Know the rules before you book',
     description:
       'Check your eligibility, onward ticket, arrival port and the documents you will need at immigration.',
-    imageBase: '/images/practical/airport-t3',
-    image: '/images/practical/airport-t3-960.jpg',
-    alt: 'Terminal 3 at Chongqing Jiangbei International Airport',
+    imageBase: '/images/practical/airport-arrivals',
+    image: '/images/practical/airport-arrivals-960.jpg',
+    alt: 'Domestic arrivals hall at Chongqing Jiangbei International Airport',
     articleId: '240-hour-visa-free-transit',
   },
   {
@@ -183,9 +183,9 @@ export const practicalHelpfulGuides: PracticalHelpfulGuide[] = [
     title: 'Plan around stairs, hills and metro exits',
     description: 'Choose routes and transport that leave more energy for the city.',
     href: '/guides/accessible-chongqing/',
-    imageBase: '/images/practical/accessible-elevator',
-    image: '/images/practical/accessible-elevator-960.jpg',
-    alt: 'Barrier-free elevator entrance at a subway station in China',
+    imageBase: '/images/practical/chongqing-hongyancun-station-escalator',
+    image: '/images/practical/chongqing-hongyancun-station-escalator-960.jpg',
+    alt: 'Escalator at Hongyancun station in Chongqing',
   },
   {
     label: 'Budget',

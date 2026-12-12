@@ -159,6 +159,27 @@ const image = (
   };
 };
 
+const publicImage = (
+  srcBase: string,
+  width: number,
+  height: number,
+  alt: string,
+  position = 'center',
+): EditorialImage => ({
+  src: `${srcBase}-960.webp`,
+  srcset: [
+    `${srcBase}-480.webp 480w`,
+    `${srcBase}-960.webp 960w`,
+    width > 960 ? `${srcBase}-full.webp ${width}w` : '',
+  ]
+    .filter(Boolean)
+    .join(', '),
+  alt,
+  width,
+  height,
+  position,
+});
+
 const lizibaImages = {
   hero: image(
     'liziba',
@@ -317,12 +338,11 @@ const viewpointImages = {
     428,
     'The illuminated central Chongqing skyline seen from Nanshan at night',
   ),
-  nanbin: image(
-    'viewpoints',
-    'nanbin',
-    1289,
-    860,
-    'The Nanbin Road riverfront and Chongqing skyline at blue hour',
+  nanbin: publicImage(
+    '/images/experiences/nightlife/chongqing-cbd-night-river-view',
+    1600,
+    1063,
+    'Night view of Chongqing central business district across the Yangtze River',
   ),
   eling: image(
     'viewpoints',
@@ -338,12 +358,11 @@ const viewpointImages = {
     576,
     'The central Chongqing skyline at dusk seen from Nanshan One Tree',
   ),
-  nanbinDusk: image(
-    'viewpoints',
-    'nanbin-dusk',
-    1288,
-    860,
-    'Riverfront towers and bridges along Nanbin Road at sunset',
+  nanbinDusk: publicImage(
+    '/images/experiences/nightlife/chongqing-nanbin-road-night',
+    1600,
+    1200,
+    'The illuminated Jiefangbei business district seen across the Yangtze River from Nanbin Road',
   ),
   confluence: image(
     'viewpoints',

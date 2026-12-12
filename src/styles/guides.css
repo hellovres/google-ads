@@ -204,6 +204,11 @@
   bottom: 10px;
   color: rgba(255, 253, 248, 0.48);
   font-size: 0.58rem;
+  text-decoration: none;
+}
+
+.guides-hero__credit:hover {
+  color: #f2cc79;
 }
 
 /* Journey */

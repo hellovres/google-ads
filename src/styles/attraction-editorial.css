@@ -187,7 +187,13 @@
 }
 
 .ae-hero__credit {
+  color: inherit;
+  text-decoration: none;
   text-transform: none;
+}
+
+.ae-hero__credit:hover {
+  color: var(--gold);
 }
 
 .ae-hero__actions {

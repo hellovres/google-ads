@@ -2,15 +2,16 @@
 title: "Dazu Rock Carvings Day Trip: Baodingshan, Beishan and a Realistic Train Plan"
 description: "A practical Dazu Rock Carvings day trip from Chongqing: high-speed rail and shuttle, 2026 ticket prices, Baodingshan versus Beishan, what to see, timing and etiquette."
 category: "itineraries"
+layout: "portrait"
 pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 9
-heroImage: "/images/attractions/heroes/dazu-rock-carvings-960.webp"
-heroAlt: "Detailed Buddhist rock carvings at Dazu near Chongqing"
-heroImageSrcSet: "/images/attractions/heroes/dazu-rock-carvings-480.webp 480w, /images/attractions/heroes/dazu-rock-carvings-960.webp 960w"
+heroImage: "/images/experiences/day-trips/chongqing-dazu-rock-carvings-960.jpg"
+heroAlt: "Buddhist and other religious sculptures at the Dazu Rock Carvings in Chongqing"
+heroImageSrcSet: "/images/experiences/day-trips/chongqing-dazu-rock-carvings-480.webp 480w, /images/experiences/day-trips/chongqing-dazu-rock-carvings-960.webp 960w"
 heroImageSizes: "100vw"
-heroImageCredit: "Photo: iChongqing"
-heroImageCreditUrl: "https://www.ichongqing.info/attraction/dazu-rock-carvings/"
+heroImageCredit: "Photo by xiquinhosilva / Wikimedia Commons, CC BY 2.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Dazu_Rock_Carvings_%2854068201006%29.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Rail and ticket details were checked against a dated 2026 local guide and the official Dazu research institute's visitor pages. Hours and reservation rules change by season and by site, so confirm on the official 大足石刻 WeChat account before buying."

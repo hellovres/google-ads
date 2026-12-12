@@ -264,9 +264,9 @@ export const travelStyleCards = [
     title: 'Keep routes shorter and simpler.',
     description: 'Use lifts, rest breaks and meals that work before the children are tired.',
     image: {
-      src: '/images/places/experiences/old-streets-960.webp',
-      srcset: '/images/places/experiences/old-streets-480.webp 480w, /images/places/experiences/old-streets-960.webp 960w, /images/places/experiences/old-streets-full.webp 1440w',
-      alt: 'Visitors walking through the stepped lanes of an old Chongqing neighborhood',
+      src: '/images/experiences/family/chongqing-garden-expo-park-960.webp',
+      srcset: '/images/experiences/family/chongqing-garden-expo-park-480.webp 480w, /images/experiences/family/chongqing-garden-expo-park-960.webp 960w, /images/experiences/family/chongqing-garden-expo-park-1600.webp 1600w',
+      alt: 'Entrance gate of Chongqing Garden Expo Park',
     },
   },
   {

@@ -1,0 +1,127 @@
+<section id="home-panorama" class="home-panorama" aria-labelledby="home-panorama-title">
+  <div class="wrap">
+    <figure>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="/images/home/chongqing-chaotianmen-city-panorama-480.webp 480w, /images/home/chongqing-chaotianmen-city-panorama-960.webp 960w, /images/home/chongqing-chaotianmen-city-panorama-1600.webp 1600w"
+          sizes="(max-width: 760px) 100vw, 1320px"
+        />
+        <img
+          src="/images/home/chongqing-chaotianmen-city-panorama-960.jpg"
+          alt="Panoramic view of the Jialing and Yangtze rivers at Chaotianmen"
+          width="1600"
+          height="356"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
+      <figcaption>
+        <div>
+          <span>Chongqing overview</span>
+          <h2 id="home-panorama-title">Where two rivers meet.</h2>
+          <p>Chaotianmen is the point where the Jialing and Yangtze shape the city’s edges.</p>
+        </div>
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Chongqing_-_View_01.jpg"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Photo: Ecelan · CC BY-SA 4.0
+        </a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .home-panorama {
+    padding-block: clamp(42px, 6vw, 76px);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--paper);
+    scroll-margin-top: 84px;
+  }
+
+  .home-panorama figure {
+    margin: 0;
+  }
+
+  .home-panorama picture {
+    display: block;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .home-panorama img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4.49 / 1;
+    object-fit: cover;
+  }
+
+  .home-panorama figcaption {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px 36px;
+    align-items: end;
+    padding-top: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .home-panorama figcaption > div {
+    display: grid;
+    gap: 7px;
+    padding-bottom: 16px;
+  }
+
+  .home-panorama figcaption span {
+    color: var(--terra);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .home-panorama h2 {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3.3vw, 3rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1;
+  }
+
+  .home-panorama p {
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .home-panorama figcaption > a {
+    padding-bottom: 16px;
+    color: var(--terra-dark);
+    font-size: 0.62rem;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .home-panorama figcaption > a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 760px) {
+    .home-panorama img {
+      aspect-ratio: 16 / 7;
+    }
+
+    .home-panorama figcaption {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .home-panorama figcaption > a {
+      padding: 0 0 14px;
+    }
+  }
+</style>

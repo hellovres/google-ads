@@ -6,8 +6,12 @@ pubDate: 2026-11-20
 updatedDate: 2026-12-06
 readingTime: 9
 layout: "transport"
-heroImage: "/images/art-metro.svg"
-heroAlt: "Illustrated Chongqing metro map with a monorail crossing the river"
+heroImage: "/images/guides/chongqing-metro-station-960.jpg"
+heroAlt: "A Chongqing Rail Transit station"
+heroImageSrcSet: "/images/guides/chongqing-metro-station-480.webp 480w, /images/guides/chongqing-metro-station-960.webp 960w, /images/guides/chongqing-metro-station-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: ILoveKorea / Wikimedia Commons, CC BY 3.0 · 2010 scene, not current station facilities"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Chongqing-Metro-Station.JPG"
 featured: false
 verificationStatus: needs-review
 verificationNote: "Metro lines and airport connections were checked against the Chongqing Rail Transit and airport operator sites on 2026-12-06. Fares, first and last trains, QR activation screens and Didi pickup zones change by line, station and app version, so confirm them in the app on the day."

@@ -5,11 +5,12 @@ category: "attractions"
 pubDate: 2026-11-20
 updatedDate: 2026-12-09
 readingTime: 9
-heroImage: "/images/attractions/editorial/viewpoints/nanbin-dusk-full.webp"
-heroAlt: "Riverfront towers and bridges along Nanbin Road at sunset"
-heroImageSrcSet: "/images/attractions/editorial/viewpoints/nanbin-dusk-480.webp 480w, /images/attractions/editorial/viewpoints/nanbin-dusk-960.webp 960w, /images/attractions/editorial/viewpoints/nanbin-dusk-full.webp 1288w"
+heroImage: "/images/experiences/nightlife/chongqing-nanbin-road-night-960.jpg"
+heroAlt: "The illuminated Jiefangbei business district seen across the Yangtze River from Nanbin Road"
+heroImageSrcSet: "/images/experiences/nightlife/chongqing-nanbin-road-night-480.webp 480w, /images/experiences/nightlife/chongqing-nanbin-road-night-960.webp 960w, /images/experiences/nightlife/chongqing-nanbin-road-night-1600.webp 1600w"
 heroImageSizes: "100vw"
-heroImageCredit: "Image supplied in optimization brief"
+heroImageCredit: "Photo by 麦丝鱿鱼 / Wikimedia Commons, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Chongqing-NanbinRd-Night.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Opening hours, the Eling Skywalk reservation rule and viewpoint access were checked against two dated local guides. Paid deck prices and cruise fares change by season and are given as 2026 estimates only."

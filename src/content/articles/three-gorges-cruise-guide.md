@@ -5,8 +5,12 @@ category: "itineraries"
 pubDate: 2026-11-21
 updatedDate: 2026-11-22
 readingTime: 8
-heroImage: "/images/art-cruise.svg"
-heroAlt: "Illustrated cruise boat between steep Three Gorges cliffs"
+heroImage: "/images/guides/chongqing-yangtze-river-cruise-boats-960.jpg"
+heroAlt: "Cruise boats docked along the Yangtze River in Chongqing"
+heroImageSrcSet: "/images/guides/chongqing-yangtze-river-cruise-boats-480.webp 480w, /images/guides/chongqing-yangtze-river-cruise-boats-960.webp 960w, /images/guides/chongqing-yangtze-river-cruise-boats-1600.webp 1600w"
+heroImageSizes: "100vw"
+heroImageCredit: "Photo: Ray Devlin / Wikimedia Commons, CC BY 2.0 · 2008 scene, not current vessel or ticket information"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Cruise_Boats_on_the_Yangzi_at_Chongqing_001.jpg"
 featured: false
 verificationStatus: updated
 quickFacts:
