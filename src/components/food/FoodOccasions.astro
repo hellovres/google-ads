@@ -1,12 +1,14 @@
 ---
+import { foodImageSrcSet } from '../../lib/food-images';
+
 const occasions = [
   {
     time: '07:00',
     title: 'Breakfast',
     copy: 'Xiaomian, soy milk, steamed buns and a fast counter.',
     picks: ['Xiaomian', 'Steamed buns'],
-    image: '/images/food/occasion/breakfast-noodles-960.webp',
-    alt: 'Noodles served as a Chinese breakfast',
+    image: '/images/food/hero/xiaomian-eggs-960.webp',
+    alt: 'A bowl of Chongqing xiaomian served with a fried egg',
     href: '/food/breakfast-night-markets/',
   },
   {
@@ -15,7 +17,7 @@ const occasions = [
     copy: 'Shared vegetables, tofu, rice plates and one chili-forward dish.',
     picks: ['Douhua', 'Rice plates', 'Vegetables'],
     image: '/images/food/occasion/family-dinner-960.webp',
-    alt: 'A shared family dinner with several dishes in Chongqing',
+    alt: 'A family-style spread of dishes associated with Chongqing cuisine',
     href: '/food/15-foods-to-try-chongqing/',
   },
   {
@@ -30,10 +32,10 @@ const occasions = [
   {
     time: '21:00',
     title: 'Late-night food',
-    copy: 'Skewers, noodles and compact street snacks after the main meal.',
-    picks: ['Mala skewers', 'Street noodles'],
-    image: '/images/food/occasion/late-night-market-960.webp',
-    alt: 'Prepared food glowing at a busy night-market stall',
+    copy: 'Snacks, noodles and compact street bites after the main meal.',
+    picks: ['Chen Mahua', 'Street snacks'],
+    image: '/images/food/street-food/chongqing-bayi-food-street-960.webp',
+    alt: 'Bayi Food Street, a popular snack street in Chongqing',
     href: '/food/street-food-map/',
   },
   {
@@ -51,7 +53,7 @@ const occasions = [
     copy: 'Keep one mild dish and one familiar texture on the table.',
     picks: ['Steamed eggs', 'Steamed buns'],
     image: '/images/food/occasion/family-dinner-960.webp',
-    alt: 'A shared family dinner with several dishes in Chongqing',
+    alt: 'A family-style spread of dishes associated with Chongqing cuisine',
     href: '/guides/chongqing-with-kids/',
   },
   {
@@ -59,8 +61,8 @@ const occasions = [
     title: 'Solo dining',
     copy: 'Choose counters, noodle shops and small portions built for one.',
     picks: ['Xiaomian', 'Fried rice'],
-    image: '/images/food/need/quick-noodles-960.webp',
-    alt: 'A quick bowl of noodle soup with a fried egg',
+    image: '/images/food/noodles/chongqing-wanza-noodles-960.webp',
+    alt: 'A bowl of Chongqing wanza noodles topped with peas and minced pork sauce',
     href: '/food/#food-finder',
   },
   {
@@ -69,7 +71,7 @@ const occasions = [
     copy: 'Cool down with bingfen, tangyuan or a plate of ciba.',
     picks: ['Bingfen', 'Tangyuan', 'Ciba'],
     image: '/images/food/culture/dessert-culture-960.webp',
-    alt: 'A bowl of bingfen jelly with brown sugar syrup and toppings',
+    alt: 'A bowl of brown-sugar bingfen, a regional Sichuan dessert',
     href: '/food/chongqing-desserts/',
   },
 ];
@@ -91,7 +93,16 @@ const occasions = [
     <div class="food-occasions-grid">
       {occasions.map((occasion) => (
         <a class="food-occasion-card" href={occasion.href}>
-          <img src={occasion.image} alt={occasion.alt} width="960" height="600" loading="lazy" decoding="async" />
+          <img
+            src={occasion.image}
+            srcset={foodImageSrcSet(occasion.image)}
+            sizes="(max-width: 640px) 112px, 148px"
+            alt={occasion.alt}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="food-occasion-card__time">{occasion.time}</div>
           <div class="food-occasion-card__body">
             <h3>{occasion.title}</h3>

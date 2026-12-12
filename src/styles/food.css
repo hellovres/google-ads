@@ -167,11 +167,24 @@
 }
 
 .food-hero__media figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 18px;
   padding: 13px 17px;
   border-top: 1px solid rgba(251, 247, 237, 0.2);
   color: rgba(251, 247, 237, 0.62);
   font-size: 0.7rem;
   line-height: 1.5;
+}
+
+.food-hero__media figcaption a {
+  color: rgba(251, 247, 237, 0.78);
+  text-underline-offset: 0.16em;
+}
+
+.food-hero__media figcaption a:hover {
+  color: var(--food-gold);
 }
 
 .food-culture-grid {
@@ -1003,6 +1016,44 @@
   gap: 54px;
 }
 
+.food-places__intro {
+  display: grid;
+  align-self: start;
+  gap: 18px;
+}
+
+.food-places__media {
+  overflow: hidden;
+  border: 1px solid rgba(251, 247, 237, 0.22);
+  border-radius: 8px;
+  background: rgba(23, 37, 31, 0.24);
+}
+
+.food-places__media img {
+  width: 100%;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+}
+
+.food-places__media figcaption {
+  display: grid;
+  gap: 4px;
+  padding: 12px 15px;
+  border-top: 1px solid rgba(251, 247, 237, 0.18);
+  color: rgba(251, 247, 237, 0.64);
+  font-size: 0.68rem;
+  line-height: 1.45;
+}
+
+.food-places__media figcaption a {
+  color: rgba(251, 247, 237, 0.82);
+  text-underline-offset: 0.16em;
+}
+
+.food-places__media figcaption a:hover {
+  color: #f2cf7d;
+}
+
 .food-places__note {
   align-self: start;
   padding: 28px;
@@ -1248,6 +1299,10 @@
   }
 
   .food-places__note {
+    max-width: 650px;
+  }
+
+  .food-places__intro {
     max-width: 650px;
   }
 }

@@ -1,12 +1,14 @@
 ---
+import { foodImageSrcSet } from '../../lib/food-images';
+
 const needs = [
   {
     title: "I don't eat spicy food",
     description: 'Start with clear broth, steamed dishes and sauces served on the side.',
     href: '/food/mild-food-in-chongqing/',
     label: 'Mild food',
-    image: '/images/food/need/mild-douhua-960.webp',
-    alt: 'Soft douhua tofu with peanuts',
+    image: '/images/food/culture/douhua-culture-960.webp',
+    alt: 'Silken tofu flower served with a savory topping',
   },
   {
     title: "I'm a vegetarian",
@@ -21,32 +23,32 @@ const needs = [
     description: 'Choose familiar textures, split meals, early dinners and a reliable mild option.',
     href: '/guides/chongqing-with-kids/',
     label: 'Family meals',
-    image: '/images/food/need/family-buns-960.webp',
-    alt: 'Soft steamed buns with a savory filling',
+    image: '/images/food/occasion/family-dinner-960.webp',
+    alt: 'A family-style spread of dishes associated with Chongqing cuisine',
   },
   {
     title: 'I love spicy food',
     description: 'Go beyond the first hotpot and explore mala, dried chilies and grilled dishes.',
     href: '/food/mala-flavors/',
     label: 'Spicy route',
-    image: '/images/food/culture/mala-culture-960.webp',
-    alt: 'A plate of spicy Sichuan-style chicken with dried chilies',
+    image: '/images/food/hotpot/chongqing-traditional-hotpot-960.webp',
+    alt: 'A traditional Chongqing-style hotpot',
   },
   {
     title: "I'm traveling alone",
     description: 'Build a meal from noodles, small plates, street snacks and split-pot hotpot.',
     href: '/food/#food-finder',
     label: 'Solo dining',
-    image: '/images/food/need/quick-noodles-960.webp',
-    alt: 'A quick bowl of noodle soup with a fried egg',
+    image: '/images/food/hero/xiaomian-eggs-960.webp',
+    alt: 'A bowl of Chongqing xiaomian served with a fried egg',
   },
   {
     title: 'I have food allergies',
     description: 'Prepare the question, identify cross-contact risk and keep an emergency plan.',
     href: '/food/food-allergies-chongqing/',
     label: 'Allergy guide',
-    image: '/images/food/dish/tangyuan-960.webp',
-    alt: 'A bowl of tangyuan with possible sesame or peanut filling',
+    image: '/images/food/dish/ciba-960.webp',
+    alt: 'Ciba, a traditional glutinous rice cake snack',
   },
 ];
 ---
@@ -67,7 +69,16 @@ const needs = [
     <div class="food-needs-grid">
       {needs.map((need, index) => (
         <a class="food-need-card" href={need.href}>
-          <img src={need.image} alt={need.alt} width="960" height="600" loading="lazy" decoding="async" />
+          <img
+            src={need.image}
+            srcset={foodImageSrcSet(need.image)}
+            sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+            alt={need.alt}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
           <span class="food-need-card__label">{need.label}</span>
           <div>
             <span class="food-need-card__number">{String(index + 1).padStart(2, '0')}</span>

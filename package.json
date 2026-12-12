@@ -17,6 +17,8 @@
     "report:images:batch-01": "node scripts/report-image-batch-01.mjs",
     "fetch:images:batch-02": "node scripts/fetch-image-batch-02.mjs",
     "report:images:batch-02": "node scripts/report-image-batch-02.mjs",
+    "fetch:images:batch-03": "node scripts/fetch-image-batch-03.mjs",
+    "report:images:batch-03": "node scripts/report-image-batch-03.mjs",
     "check:qa": "npm run check:content && npm run check:links",
     "inventory:links": "node scripts/inventory-links.mjs"
   },

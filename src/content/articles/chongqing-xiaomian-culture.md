@@ -6,10 +6,10 @@ pubDate: 2026-12-11
 updatedDate: 2026-12-11
 readingTime: 6
 layout: "food"
-heroImage: "/images/food/culture/xiaomian-culture-960.jpg"
-heroAlt: "A bowl of Chongqing noodles with chili and greens"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroImage: "/images/food/hero/xiaomian-eggs-960.jpg"
+heroAlt: "A bowl of Chongqing xiaomian served with a fried egg"
+heroImageCredit: "王桁霽 / Wikimedia Commons, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Ingredient lists and shop routines are common descriptions. Ask each restaurant about allergens, meat stock and spice before ordering."

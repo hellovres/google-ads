@@ -8,8 +8,8 @@ readingTime: 6
 layout: "food"
 heroImage: "/images/food/culture/mala-culture-960.jpg"
 heroAlt: "A plate of spicy Sichuan-style chicken with dried red chilies"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroImageCredit: "lazy fri13th / Wikimedia Commons, CC BY 2.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:La_zi_ji.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Flavor descriptions and ordering guidance are general editorial advice. Recipes and heat levels vary by restaurant."

@@ -6,10 +6,10 @@ pubDate: 2026-12-11
 updatedDate: 2026-12-11
 readingTime: 6
 layout: "food"
-heroImage: "/images/food/need/mild-douhua-960.jpg"
-heroAlt: "Soft douhua tofu with peanuts"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroImage: "/images/food/culture/douhua-culture-960.jpg"
+heroAlt: "Silken tofu flower served with a savory topping"
+heroImageCredit: "Pauloleong2002 / Wikimedia Commons, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:%E8%B1%86%E8%85%90%E8%8A%B1.jpg"
 featured: true
 verificationStatus: updated
 verificationNote: "Mildness is restaurant-specific. Confirm chili oil, Sichuan pepper, meat stock, lard and cross-contact before ordering."

@@ -26,7 +26,7 @@ export const foodCulture: FoodCulture[] = [
     description:
       'A Chongqing hotpot is a shared evening built around broth, ingredients and conversation. Choose a split pot, add vegetables and tofu alongside meat, and let the table decide how quickly the meal unfolds.',
     image: '/images/food/culture/hotpot-family-960.webp',
-    imageAlt: 'A shared table set for a Chongqing hotpot meal',
+    imageAlt: 'A shared Chongqing hotpot meal',
     guideUrl: '/food/chongqing-hotpot-culture/',
   },
   {
@@ -35,8 +35,8 @@ export const foodCulture: FoodCulture[] = [
     chineseName: '小面',
     description:
       'Xiaomian is what many Chongqing mornings look and sound like: short menus, fast cooks and bowls eaten without ceremony. The sauce, noodles and toppings are simple, which makes the first good shop easy to remember.',
-    image: '/images/food/culture/xiaomian-culture-960.webp',
-    imageAlt: 'A bowl of Chongqing noodles with chili and greens',
+    image: '/images/food/hero/xiaomian-eggs-960.webp',
+    imageAlt: 'A bowl of Chongqing xiaomian served with a fried egg',
     guideUrl: '/food/chongqing-xiaomian-culture/',
   },
   {
@@ -45,8 +45,8 @@ export const foodCulture: FoodCulture[] = [
     chineseName: '夜市',
     description:
       'After dark, the city shifts toward grills, snack stalls and small plates shared while walking. Follow turnover and queues, keep portions small, and treat the night market as a place to sample rather than finish a full meal.',
-    image: '/images/food/culture/night-market-culture-960.webp',
-    imageAlt: 'Food stalls glowing during a busy night market',
+    image: '/images/food/street-food/chongqing-street-food-stand-960.webp',
+    imageAlt: 'A street food stand on a pavement in Chongqing in the evening',
     guideUrl: '/food/chongqing-street-food/',
   },
   {
@@ -64,9 +64,9 @@ export const foodCulture: FoodCulture[] = [
     title: 'Sweet Endings',
     chineseName: '甜品',
     description:
-      'Cold jelly, rice cakes and sweet soups are part of the city’s food rhythm. Bingfen cools a hot meal, tangyuan brings soft rice dough and sesame filling, and ciba adds a crisp, chewy finish.',
+      'Cold jelly, rice cakes and sweet soups are common finishes around Sichuan and Chongqing. Bingfen cools a hot meal, tangyuan brings soft rice dough and sesame filling, and ciba adds a crisp, chewy finish.',
     image: '/images/food/culture/dessert-culture-960.webp',
-    imageAlt: 'A bowl of bingfen jelly with brown sugar syrup and toppings',
+    imageAlt: 'A bowl of brown-sugar bingfen, a regional Sichuan dessert',
     guideUrl: '/food/chongqing-desserts/',
   },
 ];

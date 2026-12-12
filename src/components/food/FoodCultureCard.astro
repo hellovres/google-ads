@@ -1,5 +1,6 @@
 ---
 import type { FoodCulture } from '../../data/food-culture';
+import { foodImageSrcSet } from '../../lib/food-images';
 
 interface Props {
   item: FoodCulture;
@@ -11,7 +12,16 @@ const { item, index } = Astro.props;
 
 <a class="food-culture-card" href={item.guideUrl}>
   <div class="food-culture-card__media">
-    <img src={item.image} alt={item.imageAlt} width="960" height="600" loading="lazy" decoding="async" />
+    <img
+      src={item.image}
+      srcset={foodImageSrcSet(item.image)}
+      sizes="(max-width: 640px) 50vw, (max-width: 1060px) 50vw, 33vw"
+      alt={item.imageAlt}
+      width="960"
+      height="600"
+      loading="lazy"
+      decoding="async"
+    />
     <span class="food-culture-card__number">{String(index + 1).padStart(2, '0')}</span>
   </div>
   <div class="food-culture-card__body">

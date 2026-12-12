@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-11T08:25:48.101Z
+Generated: 2026-12-12T06:04:27.643Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 
@@ -8,20 +8,20 @@ This is an evidence-based inventory and risk classification. It does not assert 
 
 | Metric | Count |
 | --- | ---: |
-| Local image files | 846 |
-| Logical image assets | 279 |
-| Assets referenced on built pages | 196 |
+| Local image files | 871 |
+| Logical image assets | 284 |
+| Assets referenced on built pages | 183 |
 | Assets with an external source type | 36 |
 | Remote image references | 0 |
 | Assets used on multiple pages | 79 |
-| Approved | 101 |
+| Approved | 106 |
 | Pending | 80 |
 | Unknown | 97 |
 | Rejected | 1 |
 | Assets without source URL | 198 |
 | Assets without creator | 164 |
 | Assets without license | 167 |
-| Assets identified as outside Chongqing | 7 |
+| Assets identified as outside Chongqing | 13 |
 
 ## High-Priority Risks
 
@@ -37,13 +37,19 @@ These assets may be legally usable, but their imagery does not represent a Chong
 
 | ID | Asset | Creator | License | Used on |
 | --- | --- | --- | --- | --- |
-| `images-food-category-category-noodles` | Noodles + wonton in soup, My Noodles, Paris 4 October 2016 002.jpg | APPROVED | Guilhem Vellut from Paris, France | CC BY 2.0 | /food/ |
-| `images-food-category-category-street-food` | Mala skewers, Chiang Rai, 2018-08-03 (1).jpg | APPROVED | Bitterschoko | CC0 | /food/ |
-| `images-food-category-category-vegetables` | 2016-08-27 mixed vegetable dish Great Wall Restaurant Beijing anagoria.jpg | APPROVED | Anagoria | CC BY 3.0 | /food/ |
-| `images-food-culture-xiaomian-culture` | ChongQing Noodles, Sucrépicé, Paris 003.jpg | APPROVED | Guilhem Vellut from Paris, France | CC BY 2.0 | /food/<br>/food/chongqing-desserts/<br>/food/chongqing-hotpot-culture/<br>/food/chongqing-street-food/<br>/food/chongqing-xiaomian-culture/ |
-| `images-food-dish-laziji-rice` | Laziji at Beijing Yibin Hostel (20210625111300).jpg | APPROVED | N509FZ | CC BY-SA 4.0 | /food/ |
-| `images-food-dish-vegetable-plate` | 2016-08-14 vegetable dish in Beijing anagoria.jpg | APPROVED | Anagoria | CC BY 3.0 | /food/ |
-| `images-food-occasion-breakfast-noodles` | Breakfast noodles in Haikou - 01.jpg | APPROVED | Anna Frodesiak | CC0 | /food/ |
+| `images-food-category-category-hotpot` | Yuanyang Chongqing Hotpot Box Hill.jpg | APPROVED | Akira CA | CC0 | Not referenced |
+| `images-food-category-category-noodles` | Noodles + wonton in soup, My Noodles, Paris 4 October 2016 002.jpg | APPROVED | Guilhem Vellut from Paris, France | CC BY 2.0 | Not referenced |
+| `images-food-category-category-street-food` | Mala skewers, Chiang Rai, 2018-08-03 (1).jpg | APPROVED | Bitterschoko | CC0 | Not referenced |
+| `images-food-category-category-vegetables` | 2016-08-27 mixed vegetable dish Great Wall Restaurant Beijing anagoria.jpg | APPROVED | Anagoria | CC BY 3.0 | Not referenced |
+| `food-brown-sugar-bingfen` | Brown Sugar Bing Fen | APPROVED | ZhengZhou | CC BY-SA 4.0 | /food/<br>/food/15-foods-to-try-chongqing/<br>/food/best-xiaomian/<br>/food/breakfast-night-markets/<br>/food/chongqing-desserts/<br>/food/chongqing-hotpot-culture/<br>/food/chongqing-hotpot-ordering/<br>/food/chongqing-street-food/<br>/food/chongqing-xiaomian-culture/<br>/food/food-allergies-chongqing/<br>/food/hotpot-spice-levels/<br>/food/mala-flavors/<br>/food/mild-food-in-chongqing/<br>/food/street-food-map/<br>/food/vegetarian-chongqing/ |
+| `images-food-culture-night-market-culture` | Temple Street Night Market food 01-04-2025(3).jpg | APPROVED | LN9267 | CC BY-SA 4.0 | Not referenced |
+| `images-food-culture-xiaomian-culture` | ChongQing Noodles, Sucrépicé, Paris 003.jpg | APPROVED | Guilhem Vellut from Paris, France | CC BY 2.0 | Not referenced |
+| `images-food-dish-laziji-rice` | Laziji at Beijing Yibin Hostel (20210625111300).jpg | APPROVED | N509FZ | CC BY-SA 4.0 | Not referenced |
+| `images-food-dish-savory-douhua` | Douhua - Shantou - 20170302.jpg | APPROVED | DragonSamYU | CC BY-SA 4.0 | Not referenced |
+| `images-food-dish-vegetable-plate` | 2016-08-14 vegetable dish in Beijing anagoria.jpg | APPROVED | Anagoria | CC BY 3.0 | Not referenced |
+| `images-food-need-quick-noodles` | Breakfast noodle soup with fried egg on Z1 (20181108074653).jpg | APPROVED | N509FZ | CC BY-SA 4.0 | Not referenced |
+| `images-food-occasion-breakfast-noodles` | Breakfast noodles in Haikou - 01.jpg | APPROVED | Anna Frodesiak | CC0 | Not referenced |
+| `images-food-occasion-late-night-market` | Hong Kung Night Market food 30-08-2025.jpg | APPROVED | LN9267 | CC BY-SA 4.0 | Not referenced |
 
 ## High-Risk Assets Currently Referenced
 
@@ -134,7 +140,7 @@ These assets may be legally usable, but their imagery does not represent a Chong
 
 - Duplicate asset IDs: None.
 - Referenced local files missing from the inventory: None.
-- Production pages with non-approved assets: 117.
+- Production pages with non-approved assets: 116.
 
 ## Immediate Remediation Order
 

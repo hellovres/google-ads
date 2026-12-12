@@ -7,9 +7,9 @@ updatedDate: 2026-12-11
 readingTime: 7
 layout: "food"
 heroImage: "/images/food/culture/hotpot-family-960.jpg"
-heroAlt: "A shared table set for a Chongqing hotpot meal"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroAlt: "A shared Chongqing hotpot meal"
+heroImageCredit: "CarinaX / Wikimedia Commons, CC BY-SA 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:ChongqingHotpot.jpg"
 featured: true
 verificationStatus: updated
 verificationNote: "Hotpot formats, broths and ingredient availability vary by restaurant. Confirm allergens, broth ingredients and cross-contact directly."

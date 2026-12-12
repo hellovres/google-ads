@@ -1,5 +1,14 @@
 ---
+import { foodImageSrcSet } from '../../lib/food-images';
+
 const areas = [
+  {
+    name: 'Bayi Food Street',
+    chinese: '八一好吃街',
+    fit: 'Snack street',
+    description: 'A concentrated stop for Chongqing snacks and casual bites, best visited with a small appetite and room to compare stalls.',
+    href: '/food/street-food-map/',
+  },
   {
     name: 'Jiefangbei',
     chinese: '解放碑',
@@ -52,15 +61,39 @@ const areas = [
     </div>
 
     <div class="food-places__layout">
-      <div class="food-places__note">
-        <span>Restaurant policy</span>
-        <h3>An area can guide the decision. A current check guides the order.</h3>
-        <p>
-          This first edition does not mark restaurants as vegetarian, allergy-safe or open unless that
-          information can be verified. Use the area cards to narrow where you walk, then confirm the
-          kitchen’s current ingredients and hours.
-        </p>
-        <a class="text-link" href="/places/">Open the Chongqing places guide <span aria-hidden="true">→</span></a>
+      <div class="food-places__intro">
+        <figure class="food-places__media">
+          <img
+            src="/images/food/street-food/chongqing-bayi-food-street-960.webp"
+            srcset={foodImageSrcSet('/images/food/street-food/chongqing-bayi-food-street-960.webp')}
+            sizes="(max-width: 860px) 100vw, 34vw"
+            alt="Bayi Food Street, a popular snack street in Chongqing"
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>
+            Bayi Food Street in Chongqing.
+            <a
+              href="https://commons.wikimedia.org/wiki/File:八一好吃街.jpg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Photo: kmahyyg · CC BY-SA 4.0
+            </a>
+          </figcaption>
+        </figure>
+        <div class="food-places__note">
+          <span>Restaurant policy</span>
+          <h3>An area can guide the decision. A current check guides the order.</h3>
+          <p>
+            This first edition does not mark restaurants as vegetarian, allergy-safe or open unless that
+            information can be verified. Use the area cards to narrow where you walk, then confirm the
+            kitchen’s current ingredients and hours.
+          </p>
+          <a class="text-link" href="/places/">Open the Chongqing places guide <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="food-places__areas">
         {areas.map((area, index) => (

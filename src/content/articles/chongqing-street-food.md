@@ -6,10 +6,10 @@ pubDate: 2026-12-11
 updatedDate: 2026-12-11
 readingTime: 6
 layout: "food"
-heroImage: "/images/food/culture/night-market-culture-960.jpg"
-heroAlt: "Food stalls glowing during a busy night market"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroImage: "/images/food/street-food/chongqing-street-food-stand-960.jpg"
+heroAlt: "A street food stand on a pavement in Chongqing in the evening"
+heroImageCredit: "Kristoffer Trolle / Wikimedia Commons, CC BY 4.0"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Street_food_stand_in_Chongqing,_China_(2019).jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Street food changes by stall and night. Confirm ingredients, heat level, cooking time and allergies at the point of sale."

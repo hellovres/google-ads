@@ -7,9 +7,9 @@ updatedDate: 2026-12-11
 readingTime: 5
 layout: "food"
 heroImage: "/images/food/culture/dessert-culture-960.jpg"
-heroAlt: "A bowl of bingfen jelly with brown sugar syrup and toppings"
-heroImageCredit: "Wikimedia Commons"
-heroImageCreditUrl: "https://commons.wikimedia.org/"
+heroAlt: "A bowl of brown-sugar bingfen, a regional Sichuan dessert"
+heroImageCredit: "ZhengZhou / Wikimedia Commons, CC BY-SA 4.0; photographed in Leshan, Sichuan"
+heroImageCreditUrl: "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg"
 featured: false
 verificationStatus: updated
 verificationNote: "Dessert toppings vary widely. Peanuts, sesame, soy, dairy and fruit must be checked with the stall or restaurant."

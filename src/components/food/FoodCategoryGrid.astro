@@ -1,5 +1,6 @@
 ---
 import { foodCategories } from '../../data/food-categories';
+import { foodImageSrcSet } from '../../lib/food-images';
 ---
 
 <section id="food-categories" class="food-section food-categories">
@@ -10,7 +11,7 @@ import { foodCategories } from '../../data/food-categories';
         <h2>Six flavors of Chongqing.</h2>
       </div>
       <p>
-        Hotpot matters, and so do noodles, rice, tofu, vegetables, grilled snacks and the cold dessert
+        Hotpot matters, and so do noodles, rice, tofu, vegetables, street snacks and the cold dessert
         that follows. Use these six doors to find the part of the table that suits you.
       </p>
     </div>
@@ -18,7 +19,16 @@ import { foodCategories } from '../../data/food-categories';
     <div class="food-category-grid">
       {foodCategories.map((category) => (
         <a class:list={['food-category-card', `is-${category.tone}`, `is-${category.layout}`]} href={category.href}>
-          <img src={category.image} alt={category.imageAlt} width="960" height="600" loading="lazy" decoding="async" />
+          <img
+            src={category.image}
+            srcset={foodImageSrcSet(category.image)}
+            sizes="(max-width: 640px) 100vw, (max-width: 1060px) 50vw, 33vw"
+            alt={category.imageAlt}
+            width="960"
+            height="600"
+            loading="lazy"
+            decoding="async"
+          />
           <span class="food-category-card__wash" aria-hidden="true"></span>
           <div class="food-category-card__body">
             <span class="food-category-card__cn">{category.chineseName}</span>

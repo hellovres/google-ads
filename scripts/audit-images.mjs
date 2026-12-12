@@ -11,6 +11,7 @@ const reportPath = path.join(root, 'docs', 'image-audit-report.md');
 const foodCreditsPath = path.join(root, 'src', 'data', 'food-image-credits.json');
 const imageBatch01Path = path.join(root, 'src', 'data', 'image-batch-01.json');
 const imageBatch02Path = path.join(root, 'src', 'data', 'image-batch-02.json');
+const imageBatch03Path = path.join(root, 'src', 'data', 'image-batch-03.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
@@ -245,15 +246,16 @@ for (const credit of foodCredits) {
     auditNotes: isComposite
       ? 'Composite derivative requires an explicit compatible license and complete component-level attribution before production approval.'
       : `Recorded in food-image-credits.json${credit.attributionText ? `; ${credit.attributionText}` : ''}.`,
-    contentAccuracy: /Paris|Beijing|Chiang Rai|Haikou|Hong Kong/i.test(credit.title)
-      ? 'outside-chongqing'
-      : /Chongqing/i.test(credit.title)
-        ? 'location-named'
-        : 'unverified',
+    contentAccuracy: credit.contentAccuracy
+      ?? (/Paris|Beijing|Chiang Rai|Haikou|Hong Kong|Shantou|Leshan/i.test(credit.title)
+        ? 'outside-chongqing'
+        : /Chongqing/i.test(credit.title)
+          ? 'location-named'
+          : 'unverified'),
   });
 }
 
-for (const batchPath of [imageBatch01Path, imageBatch02Path]) {
+for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path]) {
   const imageBatch = JSON.parse(await readFile(batchPath, 'utf8'));
   for (const asset of imageBatch.assets) {
     const capabilities = licenseCapabilities(asset.licenseName);
@@ -272,8 +274,11 @@ for (const batchPath of [imageBatch01Path, imageBatch02Path]) {
       attributionText: asset.attributionText,
       proofPath: asset.sourceUrl,
       reviewStatus: 'approved',
-      auditNotes: `Reviewed in image replacement batch ${imageBatch.batch}; ${asset.modificationNote}`,
-      contentAccuracy: 'location-named',
+      auditNotes: [
+        `Reviewed in image replacement batch ${imageBatch.batch}; ${asset.modificationNote}`,
+        asset.locationNote,
+      ].filter(Boolean).join(' '),
+      contentAccuracy: asset.contentAccuracy ?? 'location-named',
     });
   }
 }

@@ -1,20 +1,20 @@
 {
   "summary": {
-    "generatedAt": "2026-12-11T08:25:48.101Z",
-    "localImageFiles": 846,
-    "logicalAssets": 279,
+    "generatedAt": "2026-12-12T06:04:27.643Z",
+    "localImageFiles": 871,
+    "logicalAssets": 284,
     "externalAssets": 36,
     "remoteImageReferences": 0,
-    "referencedAssets": 196,
+    "referencedAssets": 183,
     "duplicateUsageAssets": 79,
     "statusCounts": {
-      "approved": 101,
+      "approved": 106,
       "pending": 80,
       "unknown": 97,
       "rejected": 1
     },
     "riskCounts": {
-      "outsideChongqing": 7,
+      "outsideChongqing": 13,
       "missingSource": 198,
       "missingCreator": 164,
       "missingLicense": 167
@@ -31,7 +31,7 @@
       "format": "svg",
       "width": 64,
       "height": 64,
-      "bytes": 298,
+      "bytes": 293,
       "title": "Favicon",
       "alt": "",
       "sourceType": "unknown",
@@ -62,7 +62,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29734,
+      "bytes": 29700,
       "title": "Art Airport",
       "alt": "Illustrated airplane approaching Chongqing airport with a metro line below",
       "sourceType": "unknown",
@@ -100,7 +100,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 50994,
+      "bytes": 50944,
       "title": "Art Attractions",
       "alt": "Illustrated rainy-day route through Chongqing",
       "sourceType": "unknown",
@@ -134,7 +134,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 32772,
+      "bytes": 32736,
       "title": "Art Breakfast",
       "alt": "Illustrated Chongqing breakfast table with noodles, soy milk and fried dough",
       "sourceType": "unknown",
@@ -168,7 +168,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29178,
+      "bytes": 29145,
       "title": "Art Cableway",
       "alt": "",
       "sourceType": "unknown",
@@ -201,7 +201,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29622,
+      "bytes": 29593,
       "title": "Art Ciqikou",
       "alt": "",
       "sourceType": "unknown",
@@ -234,7 +234,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 34472,
+      "bytes": 34432,
       "title": "Art Compare",
       "alt": "Split illustration comparing Chongqing",
       "sourceType": "unknown",
@@ -268,7 +268,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29264,
+      "bytes": 29239,
       "title": "Art Cruise",
       "alt": "Illustrated cruise boat between steep Three Gorges cliffs",
       "sourceType": "unknown",
@@ -309,7 +309,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 20653,
+      "bytes": 20629,
       "title": "Art Dazu",
       "alt": "",
       "sourceType": "unknown",
@@ -342,7 +342,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 26711,
+      "bytes": 26673,
       "title": "Art Esim",
       "alt": "Illustrated phone with eSIM signal and a travel data plan",
       "sourceType": "unknown",
@@ -376,7 +376,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 20693,
+      "bytes": 20669,
       "title": "Art Five Day",
       "alt": "Illustrated five-day route across Chongqing and a day trip",
       "sourceType": "unknown",
@@ -410,9 +410,9 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 25326,
+      "bytes": 25269,
       "title": "Art Food",
-      "alt": "Illustrated table of vegetable dishes, tofu and noodles in Chongqing",
+      "alt": "Illustrated table with allergy warning card and Chongqing dishes",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -447,7 +447,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 24933,
+      "bytes": 24906,
       "title": "Art Fuling",
       "alt": "",
       "sourceType": "unknown",
@@ -480,7 +480,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30203,
+      "bytes": 30147,
       "title": "Art Guides",
       "alt": "Layered illustrated map of a mountain city with stacked streets and metro lines",
       "sourceType": "unknown",
@@ -530,7 +530,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30679,
+      "bytes": 30643,
       "title": "Art Hongyadong",
       "alt": "Illustrated Hongyadong stilt houses glowing above the river at night",
       "sourceType": "unknown",
@@ -564,7 +564,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 31311,
+      "bytes": 31253,
       "title": "Art Itineraries",
       "alt": "Illustrated two-day route across central Chongqing",
       "sourceType": "unknown",
@@ -607,7 +607,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 57774,
+      "bytes": 57745,
       "title": "Art Liziba",
       "alt": "",
       "sourceType": "unknown",
@@ -640,7 +640,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 33642,
+      "bytes": 33616,
       "title": "Art Metro",
       "alt": "Illustrated Chongqing metro map with a monorail crossing the river",
       "sourceType": "unknown",
@@ -707,7 +707,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29406,
+      "bytes": 29377,
       "title": "Art One Day",
       "alt": "Illustrated one-day loop through central Chongqing",
       "sourceType": "unknown",
@@ -742,7 +742,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 35460,
+      "bytes": 35411,
       "title": "Art Payments",
       "alt": "Illustrated phone with a payment QR code and foreign bank cards",
       "sourceType": "unknown",
@@ -776,7 +776,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 28250,
+      "bytes": 28215,
       "title": "Art Phrases",
       "alt": "Illustrated Mandarin phrase bubbles with pinyin",
       "sourceType": "unknown",
@@ -813,7 +813,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 38817,
+      "bytes": 38745,
       "title": "Art Practical",
       "alt": "Illustrated phone map with stacked streets and metro lines",
       "sourceType": "unknown",
@@ -873,7 +873,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 36747,
+      "bytes": 36693,
       "title": "Art Spice",
       "alt": "Three hotpot bowls with one, two and three chili heat levels",
       "sourceType": "unknown",
@@ -907,7 +907,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 38399,
+      "bytes": 38363,
       "title": "Art Stay",
       "alt": "Illustrated hotel reception desk with passport and key card",
       "sourceType": "unknown",
@@ -952,7 +952,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 32894,
+      "bytes": 32855,
       "title": "Art Streetfood",
       "alt": "Illustrated skewers at a Chongqing night food stall",
       "sourceType": "unknown",
@@ -986,7 +986,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 36711,
+      "bytes": 36665,
       "title": "Art Tickets",
       "alt": "Illustrated phone showing a WeChat mini program ticket and QR code",
       "sourceType": "unknown",
@@ -1020,7 +1020,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 39237,
+      "bytes": 39197,
       "title": "Art Visa",
       "alt": "Illustrated passport, boarding pass and travel documents",
       "sourceType": "unknown",
@@ -1063,7 +1063,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 28019,
+      "bytes": 27992,
       "title": "Art Wulong",
       "alt": "",
       "sourceType": "unknown",
@@ -1096,7 +1096,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30423,
+      "bytes": 30395,
       "title": "Art Xiaomian",
       "alt": "Illustrated bowl of Chongqing xiaomian noodles with chopsticks",
       "sourceType": "unknown",
@@ -2379,7 +2379,7 @@
       "height": 860,
       "bytes": 343260,
       "title": "Hero",
-      "alt": "A red Yangtze River Cableway cabin crossing the river at golden hour",
+      "alt": "A Yangtze River Cableway cabin crossing the river at golden hour",
       "sourceType": "external",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -3325,7 +3325,7 @@
       "height": 860,
       "bytes": 351522,
       "title": "Night",
-      "alt": "Shibati traditional buildings illuminated above the Chongqing skyline at night",
+      "alt": "Shibati traditional buildings illuminated above the Chongqing skyline",
       "sourceType": "external",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -3656,7 +3656,7 @@
       "height": 1200,
       "bytes": 632164,
       "title": "Chongqing Night",
-      "alt": "A wide night view of Hongyadong and central Chongqing",
+      "alt": "Chongqing",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -5855,7 +5855,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -5893,7 +5892,7 @@
       "usedOn": [
         "/image-credits/"
       ],
-      "contentAccuracy": "location-named",
+      "contentAccuracy": "outside-chongqing",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
@@ -5926,7 +5925,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -5998,7 +5996,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -6034,14 +6031,13 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
-      "id": "images-food-culture-dessert-culture",
+      "id": "food-brown-sugar-bingfen",
       "category": "Food & Culture",
       "file": "/images/food/culture/dessert-culture-1600.webp",
       "variants": [
@@ -6054,18 +6050,18 @@
       "width": 1600,
       "height": 1000,
       "bytes": 482321,
-      "title": "Brown Sugar Bing Fen.jpg",
-      "alt": "A bowl of bingfen jelly with brown sugar syrup and toppings",
+      "title": "Brown Sugar Bing Fen",
+      "alt": "A bowl of bingfen jelly topped with brown sugar syrup and sweet toppings.",
       "sourceType": "wikimedia",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Brown_Sugar_Bing_Fen.jpg",
       "creator": "ZhengZhou",
       "copyrightOwner": "ZhengZhou",
       "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "commercialUseVerified": true,
       "modificationAllowed": true,
       "attributionRequired": true,
-      "attributionText": "",
+      "attributionText": "Photo by ZhengZhou, licensed under CC BY-SA 4.0. Photographed in Leshan, Sichuan, not Chongqing. Cropped and resized for responsive web delivery.",
       "acquiredAt": "",
       "proofPath": "",
       "reviewStatus": "approved",
@@ -6087,8 +6083,8 @@
         "/food/vegetarian-chongqing/",
         "/image-credits/"
       ],
-      "contentAccuracy": "unverified",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "contentAccuracy": "outside-chongqing",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery; the Commons source record is preserved. The source photograph was taken in Leshan, Sichuan. It is used only as a regional dessert illustration and must not be described as a Chongqing location photograph."
     },
     {
       "id": "images-food-culture-douhua-culture",
@@ -6121,13 +6117,14 @@
       "reviewStatus": "approved",
       "usedOn": [
         "/food/",
+        "/food/mild-food-in-chongqing/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
-      "id": "images-food-culture-hotpot-family",
+      "id": "food-hotpot-shared-dining",
       "category": "Food & Culture",
       "file": "/images/food/culture/hotpot-family-1600.webp",
       "variants": [
@@ -6140,18 +6137,18 @@
       "width": 1600,
       "height": 1000,
       "bytes": 361851,
-      "title": "ChongqingHotpot.jpg",
-      "alt": "A shared table set for a Chongqing hotpot meal",
+      "title": "ChongqingHotpot",
+      "alt": "A shared Chongqing hotpot meal.",
       "sourceType": "wikimedia",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:ChongqingHotpot.jpg",
       "creator": "CarinaX",
       "copyrightOwner": "CarinaX",
       "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "commercialUseVerified": true,
       "modificationAllowed": true,
       "attributionRequired": true,
-      "attributionText": "",
+      "attributionText": "Photo by CarinaX, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
       "acquiredAt": "",
       "proofPath": "",
       "reviewStatus": "approved",
@@ -6174,7 +6171,7 @@
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery; the Commons source record is preserved. The Commons title identifies the shared meal as Chongqing hotpot."
     },
     {
       "id": "images-food-culture-mala-culture",
@@ -6243,24 +6240,9 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
-        "/food/15-foods-to-try-chongqing/",
-        "/food/best-xiaomian/",
-        "/food/breakfast-night-markets/",
-        "/food/chongqing-desserts/",
-        "/food/chongqing-hotpot-culture/",
-        "/food/chongqing-hotpot-ordering/",
-        "/food/chongqing-street-food/",
-        "/food/chongqing-xiaomian-culture/",
-        "/food/food-allergies-chongqing/",
-        "/food/hotpot-spice-levels/",
-        "/food/mala-flavors/",
-        "/food/mild-food-in-chongqing/",
-        "/food/street-food-map/",
-        "/food/vegetarian-chongqing/",
         "/image-credits/"
       ],
-      "contentAccuracy": "unverified",
+      "contentAccuracy": "outside-chongqing",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
@@ -6293,11 +6275,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
-        "/food/chongqing-desserts/",
-        "/food/chongqing-hotpot-culture/",
-        "/food/chongqing-street-food/",
-        "/food/chongqing-xiaomian-culture/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -6369,14 +6346,13 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
-      "id": "images-food-dish-ciba",
+      "id": "food-ciba",
       "category": "Food & Culture",
       "file": "/images/food/dish/ciba-1600.webp",
       "variants": [
@@ -6389,18 +6365,18 @@
       "width": 1600,
       "height": 1000,
       "bytes": 201842,
-      "title": "Ciba cake.jpg",
-      "alt": "Golden pieces of ciba glutinous rice cake",
+      "title": "Ciba cake",
+      "alt": "Ciba, a traditional glutinous rice cake snack.",
       "sourceType": "wikimedia",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ciba_cake.jpg",
       "creator": "Yve00",
       "copyrightOwner": "Yve00",
       "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "commercialUseVerified": true,
       "modificationAllowed": true,
       "attributionRequired": true,
-      "attributionText": "",
+      "attributionText": "Photo by Yve00, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
       "acquiredAt": "",
       "proofPath": "",
       "reviewStatus": "approved",
@@ -6409,7 +6385,7 @@
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery; source resolution is limited, so this asset is used only at small card sizes. No verified Chongqing location is recorded for the source photograph. It is used only as a small traditional-snack illustration."
     },
     {
       "id": "images-food-dish-fried-ciba",
@@ -6476,7 +6452,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -6547,7 +6522,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -6583,7 +6557,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -6655,10 +6628,9 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
-      "contentAccuracy": "unverified",
+      "contentAccuracy": "outside-chongqing",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
@@ -6691,7 +6663,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -6871,7 +6842,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -6907,7 +6877,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
@@ -7013,6 +6982,7 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
+        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -7055,7 +7025,7 @@
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
-      "id": "images-food-hero-xiaomian-eggs",
+      "id": "food-xiaomian-fried-egg",
       "category": "Food & Culture",
       "file": "/images/food/hero/xiaomian-eggs-1600.webp",
       "variants": [
@@ -7068,26 +7038,31 @@
       "width": 1600,
       "height": 1000,
       "bytes": 614947,
-      "title": "Chongqing Xiaomian with fried eggs.jpg",
-      "alt": "A bowl of Chongqing xiaomian noodles topped with fried eggs",
+      "title": "Chongqing Xiaomian with fried eggs",
+      "alt": "A bowl of Chongqing xiaomian served with a fried egg.",
       "sourceType": "wikimedia",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_Xiaomian_with_fried_eggs.jpg",
       "creator": "王桁霽",
       "copyrightOwner": "王桁霽",
       "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "commercialUseVerified": true,
       "modificationAllowed": true,
       "attributionRequired": true,
-      "attributionText": "",
+      "attributionText": "Photo by 王桁霽, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
       "acquiredAt": "",
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
+        "/food/",
+        "/food/chongqing-desserts/",
+        "/food/chongqing-hotpot-culture/",
+        "/food/chongqing-street-food/",
+        "/food/chongqing-xiaomian-culture/",
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery; the Commons source record is preserved. Commons records Chongqing coordinates for the source photograph."
     },
     {
       "id": "images-food-hotpot-chongqing-concentric-hotpot",
@@ -7120,11 +7095,47 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
       "auditNotes": "Recorded in food-image-credits.json; Photo by N509FZ, Concentric hot pot in Chongqing, licensed under CC BY-SA 4.0. Cropped for responsive display.."
+    },
+    {
+      "id": "food-traditional-hotpot",
+      "category": "Food & Culture",
+      "file": "/images/food/hotpot/chongqing-traditional-hotpot.jpg",
+      "variants": [
+        "/images/food/hotpot/chongqing-traditional-hotpot-1600.webp",
+        "/images/food/hotpot/chongqing-traditional-hotpot-480.webp",
+        "/images/food/hotpot/chongqing-traditional-hotpot-960.jpg",
+        "/images/food/hotpot/chongqing-traditional-hotpot-960.webp",
+        "/images/food/hotpot/chongqing-traditional-hotpot.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1920,
+      "height": 1440,
+      "bytes": 1374064,
+      "title": "Chongqing Hot Pot",
+      "alt": "A traditional Chongqing-style hotpot.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_Hot_Pot.jpg",
+      "creator": "Zhou Guanhuai",
+      "copyrightOwner": "Zhou Guanhuai",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Zhou Guanhuai, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/food/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery. A full-resolution web source JPEG is preserved. The Commons title identifies the traditional hotpot as a Chongqing subject."
     },
     {
       "id": "images-food-need-family-buns",
@@ -7156,7 +7167,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -7192,8 +7202,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
-        "/food/mild-food-in-chongqing/",
         "/image-credits/"
       ],
       "contentAccuracy": "unverified",
@@ -7229,10 +7237,9 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
-      "contentAccuracy": "unverified",
+      "contentAccuracy": "outside-chongqing",
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
@@ -7272,6 +7279,43 @@
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
+      "id": "food-wanza-noodles",
+      "category": "Food & Culture",
+      "file": "/images/food/noodles/chongqing-wanza-noodles.jpg",
+      "variants": [
+        "/images/food/noodles/chongqing-wanza-noodles-1600.webp",
+        "/images/food/noodles/chongqing-wanza-noodles-480.webp",
+        "/images/food/noodles/chongqing-wanza-noodles-960.jpg",
+        "/images/food/noodles/chongqing-wanza-noodles-960.webp",
+        "/images/food/noodles/chongqing-wanza-noodles.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1200,
+      "bytes": 916598,
+      "title": "Chongqing wanza noodles",
+      "alt": "A bowl of Chongqing wanza noodles topped with peas and minced pork sauce.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:重庆豌杂面.jpg",
+      "creator": "Sandykkzk",
+      "copyrightOwner": "Sandykkzk",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Sandykkzk, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/food/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery. A full-resolution web source JPEG is preserved. The Commons file name identifies the dish as Chongqing wanza noodles."
+    },
+    {
       "id": "images-food-occasion-breakfast-noodles",
       "category": "Food & Culture",
       "file": "/images/food/occasion/breakfast-noodles-1600.webp",
@@ -7301,7 +7345,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/food/",
         "/image-credits/"
       ],
       "contentAccuracy": "outside-chongqing",
@@ -7344,7 +7387,7 @@
       "auditNotes": "Recorded in food-image-credits.json."
     },
     {
-      "id": "images-food-occasion-family-dinner",
+      "id": "food-family-dinner",
       "category": "Food & Culture",
       "file": "/images/food/occasion/family-dinner-1600.webp",
       "variants": [
@@ -7357,18 +7400,18 @@
       "width": 1600,
       "height": 1000,
       "bytes": 392652,
-      "title": "Special foods & cuisines in Chongqing - Family Dinner 2nd.jpg",
-      "alt": "A shared family dinner with several dishes in Chongqing",
+      "title": "Special foods and cuisines in Chongqing - Family Dinner",
+      "alt": "A family-style spread of dishes associated with Chongqing cuisine.",
       "sourceType": "wikimedia",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Special_foods_%26_cuisines_in_Chongqing_-_Family_Dinner_2nd.jpg",
       "creator": "Jason M. C., Han",
       "copyrightOwner": "Jason M. C., Han",
       "licenseName": "CC BY-SA 4.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "commercialUseVerified": true,
       "modificationAllowed": true,
       "attributionRequired": true,
-      "attributionText": "",
+      "attributionText": "Photo by Jason M. C., Han, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
       "acquiredAt": "",
       "proofPath": "",
       "reviewStatus": "approved",
@@ -7377,7 +7420,7 @@
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery; the Commons source record is preserved. The Commons title identifies the family dinner as a Chongqing food scene."
     },
     {
       "id": "images-food-occasion-late-night-market",
@@ -7409,11 +7452,135 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
+        "/image-credits/"
+      ],
+      "contentAccuracy": "outside-chongqing",
+      "auditNotes": "Recorded in food-image-credits.json."
+    },
+    {
+      "id": "food-chen-mahua",
+      "category": "Food & Culture",
+      "file": "/images/food/snacks/ciqikou-chen-mahua.jpg",
+      "variants": [
+        "/images/food/snacks/ciqikou-chen-mahua-1600.webp",
+        "/images/food/snacks/ciqikou-chen-mahua-480.webp",
+        "/images/food/snacks/ciqikou-chen-mahua-960.jpg",
+        "/images/food/snacks/ciqikou-chen-mahua-960.webp",
+        "/images/food/snacks/ciqikou-chen-mahua.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1920,
+      "height": 1281,
+      "bytes": 1342050,
+      "title": "Chen Mahua at Ciqikou",
+      "alt": "A Chen Mahua snack shop in Ciqikou, Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chongqing_snack.jpg",
+      "creator": "Gisling (唐戈)",
+      "copyrightOwner": "Gisling (唐戈)",
+      "licenseName": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Gisling (唐戈), licensed under CC BY-SA 3.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
         "/food/",
         "/image-credits/"
       ],
-      "contentAccuracy": "unverified",
-      "auditNotes": "Recorded in food-image-credits.json."
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery. A full-resolution web source JPEG is preserved. The Commons source records the Chen Mahua snack shop at Ciqikou in Chongqing."
+    },
+    {
+      "id": "food-bayi-food-street",
+      "category": "Food & Culture",
+      "file": "/images/food/street-food/chongqing-bayi-food-street.jpg",
+      "variants": [
+        "/images/food/street-food/chongqing-bayi-food-street-1600.webp",
+        "/images/food/street-food/chongqing-bayi-food-street-480.webp",
+        "/images/food/street-food/chongqing-bayi-food-street-960.jpg",
+        "/images/food/street-food/chongqing-bayi-food-street-960.webp",
+        "/images/food/street-food/chongqing-bayi-food-street.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1920,
+      "height": 2560,
+      "bytes": 1808006,
+      "title": "Bayi Food Street",
+      "alt": "Bayi Food Street, a popular snack street in Chongqing.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:八一好吃街.jpg",
+      "creator": "kmahyyg",
+      "copyrightOwner": "kmahyyg",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by kmahyyg, licensed under CC BY-SA 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/food/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery. A full-resolution web source JPEG is preserved. The Commons file identifies the subject as Bayi Food Street in Chongqing."
+    },
+    {
+      "id": "food-street-food-stand",
+      "category": "Food & Culture",
+      "file": "/images/food/street-food/chongqing-street-food-stand.jpg",
+      "variants": [
+        "/images/food/street-food/chongqing-street-food-stand-1600.webp",
+        "/images/food/street-food/chongqing-street-food-stand-480.webp",
+        "/images/food/street-food/chongqing-street-food-stand-960.jpg",
+        "/images/food/street-food/chongqing-street-food-stand-960.webp",
+        "/images/food/street-food/chongqing-street-food-stand.jpg"
+      ],
+      "format": "jpeg",
+      "width": 1600,
+      "height": 1067,
+      "bytes": 935302,
+      "title": "Street food stand in Chongqing, China (2019)",
+      "alt": "A street food stand on a pavement in Chongqing in the evening.",
+      "sourceType": "wikimedia",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Street_food_stand_in_Chongqing,_China_(2019).jpg",
+      "creator": "Kristoffer Trolle",
+      "copyrightOwner": "Kristoffer Trolle",
+      "licenseName": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseVerified": true,
+      "modificationAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "Photo by Kristoffer Trolle, licensed under CC BY 4.0. Cropped and resized for responsive web delivery.",
+      "acquiredAt": "",
+      "proofPath": "",
+      "reviewStatus": "approved",
+      "usedOn": [
+        "/food/",
+        "/food/15-foods-to-try-chongqing/",
+        "/food/best-xiaomian/",
+        "/food/breakfast-night-markets/",
+        "/food/chongqing-desserts/",
+        "/food/chongqing-hotpot-culture/",
+        "/food/chongqing-hotpot-ordering/",
+        "/food/chongqing-street-food/",
+        "/food/chongqing-xiaomian-culture/",
+        "/food/food-allergies-chongqing/",
+        "/food/hotpot-spice-levels/",
+        "/food/mala-flavors/",
+        "/food/mild-food-in-chongqing/",
+        "/food/street-food-map/",
+        "/food/vegetarian-chongqing/",
+        "/image-credits/"
+      ],
+      "contentAccuracy": "location-named",
+      "auditNotes": "Reviewed in image replacement batch 03; Cropped and resized for responsive web delivery. A full-resolution web source JPEG is preserved. The Commons title and description identify the street food stand as being in Chongqing."
     },
     {
       "id": "images-hero-chongqing",
@@ -7426,7 +7593,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 1013,
-      "bytes": 71799,
+      "bytes": 71694,
       "title": "Hero Chongqing",
       "alt": "",
       "sourceType": "unknown",
@@ -8567,7 +8734,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 630,
-      "bytes": 34139,
+      "bytes": 34124,
       "title": "Og Cover",
       "alt": "",
       "sourceType": "unknown",
@@ -8610,7 +8777,7 @@
       "height": 418,
       "bytes": 216390,
       "title": "Wulong",
-      "alt": "A dramatic limestone arch in the Wulong landscape",
+      "alt": "A limestone natural bridge and forested gorge in Wulong Karst",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8837,7 +9004,7 @@
       "height": 860,
       "bytes": 544452,
       "title": "Nature Day Trips",
-      "alt": "",
+      "alt": "A dramatic limestone gorge in Wulong Karst",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -8871,7 +9038,7 @@
       "height": 750,
       "bytes": 510514,
       "title": "Old Streets",
-      "alt": "Visitors walking through the stepped lanes of an old Chongqing neighborhood",
+      "alt": "A stone lane and traditional shops in old Chongqing",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -9044,7 +9211,7 @@
       "height": 399,
       "bytes": 154054,
       "title": "Brief Hero",
-      "alt": "",
+      "alt": "Aerial view of the Yangtze and Jialing rivers meeting around central Chongqing",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "Not documented",
@@ -9957,7 +10124,7 @@
       "height": 757,
       "bytes": 725940,
       "title": "Practical page Chongqing skyline hero",
-      "alt": "",
+      "alt": "Aerial view of Chongqing",
       "sourceType": "unknown",
       "sourceUrl": "",
       "creator": "User-provided asset",
