@@ -1,4 +1,4 @@
-import { readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -88,8 +88,20 @@ export const createMediaUrlIntegration = ({
           throw new Error(`Astro output directory is invalid: ${outputDirectory}`);
         }
 
+        const copiedImagesDirectory = path.join(outputDirectory, 'images');
+        try {
+          const copiedImages = await stat(copiedImagesDirectory);
+          if (!copiedImages.isDirectory()) {
+            throw new Error('Expected the copied /images output to be a directory.');
+          }
+          await rm(copiedImagesDirectory, { recursive: true, force: true });
+        } catch (error) {
+          if (error.code !== 'ENOENT') throw error;
+        }
+
         logger.info(
-          `R2 media URLs applied to ${rewrittenUrls} reference(s) across ${rewrittenFiles} output file(s).`,
+          `R2 media URLs applied to ${rewrittenUrls} reference(s) across ${rewrittenFiles} `
+          + 'output file(s); removed copied /images assets from the deployment output.',
         );
       },
     },
