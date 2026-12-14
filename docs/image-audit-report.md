@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-12T14:26:21.539Z
+Generated: 2026-12-14T07:45:30.389Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 

@@ -18,6 +18,15 @@ const imageBatch06Path = path.join(root, 'src', 'data', 'image-batch-06.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
+const siteOrigin = new URL(process.env.PUBLIC_SITE_URL || 'https://chongqingfieldguide.com').origin;
+const mediaBaseUrl =
+  process.env.PUBLIC_MEDIA_BASE_URL === undefined
+    ? 'https://assets.chongqingfieldguide.com'
+    : process.env.PUBLIC_MEDIA_BASE_URL.trim();
+const mediaOrigin = mediaBaseUrl ? new URL(mediaBaseUrl).origin : '';
+const isManagedImageUrl = (parsed) =>
+  parsed.pathname.startsWith('/images/')
+  && (parsed.origin === siteOrigin || (mediaOrigin && parsed.origin === mediaOrigin));
 
 const toWebPath = (file) => `/${path.relative(publicRoot, file).split(path.sep).join('/')}`;
 
@@ -164,8 +173,8 @@ for (const file of htmlFiles) {
 
   for (const match of html.matchAll(imagePattern)) {
     const raw = match[0];
-    const parsed = new URL(raw, 'https://chongqingfieldguide.com');
-    if (!parsed.pathname.startsWith('/images/')) {
+    const parsed = new URL(raw, siteOrigin);
+    if (!isManagedImageUrl(parsed)) {
       externalReferences.set(parsed.href, new Set([...(externalReferences.get(parsed.href) ?? []), route]));
       continue;
     }
@@ -180,9 +189,13 @@ for (const file of htmlFiles) {
     const src = tag.match(/\bsrc=["']([^"']+)["']/i)?.[1];
     const alt = tag.match(/\balt=["']([^"']*)["']/i)?.[1];
     if (!src || !alt) continue;
-    const parsed = new URL(src.replace(/&amp;/g, '&'), 'https://chongqingfieldguide.com');
-    if (parsed.pathname.startsWith('/images/')) altByGroup.set(groupKey(parsed.pathname), alt);
-    if (/^https?:/i.test(src) && imageExtensions.has(path.extname(parsed.pathname).toLowerCase())) {
+    const parsed = new URL(src.replace(/&amp;/g, '&'), siteOrigin);
+    if (isManagedImageUrl(parsed)) altByGroup.set(groupKey(parsed.pathname), alt);
+    if (
+      /^https?:/i.test(src)
+      && !isManagedImageUrl(parsed)
+      && imageExtensions.has(path.extname(parsed.pathname).toLowerCase())
+    ) {
       if (!externalReferences.has(parsed.href)) externalReferences.set(parsed.href, new Set());
       externalReferences.get(parsed.href).add(route);
     }
@@ -195,6 +208,7 @@ for (const file of htmlFiles) {
       if (!/^https?:/i.test(candidate)) continue;
       const parsed = new URL(candidate);
       if (!imageExtensions.has(path.extname(parsed.pathname).toLowerCase())) continue;
+      if (isManagedImageUrl(parsed)) continue;
       if (!externalReferences.has(parsed.href)) externalReferences.set(parsed.href, new Set());
       externalReferences.get(parsed.href).add(route);
     }
@@ -207,7 +221,7 @@ for (const file of htmlFiles) {
     if (!content || !/^https?:/i.test(content)) continue;
     const parsed = new URL(content);
     if (!imageExtensions.has(path.extname(parsed.pathname).toLowerCase())) continue;
-    if (parsed.hostname === 'chongqingfieldguide.com') continue;
+    if (isManagedImageUrl(parsed)) continue;
     if (!externalReferences.has(parsed.href)) externalReferences.set(parsed.href, new Set());
     externalReferences.get(parsed.href).add(route);
   }
@@ -216,8 +230,8 @@ for (const file of htmlFiles) {
 for (const file of distFiles.filter((entry) => entry.endsWith('.css'))) {
   const css = await readFile(file, 'utf8');
   for (const match of css.matchAll(imagePattern)) {
-    const parsed = new URL(match[0], 'https://chongqingfieldguide.com');
-    if (!parsed.pathname.startsWith('/images/')) continue;
+    const parsed = new URL(match[0], siteOrigin);
+    if (!isManagedImageUrl(parsed)) continue;
     const key = groupKey(parsed.pathname);
     if (!usedOnByGroup.has(key)) usedOnByGroup.set(key, new Set());
     usedOnByGroup.get(key).add(`CSS:${path.basename(file)}`);

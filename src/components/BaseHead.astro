@@ -37,6 +37,10 @@ const canonical = new URL(Astro.url.pathname, site.url);
 const socialImage = new URL(image.replace(/\.svg$/, '.jpg'), site.url);
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const mediaBaseUrl =
+  import.meta.env.PUBLIC_MEDIA_BASE_URL === undefined
+    ? 'https://assets.chongqingfieldguide.com'
+    : import.meta.env.PUBLIC_MEDIA_BASE_URL;
 ---
 
 <meta charset="UTF-8" />
@@ -47,6 +51,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+{import.meta.env.PROD && mediaBaseUrl && <link rel="preconnect" href={mediaBaseUrl} />}
 {preconnectMap && <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { createMediaUrlIntegration } from './scripts/rewrite-media-urls.mjs';
 
 const contentValidation = {
   name: 'content-validation',
@@ -12,11 +13,19 @@ const contentValidation = {
 };
 
 const site = process.env.PUBLIC_SITE_URL || 'https://chongqingfieldguide.com';
+const mediaBase =
+  process.env.PUBLIC_MEDIA_BASE_URL === undefined
+    ? 'https://assets.chongqingfieldguide.com'
+    : process.env.PUBLIC_MEDIA_BASE_URL;
 
 export default defineConfig({
   site,
   output: 'static',
-  integrations: [contentValidation, sitemap()],
+  integrations: [
+    contentValidation,
+    sitemap(),
+    createMediaUrlIntegration({ mediaBaseUrl: mediaBase, siteUrl: site }),
+  ],
   markdown: {
     shikiConfig: {
       themes: {
