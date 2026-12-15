@@ -1,0 +1,25 @@
+---
+import { homepageThemes } from '../../content/homepage/themes';
+import ThemeSection from './ThemeSection.astro';
+---
+
+<section id="themes" class="featured-themes" aria-labelledby="themes-title">
+  <div class="wrap">
+    <header class="home-section-head home-section-head--dark">
+      <div>
+        <span class="home-kicker">01 / Three faces of Chongqing</span>
+        <h2 id="themes-title">One city.<br />Three ways to feel it.</h2>
+      </div>
+      <p>
+        The skyline can look futuristic. The river can turn the whole city gold. Even the
+        transport becomes part of the experience.
+      </p>
+    </header>
+
+    <div class="theme-sections">
+      {homepageThemes.map((theme, index) => (
+        <ThemeSection theme={theme} reverse={index % 2 === 1} />
+      ))}
+    </div>
+  </div>
+</section>

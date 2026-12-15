@@ -1,0 +1,71 @@
+---
+import { homepageExperiences } from '../../content/homepage/experiences';
+
+const feature = homepageExperiences.find((experience) => experience.featured) ?? homepageExperiences[0];
+const secondary = homepageExperiences.filter((experience) => experience.id !== feature.id);
+---
+
+<section class="home-experiences" aria-labelledby="experiences-title">
+  <div class="wrap">
+    <header class="home-section-head">
+      <div>
+        <span class="home-kicker">02 / Experience Chongqing</span>
+        <h2 id="experiences-title">Build the day around<br />how the city feels.</h2>
+      </div>
+      <div class="home-section-head__aside">
+        <p>Pair one big city view with one river crossing, one old neighborhood and one meal worth planning around.</p>
+        <a class="home-text-link" href="/attractions/">Browse all experiences <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <div class="experience-editorial">
+      <a class="experience-feature" href={feature.href}>
+        <img
+          src={feature.image.src}
+          srcset={feature.image.srcSet}
+          sizes="(max-width: 920px) 100vw, 64vw"
+          alt={feature.image.alt}
+          width={feature.image.width}
+          height={feature.image.height}
+          style={`object-position:${feature.image.position ?? 'center'}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="experience-feature__shade" aria-hidden="true"></span>
+        <span class="experience-feature__body">
+          <span class="experience-feature__label">{feature.label}</span>
+          <strong>{feature.title}</strong>
+          <span class="experience-feature__note">{feature.description}</span>
+          <span class="experience-feature__cta">Plan the evening <span aria-hidden="true">→</span></span>
+        </span>
+        {feature.image.credit && (
+          <span class="experience-feature__credit">{feature.image.credit.label}</span>
+        )}
+      </a>
+
+      <div class="experience-list">
+        {secondary.map((experience) => (
+          <a class="experience-row" href={experience.href}>
+            <img
+              src={experience.image.src}
+              srcset={experience.image.srcSet}
+              sizes="(max-width: 560px) 112px, 160px"
+              alt={experience.image.alt}
+              width={experience.image.width}
+              height={experience.image.height}
+              style={`object-position:${experience.image.position ?? 'center'}`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="experience-row__body">
+              <span class="experience-row__label">{experience.label}</span>
+              <strong>{experience.title}</strong>
+              <span class="experience-row__note">{experience.description}</span>
+            </span>
+            <span class="experience-row__arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

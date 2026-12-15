@@ -1,0 +1,31 @@
+---
+import { homepageEssentials } from '../../content/homepage/essentials';
+---
+
+<section class="home-essentials-strip" aria-labelledby="essentials-title">
+  <div class="wrap">
+    <header class="essentials-strip__head">
+      <div>
+        <span class="home-kicker">05 / Travel essentials</span>
+        <h2 id="essentials-title">The practical details,<br />without the clutter.</h2>
+      </div>
+      <a class="home-text-link" href="/practical/">All practical guides <span aria-hidden="true">→</span></a>
+    </header>
+
+    <nav class="essentials-strip__links" aria-label="Travel essentials">
+      {homepageEssentials.map((item, index) => (
+        <a href={item.href}>
+          <span class="essentials-strip__index">0{index + 1}</span>
+          <span class="essentials-strip__label">{item.label}</span>
+          <strong>{item.title}</strong>
+          <span class="essentials-strip__arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </nav>
+
+    <p class="home-verification-note">
+      Volatile details such as prices, opening hours and transport rules carry a verification
+      date and source. <a href="/about/#verification">How we check the guide</a>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,168 @@
+---
+import type { HomepageHero } from '../../content/homepage/hero';
+
+interface Props {
+  hero: HomepageHero;
+}
+
+const { hero } = Astro.props;
+const hasVideo = Boolean(hero.video?.mp4 || hero.video?.webm);
+---
+
+<section class="cinematic-hero" aria-labelledby="home-hero-title">
+  <div
+    class="cinematic-hero__media"
+    data-hero-video
+    data-mp4={hero.video?.mp4}
+    data-webm={hero.video?.webm}
+    data-poster={hero.image.src}
+  >
+    <img
+      src={hero.image.src}
+      srcset={hero.image.srcSet}
+      sizes="100vw"
+      alt={hero.image.alt}
+      width={hero.image.width}
+      height={hero.image.height}
+      style={`object-position:${hero.image.position ?? 'center'}`}
+      fetchpriority="high"
+      decoding="async"
+    />
+    {hasVideo && <span class="sr-only" data-hero-video-status aria-live="polite"></span>}
+  </div>
+
+  <div class="cinematic-hero__shade" aria-hidden="true"></div>
+
+  <div class="cinematic-hero__rail" aria-hidden="true">
+    <span>{hero.coordinates}</span>
+    <span class="cinematic-hero__rail-line"></span>
+    <span>Mountain city / China</span>
+  </div>
+
+  <div class="wrap cinematic-hero__content">
+    <span class="cinematic-hero__eyebrow">{hero.eyebrow}</span>
+    <h1 id="home-hero-title">
+      <span class="cinematic-hero__city">{hero.city}</span>
+      <span class="cinematic-hero__statement">
+        {hero.headline} <em>{hero.emphasis}</em>
+      </span>
+    </h1>
+    <p class="cinematic-hero__lede">{hero.description}</p>
+
+    <nav class="cinematic-hero__actions" aria-label="Explore Chongqing">
+      <a class="cinematic-hero__primary" href={hero.primaryCta.href}>
+        {hero.primaryCta.label}
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a class="cinematic-hero__secondary" href={hero.secondaryCta.href}>
+        {hero.secondaryCta.label}
+        <span aria-hidden="true">↓</span>
+      </a>
+    </nav>
+  </div>
+
+  <a class="cinematic-hero__scroll" href="#themes" aria-label="Scroll to the three faces of Chongqing">
+    <span>Scroll to explore</span>
+    <span class="cinematic-hero__scroll-line" aria-hidden="true"></span>
+  </a>
+
+  {hero.image.credit && (
+    <a
+      class="cinematic-hero__credit"
+      href={hero.image.credit.href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {hero.image.credit.label}
+    </a>
+  )}
+</section>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-hero-video]');
+    if (!root) return;
+
+    const mp4 = root.dataset.mp4 || '';
+    const webm = root.dataset.webm || '';
+    if (!mp4 && !webm) return;
+
+    const status = root.querySelector('[data-hero-video-status]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideViewport = window.matchMedia('(min-width: 761px)');
+    let video = null;
+    let queued = false;
+
+    const removeVideo = () => {
+      if (!video) return;
+      video.pause();
+      video.remove();
+      video = null;
+      root.classList.remove('has-video');
+      if (status) status.textContent = '';
+    };
+
+    const addVideo = () => {
+      queued = false;
+      if (video || reducedMotion.matches || !wideViewport.matches) return;
+
+      video = document.createElement('video');
+      video.muted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = 'metadata';
+      video.setAttribute('aria-hidden', 'true');
+      video.setAttribute('tabindex', '-1');
+      video.poster = root.dataset.poster || '';
+
+      if (webm) {
+        const source = document.createElement('source');
+        source.src = webm;
+        source.type = 'video/webm';
+        video.append(source);
+      }
+      if (mp4) {
+        const source = document.createElement('source');
+        source.src = mp4;
+        source.type = 'video/mp4';
+        video.append(source);
+      }
+
+      video.addEventListener('canplay', () => root.classList.add('has-video'), { once: true });
+      video.addEventListener('error', () => {
+        if (status) status.textContent = 'The hero film could not load. Showing a still image.';
+        removeVideo();
+      });
+      root.append(video);
+      video.load();
+      video.play().catch(() => {
+        if (status) status.textContent = 'Autoplay was unavailable. Showing a still image.';
+        removeVideo();
+      });
+    };
+
+    const schedule = () => {
+      if (reducedMotion.matches || !wideViewport.matches) {
+        removeVideo();
+        return;
+      }
+      if (video || queued) return;
+      queued = true;
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(addVideo, { timeout: 1800 });
+      } else {
+        window.setTimeout(addVideo, 500);
+      }
+    };
+
+    reducedMotion.addEventListener('change', schedule);
+    wideViewport.addEventListener('change', schedule);
+
+    if (document.readyState === 'complete') {
+      schedule();
+    } else {
+      window.addEventListener('load', schedule, { once: true });
+    }
+  })();
+</script>

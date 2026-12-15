@@ -1,0 +1,30 @@
+---
+import { homepagePlanningLinks } from '../../content/homepage/travel-planning';
+---
+
+<section id="first-trip" class="home-planning" aria-labelledby="planning-title">
+  <div class="wrap">
+    <header class="home-section-head home-section-head--compact">
+      <div>
+        <span class="home-kicker">03 / Plan your first trip</span>
+        <h2 id="planning-title">Answer four questions.<br />Then book the trip.</h2>
+      </div>
+      <div class="home-section-head__aside">
+        <p>Start with timing, base, transport and food. Each guide ends with the next practical step.</p>
+        <a class="home-text-link" href="/first-visit/">Use the full first-visit guide <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <div class="planning-links">
+      {homepagePlanningLinks.map((item) => (
+        <a class="planning-link" href={item.href}>
+          <span class="planning-link__index">{item.index}</span>
+          <span class="planning-link__label">{item.label}</span>
+          <strong>{item.title}</strong>
+          <span class="planning-link__description">{item.description}</span>
+          <span class="planning-link__arrow" aria-hidden="true">↗</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
