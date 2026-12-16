@@ -45,6 +45,19 @@ const shareAlikeLabel = (asset: typeof imageAssets[number]) => {
   return 'Not required';
 };
 
+const formatBytes = (bytes: number | null | undefined) => {
+  if (typeof bytes !== 'number') return '';
+  const human = bytes >= 1048576
+    ? `${(bytes / 1048576).toFixed(2)} MiB`
+    : `${(bytes / 1024).toFixed(1)} KiB`;
+  return `${human} (${bytes.toLocaleString('en-US')} bytes)`;
+};
+
+const originalFileLabel = (asset: typeof imageAssets[number]) => [
+  asset.originalFilename,
+  asset.sourceWidth && asset.sourceHeight ? `${asset.sourceWidth} x ${asset.sourceHeight}` : '',
+].filter(Boolean).join(' / ');
+
 const title = 'Image Credits & Licensing';
 const description =
   'A full-site inventory of image sources, creators, licensing status, production usage and outstanding rights-review risks.';
@@ -108,7 +121,14 @@ const description =
                   </div>
                   {asset.alt && <p>{asset.alt}</p>}
                   <dl>
-                    <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
+                    <div>
+                      <dt>Creator</dt>
+                      <dd>
+                        {asset.creatorUrl ? (
+                          <a href={asset.creatorUrl} rel="noopener noreferrer" target="_blank">{asset.creator}</a>
+                        ) : asset.creator || 'Not documented'}
+                      </dd>
+                    </div>
                     <div>
                       <dt>License</dt>
                       <dd>
@@ -125,6 +145,18 @@ const description =
                         ) : 'Not documented'}
                       </dd>
                     </div>
+                    {originalFileLabel(asset) && (
+                      <div><dt>Original</dt><dd>{originalFileLabel(asset)}</dd></div>
+                    )}
+                    {typeof asset.sourceFileSizeBytes === 'number' && (
+                      <div><dt>Original size</dt><dd>{formatBytes(asset.sourceFileSizeBytes)}</dd></div>
+                    )}
+                    {asset.captureDate && (
+                      <div><dt>Captured</dt><dd>{asset.captureDate}</dd></div>
+                    )}
+                    {asset.acquiredAt && (
+                      <div><dt>Acquired</dt><dd>{asset.acquiredAt}</dd></div>
+                    )}
                     <div><dt>Commercial</dt><dd>{asset.commercialUseVerified ? 'Verified for the recorded license' : 'Not verified'}</dd></div>
                     <div><dt>Modification</dt><dd>{asset.modificationAllowed ? 'Allowed under recorded license' : 'Not verified'}</dd></div>
                     <div><dt>ShareAlike</dt><dd>{shareAlikeLabel(asset)}</dd></div>

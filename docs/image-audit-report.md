@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-16T01:50:43.949Z
+Generated: 2026-12-16T03:55:59.661Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 
@@ -8,13 +8,13 @@ This is an evidence-based inventory and risk classification. It does not assert 
 
 | Metric | Count |
 | --- | ---: |
-| Local image files | 1034 |
-| Logical image assets | 312 |
-| Assets referenced on built pages | 192 |
+| Local image files | 1043 |
+| Logical image assets | 315 |
+| Assets referenced on built pages | 194 |
 | Assets with an external source type | 36 |
 | Remote image references | 0 |
-| Assets used on multiple pages | 81 |
-| Approved | 132 |
+| Assets used on multiple pages | 80 |
+| Approved | 135 |
 | Pending | 81 |
 | Unknown | 97 |
 | Rejected | 2 |

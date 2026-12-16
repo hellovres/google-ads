@@ -485,7 +485,7 @@
 
 .film-frame__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: #0a1114;
 }
@@ -1550,10 +1550,6 @@
 
   .cinematic-hero__scroll {
     display: none;
-  }
-
-  .film-frame__media {
-    aspect-ratio: 4 / 3;
   }
 
   .film-frame__play {

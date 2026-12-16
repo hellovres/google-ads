@@ -24,16 +24,16 @@ export const homepageThemes: HomepageTheme[] = [
     description:
       'Towers rise from ridges, roads stack through buildings and whole districts reveal themselves on different levels. Chongqing feels less like a grid than a city built in three dimensions.',
     image: {
-      src: '/images/attractions/raffles-city-chongqing-suicasmo-1600.webp',
+      src: '/images/home/themes/cyberpunk-city-960.webp',
       srcSet:
-        '/images/attractions/raffles-city-chongqing-suicasmo-480.webp 480w, /images/attractions/raffles-city-chongqing-suicasmo-960.webp 960w, /images/attractions/raffles-city-chongqing-suicasmo-1600.webp 1600w',
-      alt: 'Raffles City Chongqing towers illuminated above the river at night.',
-      width: 5184,
-      height: 3456,
-      position: 'center 50%',
+        '/images/home/themes/cyberpunk-city-480.webp 480w, /images/home/themes/cyberpunk-city-960.webp 960w, /images/home/themes/cyberpunk-city-1440.webp 1440w',
+      alt: 'A yellow taxi crosses one of the stacked elevated ramps at the multi-level Huangjuewan Interchange in Chongqing by day.',
+      width: 1440,
+      height: 810,
+      position: 'center',
       credit: {
-        label: 'Photo by Suicasmo, CC0 1.0',
-        href: 'https://commons.wikimedia.org/wiki/File:Raffles_City_Chongqing_20260507-1.jpg',
+        label: 'Photo by Maple Doctor, CC BY-SA 4.0',
+        href: 'https://commons.wikimedia.org/wiki/File:Huangjuewan_Interchange.png',
       },
     },
     video: homepageVideo(
@@ -54,16 +54,16 @@ export const homepageThemes: HomepageTheme[] = [
     description:
       'After dark, bridges, riverfronts and stacked facades turn the two rivers into one continuous reflection. The skyline is not a single viewpoint here; it changes with every crossing.',
     image: {
-      src: '/images/places/qiansimen-bridge-bill-thompson-1600.webp',
+      src: '/images/home/themes/city-of-lights-960.webp',
       srcSet:
-        '/images/places/qiansimen-bridge-bill-thompson-480.webp 480w, /images/places/qiansimen-bridge-bill-thompson-960.webp 960w, /images/places/qiansimen-bridge-bill-thompson-1600.webp 1600w',
-      alt: 'Qiansimen Bridge and central Chongqing illuminated above the river at night.',
-      width: 3264,
-      height: 2448,
-      position: 'center 58%',
+        '/images/home/themes/city-of-lights-480.webp 480w, /images/home/themes/city-of-lights-960.webp 960w, /images/home/themes/city-of-lights-1440.webp 1440w',
+      alt: "Hongyadong's illuminated multi-level stilt buildings glowing gold at night in Chongqing.",
+      width: 1440,
+      height: 810,
+      position: 'center',
       credit: {
-        label: 'Photo by Bill Thompson, CC BY-SA 2.0',
-        href: 'https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge_(18084953558).jpg',
+        label: 'Photo by Lianguanlun, CC BY 4.0',
+        href: 'https://commons.wikimedia.org/wiki/File:Hongyadong_night_lights_Chongqing.jpg',
       },
     },
     video: homepageVideo(
@@ -84,16 +84,16 @@ export const homepageThemes: HomepageTheme[] = [
     description:
       'A monorail disappears into an apartment tower. A cable car crosses the Yangtze. Roads loop above rooftops. In Chongqing, the route is part of the sight.',
     image: {
-      src: '/images/places/liziba-monorail-chen-hualin-1600.webp',
+      src: '/images/home/themes/city-in-motion-960.webp',
       srcSet:
-        '/images/places/liziba-monorail-chen-hualin-480.webp 480w, /images/places/liziba-monorail-chen-hualin-960.webp 960w, /images/places/liziba-monorail-chen-hualin-1600.webp 1600w',
-      alt: 'A Chongqing monorail passing through a residential building at Liziba.',
-      width: 3053,
-      height: 2038,
-      position: 'center 48%',
+        '/images/home/themes/city-in-motion-480.webp 480w, /images/home/themes/city-in-motion-960.webp 960w, /images/home/themes/city-in-motion-1440.webp 1440w',
+      alt: 'A Chongqing monorail train passing through the residential building at Liziba Station.',
+      width: 1440,
+      height: 810,
+      position: 'center',
       credit: {
-        label: 'Photo by Chen Hualin, CC BY-SA 4.0',
-        href: 'https://commons.wikimedia.org/wiki/File:A_train_of_Chongqing_Rail_Transit_Line_2_coming_through_a_residential_building_at_Liziba.jpg',
+        label: 'Photo by A Chinese ID, CC BY-SA 4.0',
+        href: 'https://commons.wikimedia.org/wiki/File:Train_going_through_resident_building_in_Liziba_Station,_Aug_14_2016.jpg',
       },
     },
     video: homepageVideo(
