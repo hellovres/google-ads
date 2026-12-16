@@ -1,12 +1,12 @@
 {
   "summary": {
-    "generatedAt": "2026-12-12T12:29:10.660Z",
+    "generatedAt": "2026-12-16T01:50:43.949Z",
     "localImageFiles": 1034,
     "logicalAssets": 312,
     "externalAssets": 36,
     "remoteImageReferences": 0,
-    "referencedAssets": 199,
-    "duplicateUsageAssets": 79,
+    "referencedAssets": 192,
+    "duplicateUsageAssets": 81,
     "statusCounts": {
       "approved": 132,
       "pending": 81,
@@ -31,7 +31,7 @@
       "format": "svg",
       "width": 64,
       "height": 64,
-      "bytes": 293,
+      "bytes": 298,
       "title": "Favicon",
       "alt": "",
       "sourceType": "unknown",
@@ -63,7 +63,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29700,
+      "bytes": 29734,
       "title": "Art Airport",
       "alt": "Illustrated airplane approaching Chongqing airport with a metro line below",
       "sourceType": "unknown",
@@ -101,7 +101,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 50944,
+      "bytes": 50994,
       "title": "Art Attractions",
       "alt": "Illustrated rainy-day route through Chongqing",
       "sourceType": "unknown",
@@ -135,7 +135,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 32736,
+      "bytes": 32772,
       "title": "Art Breakfast",
       "alt": "Illustrated Chongqing breakfast table with noodles, soy milk and fried dough",
       "sourceType": "unknown",
@@ -170,7 +170,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29145,
+      "bytes": 29178,
       "title": "Art Cableway",
       "alt": "",
       "sourceType": "unknown",
@@ -204,7 +204,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29593,
+      "bytes": 29622,
       "title": "Art Ciqikou",
       "alt": "",
       "sourceType": "unknown",
@@ -238,7 +238,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 34432,
+      "bytes": 34472,
       "title": "Art Compare",
       "alt": "Split illustration comparing Chongqing",
       "sourceType": "unknown",
@@ -273,7 +273,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29239,
+      "bytes": 29264,
       "title": "Art Cruise",
       "alt": "Illustrated cruise boat between steep Three Gorges cliffs",
       "sourceType": "unknown",
@@ -307,7 +307,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 20629,
+      "bytes": 20653,
       "title": "Art Dazu",
       "alt": "",
       "sourceType": "unknown",
@@ -341,7 +341,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 26673,
+      "bytes": 26711,
       "title": "Art Esim",
       "alt": "Illustrated phone with eSIM signal and a travel data plan",
       "sourceType": "unknown",
@@ -376,7 +376,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 20669,
+      "bytes": 20693,
       "title": "Art Five Day",
       "alt": "Illustrated five-day route across Chongqing and a day trip",
       "sourceType": "unknown",
@@ -411,7 +411,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 25269,
+      "bytes": 25326,
       "title": "Art Food",
       "alt": "Illustrated table with allergy warning card and Chongqing dishes",
       "sourceType": "unknown",
@@ -449,7 +449,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 24906,
+      "bytes": 24933,
       "title": "Art Fuling",
       "alt": "",
       "sourceType": "unknown",
@@ -483,7 +483,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30147,
+      "bytes": 30203,
       "title": "Art Guides",
       "alt": "Layered illustrated map of a mountain city with stacked streets and metro lines",
       "sourceType": "unknown",
@@ -534,7 +534,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30643,
+      "bytes": 30679,
       "title": "Art Hongyadong",
       "alt": "Illustrated Hongyadong stilt houses glowing above the river at night",
       "sourceType": "unknown",
@@ -569,7 +569,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 31253,
+      "bytes": 31311,
       "title": "Art Itineraries",
       "alt": "Illustrated two-day route across central Chongqing",
       "sourceType": "unknown",
@@ -613,7 +613,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 57745,
+      "bytes": 57774,
       "title": "Art Liziba",
       "alt": "",
       "sourceType": "unknown",
@@ -647,7 +647,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 33616,
+      "bytes": 33642,
       "title": "Art Metro",
       "alt": "Illustrated Chongqing metro map with a monorail crossing the river",
       "sourceType": "unknown",
@@ -715,7 +715,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 29377,
+      "bytes": 29406,
       "title": "Art One Day",
       "alt": "Illustrated one-day loop through central Chongqing",
       "sourceType": "unknown",
@@ -751,7 +751,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 35411,
+      "bytes": 35460,
       "title": "Art Payments",
       "alt": "Illustrated phone with a payment QR code and foreign bank cards",
       "sourceType": "unknown",
@@ -786,7 +786,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 28215,
+      "bytes": 28250,
       "title": "Art Phrases",
       "alt": "Illustrated Mandarin phrase bubbles with pinyin",
       "sourceType": "unknown",
@@ -824,7 +824,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 38745,
+      "bytes": 38817,
       "title": "Art Practical",
       "alt": "Illustrated phone map with stacked streets and metro lines",
       "sourceType": "unknown",
@@ -885,7 +885,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 36693,
+      "bytes": 36747,
       "title": "Art Spice",
       "alt": "Three hotpot bowls with one, two and three chili heat levels",
       "sourceType": "unknown",
@@ -920,7 +920,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 38363,
+      "bytes": 38399,
       "title": "Art Stay",
       "alt": "Illustrated hotel reception desk with passport and key card",
       "sourceType": "unknown",
@@ -965,7 +965,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 32855,
+      "bytes": 32894,
       "title": "Art Streetfood",
       "alt": "Illustrated skewers at a Chongqing night food stall",
       "sourceType": "unknown",
@@ -1000,7 +1000,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 36665,
+      "bytes": 36711,
       "title": "Art Tickets",
       "alt": "Illustrated phone showing a WeChat mini program ticket and QR code",
       "sourceType": "unknown",
@@ -1035,7 +1035,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 39197,
+      "bytes": 39237,
       "title": "Art Visa",
       "alt": "Illustrated passport, boarding pass and travel documents",
       "sourceType": "unknown",
@@ -1079,7 +1079,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 27992,
+      "bytes": 28019,
       "title": "Art Wulong",
       "alt": "",
       "sourceType": "unknown",
@@ -1113,7 +1113,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 840,
-      "bytes": 30395,
+      "bytes": 30423,
       "title": "Art Xiaomian",
       "alt": "Illustrated bowl of Chongqing xiaomian noodles with chopsticks",
       "sourceType": "unknown",
@@ -2740,7 +2740,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/kuixinglou-22-story-drop/",
@@ -3535,7 +3534,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/eling-park-nanbin-road/",
@@ -3822,7 +3820,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -3894,7 +3891,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/itineraries/chongqing-1-day-itinerary/",
@@ -3940,7 +3936,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -4152,6 +4147,7 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Hongyadong_in_Chongqing.jpg",
       "reviewStatus": "approved",
       "usedOn": [
+        "/",
         "/attractions/",
         "/image-credits/"
       ],
@@ -5430,7 +5426,6 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_Three_Gorges_Museum_China.JPG",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -5471,7 +5466,6 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Three_Natural_Bridges.jpg",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -5507,7 +5501,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -5543,7 +5536,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -5579,7 +5571,6 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/itineraries/chongqing-2-day-itinerary/",
@@ -7860,6 +7851,7 @@
       "proofPath": "",
       "reviewStatus": "approved",
       "usedOn": [
+        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
@@ -8798,7 +8790,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 1013,
-      "bytes": 71694,
+      "bytes": 71799,
       "title": "Hero Chongqing",
       "alt": "",
       "sourceType": "unknown",
@@ -8854,7 +8846,6 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Chongqing_-_View_01.jpg",
       "reviewStatus": "approved",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "location-named",
@@ -8964,7 +8955,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9000,7 +8990,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9036,7 +9025,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9108,7 +9096,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/guides/best-time-to-visit-chongqing/",
         "/image-credits/"
       ],
@@ -9145,7 +9132,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9216,7 +9202,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9252,7 +9237,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/guides/",
         "/guides/best-time-to-visit-chongqing/",
         "/image-credits/"
@@ -9325,7 +9309,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -9361,7 +9344,6 @@
       "proofPath": "",
       "reviewStatus": "unknown",
       "usedOn": [
-        "/",
         "/image-credits/"
       ],
       "contentAccuracy": "unreviewed",
@@ -10012,7 +9994,7 @@
       "format": "jpeg",
       "width": 1200,
       "height": 630,
-      "bytes": 34124,
+      "bytes": 34139,
       "title": "Og Cover",
       "alt": "",
       "sourceType": "unknown",
@@ -10233,6 +10215,7 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Dongshuimen_Yangtze_River_Bridge_with_Huguang_Huiguan.jpg",
       "reviewStatus": "approved",
       "usedOn": [
+        "/",
         "/guides/jiefangbei-guide/",
         "/image-credits/"
       ],
@@ -10628,7 +10611,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10669,6 +10651,7 @@
       "proofPath": "https://commons.wikimedia.org/wiki/File:Qiansimen_Bridge_(18084953558).jpg",
       "reviewStatus": "approved",
       "usedOn": [
+        "/",
         "/attractions/eling-park-nanbin-road/",
         "/image-credits/"
       ],
@@ -10705,7 +10688,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10743,7 +10725,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10781,7 +10762,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10819,7 +10799,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10857,7 +10836,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
@@ -10895,7 +10873,6 @@
       "proofPath": "",
       "reviewStatus": "pending",
       "usedOn": [
-        "/",
         "/attractions/",
         "/image-credits/",
         "/places/"
