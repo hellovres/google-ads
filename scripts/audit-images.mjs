@@ -15,6 +15,7 @@ const imageBatch03Path = path.join(root, 'src', 'data', 'image-batch-03.json');
 const imageBatch04Path = path.join(root, 'src', 'data', 'image-batch-04.json');
 const imageBatch05Path = path.join(root, 'src', 'data', 'image-batch-05.json');
 const imageBatch06Path = path.join(root, 'src', 'data', 'image-batch-06.json');
+const imageBatch07Path = path.join(root, 'src', 'data', 'image-batch-07.json');
 const strict = process.argv.includes('--strict');
 const imageExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.svg', '.gif']);
 const imagePattern = /(?:https?:\/\/[^"'\s,<>)]+)?\/images\/[^"'\s,<>)]+\.(?:avif|gif|jpe?g|png|svg|webp)(?:\?[^"'\s,<>)]*)?/gi;
@@ -293,12 +294,26 @@ const applyBatchOverrides = async (batchPath) => {
       sourceType: 'wikimedia',
       sourceUrl: asset.sourceUrl,
       creator: asset.creator,
+      creatorStatus: asset.creatorStatus ?? '',
+      creatorUrl: asset.creatorUrl ?? '',
       copyrightOwner: asset.creator,
+      originalFilename: asset.originalFilename ?? '',
+      evidencePath: asset.evidencePath ?? '',
+      sourceFileSizeBytes: asset.sourceFileSizeBytes ?? null,
+      sourceWidth: asset.sourceWidth ?? null,
+      sourceHeight: asset.sourceHeight ?? null,
+      captureDate: asset.captureDate ?? '',
       licenseName: normalizeLicense(asset.licenseName),
       licenseUrl: asset.licenseUrl,
       ...capabilities,
       attributionRequired: capabilities.recognized && !/^CC0/i.test(asset.licenseName),
       attributionText: asset.attributionText,
+      originalTitle: asset.originalTitle ?? asset.commonsTitle ?? asset.originalFilename ?? '',
+      modificationNote: asset.modificationNote ?? '',
+      verifiedAt: asset.verifiedAt ?? asset.acquiredAt ?? imageBatch.acquiredAt ?? '',
+      usageLabel: asset.usageLabel ?? '',
+      websiteUsage: asset.websiteUsage ?? '',
+      components: asset.components ?? [],
       acquiredAt: asset.acquiredAt ?? imageBatch.acquiredAt ?? '',
       proofPath: asset.sourceUrl,
       reviewStatus: asset.reviewStatus ?? 'approved',
@@ -366,7 +381,15 @@ for (const [relativeFile, directory] of creditDirectories) {
   }
 }
 
-for (const batchPath of [imageBatch01Path, imageBatch02Path, imageBatch03Path, imageBatch04Path, imageBatch05Path, imageBatch06Path]) {
+for (const batchPath of [
+  imageBatch01Path,
+  imageBatch02Path,
+  imageBatch03Path,
+  imageBatch04Path,
+  imageBatch05Path,
+  imageBatch06Path,
+  imageBatch07Path,
+]) {
   await applyBatchOverrides(batchPath);
 }
 
@@ -529,7 +552,14 @@ for (const [key, variants] of variantsByGroup) {
     sourceUrl: override.sourceUrl ?? '',
     creator: override.creator ?? 'Not documented',
     creatorStatus: override.creatorStatus ?? '',
+    creatorUrl: override.creatorUrl ?? '',
     copyrightOwner: override.copyrightOwner ?? '',
+    originalFilename: override.originalFilename ?? '',
+    evidencePath: override.evidencePath ?? '',
+    sourceFileSizeBytes: override.sourceFileSizeBytes ?? null,
+    sourceWidth: override.sourceWidth ?? null,
+    sourceHeight: override.sourceHeight ?? null,
+    captureDate: override.captureDate ?? '',
     licenseName: override.licenseName ?? 'Not documented',
     licenseUrl: override.licenseUrl ?? '',
     commercialUseVerified: override.commercialUseVerified ?? false,
@@ -569,7 +599,14 @@ for (const [url, pages] of externalReferences) {
     sourceUrl: url,
     creator: 'Not documented',
     creatorStatus: '',
+    creatorUrl: '',
     copyrightOwner: '',
+    originalFilename: '',
+    evidencePath: '',
+    sourceFileSizeBytes: null,
+    sourceWidth: null,
+    sourceHeight: null,
+    captureDate: '',
     licenseName: 'Not documented',
     licenseUrl: '',
     commercialUseVerified: false,

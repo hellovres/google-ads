@@ -26,9 +26,10 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   showFooter?: boolean;
   preconnectMap?: boolean;
+  bodyClass?: string;
 }
 
-const { showFooter = true, ...props } = Astro.props;
+const { showFooter = true, bodyClass, ...props } = Astro.props;
 ---
 
 <!doctype html>
@@ -36,7 +37,7 @@ const { showFooter = true, ...props } = Astro.props;
   <head>
     <BaseHead {...props} />
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <Header />
     <main id="main-content">

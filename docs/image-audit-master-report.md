@@ -1,33 +1,33 @@
 # Chongqing Field Guide Image Audit Master Report
 
-Generated: 2026-12-12T14:23:11.116Z
+Generated: 2026-12-16T05:33:46.605Z
 
 ## Final Answers
 
 | Question | Answer |
 | --- | ---: |
-| Physical image files | 1034 |
-| Logical image assets | 312 |
-| Logical assets referenced in the current production build | 200 |
-| Physical files directly referenced by production pages/CSS | 530 |
-| Rights category A: reviewed and compliant | 131 |
+| Physical image files | 1043 |
+| Logical image assets | 315 |
+| Logical assets referenced in the current production build | 195 |
+| Physical files directly referenced by production pages/CSS | 515 |
+| Rights category A: reviewed and compliant | 134 |
 | Rights category B: source known, authorization incomplete | 3 |
 | Rights category C: source unknown | 177 |
 | Rights category D: confirmed content/subject mismatch | 1 |
 | Source image located outside Chongqing | 13 |
-| E: unused logical assets in the current production build | 112 |
+| E: unused logical assets in the current production build | 120 |
 | Exact duplicate content groups | 93 |
 | Redundant physical files | 97 |
 | Redundant duplicate payload | 17.57 MB |
-| Production-used assets still non-approved in registry | 110 |
-| Production-used assets with any rights work remaining | 110 |
-| First six batches: current production evidence for unique candidate assets | 54 |
-| First six batches: current production evidence for planned positions | 56/60 |
+| Production-used assets still non-approved in registry | 103 |
+| Production-used assets with any rights work remaining | 103 |
+| First six batches: current production evidence for unique candidate assets | 52 |
+| First six batches: current production evidence for planned positions | 54/60 |
 | Confirmed content replacements needed among production-used assets | 0 |
-| Production-used source/authorization investigations needed | 110 |
+| Production-used source/authorization investigations needed | 103 |
 | Production-used outside-Chongqing location checks | 1 |
 
-The generated registry's own strict audit reports **108** referenced assets that are not approved. The master audit reports **110** production-used non-approved assets because it also independently found the site favicon in production output.
+The generated registry's own strict audit reports **108** referenced assets that are not approved. The master audit reports **103** production-used non-approved assets because it also independently found the site favicon in production output.
 
 ## Scope And Method
 
@@ -40,7 +40,7 @@ This audit uses four independent evidence sources:
 
 Static source scanning covers Astro, TypeScript, JavaScript, CSS/SCSS, Markdown, JSON, YAML and HTML. References produced dynamically are checked against the built HTML and CSS. `node_modules/`, `dist/` as source input, `.git/` and `.tmp/` are excluded from the project asset count.
 
-The current build status supplied to this report is: **passed**.
+The current build status supplied to this report is: **not supplied**.
 
 ## Important Counting Rule
 
@@ -53,10 +53,10 @@ Physical file usage states:
 
 | State | Physical files |
 | --- | ---: |
-| Directly served by a production page or stylesheet | 530 |
-| Source or unserved variant of a production-used logical asset | 182 |
-| Referenced only by Image Credits | 112 |
-| Unreferenced in the current build | 210 |
+| Directly served by a production page or stylesheet | 515 |
+| Source or unserved variant of a production-used logical asset | 177 |
+| Referenced only by Image Credits | 120 |
+| Unreferenced in the current build | 231 |
 
 ## Rights Classification
 
@@ -70,33 +70,33 @@ Physical file usage states:
 
 | Rights class | All logical assets | Production-used | Unused |
 | --- | ---: | ---: | ---: |
-| A. Reviewed and compliant | 131 | 90 | 41 |
+| A. Reviewed and compliant | 134 | 92 | 42 |
 | B. Source known, authorization incomplete | 3 | 1 | 2 |
-| C. Source unknown | 177 | 109 | 68 |
+| C. Source unknown | 177 | 102 | 75 |
 | D. Confirmed content/subject mismatch | 1 | 0 | 1 |
 
 ## Registry Evidence Coverage
 
 | Evidence field | Logical assets present |
 | --- | ---: |
-| Displayed on `/image-credits/` | 312/312 |
-| Original source recorded | 135/312 |
-| Creator recorded | 148/312 |
-| Recognized license recorded | 145/312 |
-| Proof/source record complete | 135/312 |
-| Commercial use verified | 144/312 |
-| Modification permission verified | 144/312 |
-| Attribution required | 105/312 |
-| Required attribution satisfied | 98/105 |
+| Displayed on `/image-credits/` | 315/315 |
+| Original source recorded | 138/315 |
+| Creator recorded | 151/315 |
+| Recognized license recorded | 148/315 |
+| Proof/source record complete | 138/315 |
+| Commercial use verified | 147/315 |
+| Modification permission verified | 147/315 |
+| Attribution required | 108/315 |
+| Required attribution satisfied | 101/108 |
 
 ## Category Breakdown
 
 | Category | Assets | A | B | C | D | Production-used |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home, Maps & Shared | 81 | 33 | 1 | 46 | 1 | 52 |
-| Attractions & Places | 115 | 16 | 0 | 99 | 0 | 79 |
+| Home, Maps & Shared | 84 | 36 | 1 | 46 | 1 | 47 |
+| Attractions & Places | 115 | 16 | 0 | 99 | 0 | 78 |
 | Culture & Heritage | 10 | 10 | 0 | 0 | 0 | 10 |
-| Food & Culture | 54 | 46 | 2 | 6 | 0 | 29 |
+| Food & Culture | 54 | 46 | 2 | 6 | 0 | 30 |
 | First-time Guides | 10 | 4 | 0 | 6 | 0 | 9 |
 | Practical Travel | 12 | 9 | 0 | 3 | 0 | 9 |
 | Guides & Articles | 30 | 13 | 0 | 17 | 0 | 12 |
@@ -108,24 +108,26 @@ The six planned batches total **60 planned positions**. The repository contains 
 | Batch | Planned positions | Manifest records | Downloaded records present | Reused records | Registered | In Image Credits | Current production records | Build evidence |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | 01 | 10 | 9 | 9 | 0 | 9/9 | 9/9 | 9 | yes |
-| 02 | 10 | 10 | 10 | 0 | 10/10 | 10/10 | 9 | yes |
+| 02 | 10 | 10 | 10 | 0 | 10/10 | 10/10 | 8 | yes |
 | 03 | 10 | 10 | 5 | 5 | 10/10 | 10/10 | 10 | yes |
-| 04 | 10 | 10 | 8 | 2 | 10/10 | 10/10 | 9 | yes |
+| 04 | 10 | 10 | 8 | 2 | 10/10 | 10/10 | 8 | yes |
 | 05 | 10 | 10 | 10 | 0 | 10/10 | 10/10 | 8 | yes |
 | 06 | 10 | 10 | 10 | 0 | 10/10 | 10/10 | 10 | yes |
 
 - Batch reports present: 6/6.
 - Reports recording a passed production build: 6/6.
-- Current production evidence supports **56/60 planned positions**.
-- Those positions use **54 unique candidate assets**, because the shared fog image appears in both Batch 02 and Batch 04 and Batch 01 reuses one skyline image for two positions.
-- Candidate manifest rows currently present in production: 55/59.
-- Candidate records not currently referenced in production: 4.
+- Current production evidence supports **54/60 planned positions**.
+- Those positions use **52 unique candidate assets**, because the shared fog image appears in both Batch 02 and Batch 04 and Batch 01 reuses one skyline image for two positions.
+- Candidate manifest rows currently present in production: 53/59.
+- Candidate records not currently referenced in production: 6.
 
 ### Candidate Exceptions
 
 | Batch | Candidate | Registry status | Registered | Image Credits | Finding |
 | --- | --- | --- | --- | --- | --- |
+| 02 | `attractions-raffles-city-chongqing-suicasmo` | approved | yes | yes | No current production reference |
 | 02 | `attractions-chongqing-zoo-giant-panda-tarnishedpath` | approved | yes | yes | No current production reference |
+| 04 | `home-chaotianmen-panorama` | approved | yes | yes | No current production reference |
 | 04 | `guides-central-park` | approved | yes | yes | No current production reference |
 | 05 | `experience-eling-panorama` | pending | yes | yes | No current production reference |
 | 05 | `experience-happy-valley` | rejected | yes | yes | Explicitly not adopted |
@@ -144,7 +146,7 @@ The six planned batches total **60 planned positions**. The repository contains 
 | 01 | 8 | `attractions-three-gorges-museum-justus` | approved | yes | yes | yes | yes |
 | 01 | 9 | `attractions-wulong-three-natural-bridges-royalcathayan` | approved | yes | yes | yes | yes |
 | 02 | 1 | `attractions-jiefangbei-monument-aiden-young` | approved | yes | yes | yes | yes |
-| 02 | 2 | `attractions-raffles-city-chongqing-suicasmo` | approved | yes | yes | yes | yes |
+| 02 | 2 | `attractions-raffles-city-chongqing-suicasmo` | approved | yes | yes | yes | no |
 | 02 | 3 | `attractions-huguang-guild-hall-zhangzhugang` | approved | yes | yes | yes | yes |
 | 02 | 4 | `attractions-luohan-temple-huangdan2060` | approved | yes | yes | yes | yes |
 | 02 | 5 | `attractions-chongqing-zoo-giant-panda-tarnishedpath` | approved | yes | yes | yes | no |
@@ -168,7 +170,7 @@ The six planned batches total **60 planned positions**. The repository contains 
 | 04 | 3 | `practical-hongyancun-escalator` | approved | yes | yes | yes | yes |
 | 04 | 4 | `guides-downtown-pedestrian-street` | approved | yes | yes | yes | yes |
 | 04 | 5 | `shared-chongqing-fog-yeung-ming` | approved | yes | yes | yes | yes |
-| 04 | 6 | `home-chaotianmen-panorama` | approved | yes | yes | yes | yes |
+| 04 | 6 | `home-chaotianmen-panorama` | approved | yes | yes | yes | no |
 | 04 | 7 | `guides-yangtze-river-cruise` | approved | yes | yes | yes | yes |
 | 04 | 8 | `guides-chaotianmen-city-view` | approved | yes | yes | yes | yes |
 | 04 | 9 | `guides-central-park` | approved | yes | yes | yes | no |
@@ -199,33 +201,33 @@ The count of **60 planned positions** from the planning document is not the same
 - Planned positions: 60.
 - Candidate manifest rows: 59.
 - Unique candidate assets in manifests: 58.
-- Unique candidate assets with current production evidence: 54.
-- Planned-position evidence from current production: 56.
+- Unique candidate assets with current production evidence: 52.
+- Planned-position evidence from current production: 54.
 
 ## Current Production Backlog
 
 | Metric | Assets |
 | --- | ---: |
-| Production-used | 200 |
-| Production-used and approved | 90 |
-| Production-used and non-approved | 110 |
-| Production-used category A | 90 |
+| Production-used | 195 |
+| Production-used and approved | 92 |
+| Production-used and non-approved | 103 |
+| Production-used category A | 92 |
 | Production-used category B | 1 |
-| Production-used category C | 109 |
+| Production-used category C | 102 |
 | Production-used category D | 0 |
-| Source unknown and production-used | 109 |
+| Source unknown and production-used | 102 |
 | Rights incomplete and production-used | 1 |
 | Confirmed content mismatch and production-used | 0 |
 | Outside-Chongqing location risk and production-used | 1 |
-| Unique production page/CSS references | 650 |
+| Unique production page/CSS references | 628 |
 
 For replacement planning:
 
 - **0** production-used assets have a confirmed subject/content mismatch and should be replaced or removed.
 - **1** production-used assets have a recorded non-Chongqing source location and must be checked for misleading copy or relabeled.
-- **109** production-used assets lack sufficient source evidence and require source verification or replacement.
+- **102** production-used assets lack sufficient source evidence and require source verification or replacement.
 - **1** production-used assets have a recorded source but still need authorization/evidence work.
-- The combined production rights backlog is **110** logical assets.
+- The combined production rights backlog is **103** logical assets.
 
 ## Confirmed Content Issues In Production
 
@@ -255,33 +257,33 @@ The next image batch should not be another new-photo selection batch. It should 
 | C | `images-articles-food-laziji` | Food & Culture | 14 | pending | no | verify source or replace |
 | C | `images-articles-food-maoxuewang` | Food & Culture | 14 | pending | no | verify source or replace |
 | C | `images-art-stay` | Home, Maps & Shared | 11 | unknown | no | verify source or replace |
-| C | `images-attractions-heroes-fuling-816` | Attractions & Places | 11 | unknown | no | verify source or replace |
 | C | `images-art-itineraries` | Home, Maps & Shared | 10 | unknown | no | verify source or replace |
 | C | `images-art-visa` | Home, Maps & Shared | 10 | unknown | no | verify source or replace |
 | C | `images-attractions-editorial-museum-exterior` | Attractions & Places | 10 | pending | no | verify source or replace |
 | C | `images-attractions-editorial-overview-city-collage` | Attractions & Places | 10 | pending | no | verify source or replace |
 | C | `images-attractions-editorial-shibati-night` | Attractions & Places | 10 | pending | no | verify source or replace |
+| C | `images-attractions-heroes-fuling-816` | Attractions & Places | 10 | unknown | no | verify source or replace |
 | C | `images-og-cover` | Home, Maps & Shared | 7 | unknown | no | verify source or replace |
 | C | `images-attractions-editorial-ciqikou-street` | Attractions & Places | 5 | pending | no | verify source or replace |
-| C | `images-attractions-editorial-kuixinglou-bridge-square` | Attractions & Places | 5 | pending | no | verify source or replace |
-| C | `images-attractions-editorial-viewpoints-eling` | Attractions & Places | 5 | pending | no | verify source or replace |
 | C | `images-art-airport` | Home, Maps & Shared | 4 | unknown | no | verify source or replace |
 | C | `images-art-food` | Home, Maps & Shared | 4 | unknown | no | verify source or replace |
 | C | `images-art-phrases` | Home, Maps & Shared | 4 | unknown | no | verify source or replace |
+| C | `images-attractions-editorial-kuixinglou-bridge-square` | Attractions & Places | 4 | pending | no | verify source or replace |
+| C | `images-attractions-editorial-viewpoints-eling` | Attractions & Places | 4 | pending | no | verify source or replace |
 | C | `images-first-visit-night-hongyadong` | First-time Guides | 4 | pending | no | verify source or replace |
 | C | `images-attractions-editorial-cableway-hero` | Attractions & Places | 3 | pending | no | verify source or replace |
 | C | `images-attractions-editorial-liziba-hero` | Attractions & Places | 3 | pending | no | verify source or replace |
 | C | `images-attractions-editorial-museum-three-gorges` | Attractions & Places | 3 | pending | no | verify source or replace |
-| C | `images-attractions-heroes-dazu-rock-carvings` | Attractions & Places | 3 | unknown | no | verify source or replace |
-| C | `images-attractions-heroes-jiefangbei` | Attractions & Places | 3 | unknown | no | verify source or replace |
 | C | `images-first-visit-cover-hongyadong` | First-time Guides | 3 | pending | no | verify source or replace |
+| C | `images-art-one-day` | Home, Maps & Shared | 2 | unknown | no | verify source or replace |
+| C | `images-attractions-editorial-ciqikou-tea` | Attractions & Places | 2 | pending | no | verify source or replace |
 
 ## Duplicate And Unused Assets
 
 - Exact duplicate groups: 93.
 - Redundant physical files: 97, representing 17.57 MB.
 - Logical assets sharing identical content with another logical asset: 24.
-- Logical assets not used by any production page or stylesheet: 112.
+- Logical assets not used by any production page or stylesheet: 120.
 - The full unused list is represented by the `unused` and `recommended_action` columns in the master CSV.
 - Unused does not automatically mean safe to delete: it may be a retained original source, a superseded candidate, or a licensing-risk record that must remain for audit.
 

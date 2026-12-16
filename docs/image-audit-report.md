@@ -1,6 +1,6 @@
 # Chongqing Field Guide Image Audit
 
-Generated: 2026-12-14T07:45:30.389Z
+Generated: 2026-12-16T05:32:12.285Z
 
 This is an evidence-based inventory and risk classification. It does not assert infringement where provenance or licensing is incomplete. Responsive derivatives are grouped as one logical asset, while every source file remains listed in the generated registry.
 
@@ -8,13 +8,13 @@ This is an evidence-based inventory and risk classification. It does not assert 
 
 | Metric | Count |
 | --- | ---: |
-| Local image files | 1034 |
-| Logical image assets | 312 |
-| Assets referenced on built pages | 199 |
+| Local image files | 1043 |
+| Logical image assets | 315 |
+| Assets referenced on built pages | 194 |
 | Assets with an external source type | 36 |
 | Remote image references | 0 |
-| Assets used on multiple pages | 79 |
-| Approved | 131 |
+| Assets used on multiple pages | 80 |
+| Approved | 134 |
 | Pending | 82 |
 | Unknown | 97 |
 | Rejected | 2 |
@@ -58,25 +58,22 @@ These assets may be legally usable, but their imagery does not represent a Chong
 | `images-art-practical` | Art Practical | UNKNOWN | Not documented | Not documented | /guides/accessible-chongqing/<br>/guides/best-time-to-visit-chongqing/<br>/guides/chongqing-8d-geography/<br>/guides/chongqing-neighborhoods/<br>/guides/chongqing-solo-travel/<br>/guides/chongqing-travel-budget/<br>/guides/chongqing-vs-chengdu/<br>/guides/chongqing-with-kids/<br>/guides/essential-travel-tips-safety/<br>/guides/first-24-hours-in-chongqing/<br>/guides/first-time-chongqing-guide/<br>/guides/how-many-days-in-chongqing/<br>/guides/is-chongqing-worth-visiting/<br>/guides/jiefangbei-guide/<br>/guides/leaving-chongqing/<br>/guides/rainy-day-things-to-do-chongqing/<br>/guides/where-to-stay-chongqing/<br>/practical/240-hour-visa-free-transit/<br>/practical/alipay-wechat-pay-foreigners/<br>/practical/china-travel-foreigner-hub/<br>/practical/chongqing-airport-to-city/<br>/practical/esim-connectivity/<br>/practical/hotels-foreign-passport/<br>/practical/maps-in-china/<br>/practical/metro-didi-guide/<br>/practical/sichuanese-phrases/<br>/practical/ticket-booking-wechat-mini-programs/ |
 | `images-art-guides` | Art Guides | UNKNOWN | Not documented | Not documented | /guides/accessible-chongqing/<br>/guides/best-time-to-visit-chongqing/<br>/guides/chongqing-8d-geography/<br>/guides/chongqing-neighborhoods/<br>/guides/chongqing-solo-travel/<br>/guides/chongqing-travel-budget/<br>/guides/chongqing-vs-chengdu/<br>/guides/chongqing-with-kids/<br>/guides/essential-travel-tips-safety/<br>/guides/first-24-hours-in-chongqing/<br>/guides/first-time-chongqing-guide/<br>/guides/how-many-days-in-chongqing/<br>/guides/is-chongqing-worth-visiting/<br>/guides/jiefangbei-guide/<br>/guides/leaving-chongqing/<br>/guides/rainy-day-things-to-do-chongqing/<br>/guides/where-to-stay-chongqing/ |
 | `images-art-stay` | Art Stay | UNKNOWN | Not documented | Not documented | /guides/where-to-stay-chongqing/<br>/practical/240-hour-visa-free-transit/<br>/practical/alipay-wechat-pay-foreigners/<br>/practical/china-travel-foreigner-hub/<br>/practical/chongqing-airport-to-city/<br>/practical/esim-connectivity/<br>/practical/hotels-foreign-passport/<br>/practical/maps-in-china/<br>/practical/metro-didi-guide/<br>/practical/sichuanese-phrases/<br>/practical/ticket-booking-wechat-mini-programs/ |
-| `images-attractions-heroes-fuling-816` | Fuling 816 | UNKNOWN | Not documented | Not documented | /<br>/attractions/<br>/itineraries/chongqing-1-day-itinerary/<br>/itineraries/chongqing-2-day-itinerary/<br>/itineraries/chongqing-3-day-itinerary/<br>/itineraries/chongqing-5-day-itinerary/<br>/itineraries/dazu-rock-carvings-day-trip/<br>/itineraries/fuling-816-day-trip/<br>/itineraries/three-gorges-cruise-guide/<br>/itineraries/wulong-day-trip/<br>/places/ |
 | `images-art-itineraries` | Art Itineraries | UNKNOWN | Not documented | Not documented | /guides/how-many-days-in-chongqing/<br>/itineraries/<br>/itineraries/chongqing-1-day-itinerary/<br>/itineraries/chongqing-2-day-itinerary/<br>/itineraries/chongqing-3-day-itinerary/<br>/itineraries/chongqing-5-day-itinerary/<br>/itineraries/dazu-rock-carvings-day-trip/<br>/itineraries/fuling-816-day-trip/<br>/itineraries/three-gorges-cruise-guide/<br>/itineraries/wulong-day-trip/ |
 | `images-art-visa` | Art Visa | UNKNOWN | Not documented | Not documented | /practical/240-hour-visa-free-transit/<br>/practical/alipay-wechat-pay-foreigners/<br>/practical/china-travel-foreigner-hub/<br>/practical/chongqing-airport-to-city/<br>/practical/esim-connectivity/<br>/practical/hotels-foreign-passport/<br>/practical/maps-in-china/<br>/practical/metro-didi-guide/<br>/practical/sichuanese-phrases/<br>/practical/ticket-booking-wechat-mini-programs/ |
 | `images-attractions-editorial-museum-exterior` | Exterior | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/ciqikou-vs-longmenhao/<br>/attractions/eling-park-nanbin-road/<br>/attractions/hongyadong-night-crowds/<br>/attractions/kuixinglou-22-story-drop/<br>/attractions/liziba-monorail-viewpoints/<br>/attractions/shibati-mountain-trails/<br>/attractions/three-gorges-museum-guide/<br>/attractions/yangtze-river-cableway-queue/ |
 | `images-attractions-editorial-overview-city-collage` | City Collage | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/ciqikou-vs-longmenhao/<br>/attractions/eling-park-nanbin-road/<br>/attractions/hongyadong-night-crowds/<br>/attractions/kuixinglou-22-story-drop/<br>/attractions/liziba-monorail-viewpoints/<br>/attractions/shibati-mountain-trails/<br>/attractions/three-gorges-museum-guide/<br>/attractions/yangtze-river-cableway-queue/ |
 | `images-attractions-editorial-shibati-night` | Night | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/ciqikou-vs-longmenhao/<br>/attractions/eling-park-nanbin-road/<br>/attractions/hongyadong-night-crowds/<br>/attractions/kuixinglou-22-story-drop/<br>/attractions/liziba-monorail-viewpoints/<br>/attractions/shibati-mountain-trails/<br>/attractions/three-gorges-museum-guide/<br>/attractions/yangtze-river-cableway-queue/ |
+| `images-attractions-heroes-fuling-816` | Fuling 816 | UNKNOWN | Not documented | Not documented | /attractions/<br>/itineraries/chongqing-1-day-itinerary/<br>/itineraries/chongqing-2-day-itinerary/<br>/itineraries/chongqing-3-day-itinerary/<br>/itineraries/chongqing-5-day-itinerary/<br>/itineraries/dazu-rock-carvings-day-trip/<br>/itineraries/fuling-816-day-trip/<br>/itineraries/three-gorges-cruise-guide/<br>/itineraries/wulong-day-trip/<br>/places/ |
 | `images-og-cover` | Og Cover | UNKNOWN | Not documented | Not documented | /404.html<br>/about/<br>/affiliate-disclosure/<br>/contact/<br>/privacy/<br>/search/<br>/terms/ |
 | `images-attractions-editorial-ciqikou-street` | Street | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/ciqikou-vs-longmenhao/<br>/attractions/shibati-mountain-trails/<br>/attractions/three-gorges-museum-guide/ |
-| `images-attractions-editorial-kuixinglou-bridge-square` | Bridge Square | PENDING | Not documented | Not documented | /<br>/attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/kuixinglou-22-story-drop/<br>/places/ |
-| `images-attractions-editorial-viewpoints-eling` | Eling | PENDING | Not documented | Not documented | /<br>/attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/eling-park-nanbin-road/<br>/places/ |
 | `images-art-airport` | Art Airport | UNKNOWN | Not documented | Not documented | /guides/chongqing-8d-geography/<br>/guides/essential-travel-tips-safety/<br>/guides/jiefangbei-guide/<br>/guides/leaving-chongqing/ |
 | `images-art-food` | Art Food | UNKNOWN | Not documented | Not documented | /food/15-foods-to-try-chongqing/<br>/food/chongqing-hotpot-ordering/<br>/food/food-allergies-chongqing/<br>/food/vegetarian-chongqing/ |
 | `images-art-phrases` | Art Phrases | UNKNOWN | Not documented | Not documented | /practical/china-travel-foreigner-hub/<br>/practical/hotels-foreign-passport/<br>/practical/maps-in-china/<br>/practical/sichuanese-phrases/ |
+| `images-attractions-editorial-kuixinglou-bridge-square` | Bridge Square | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/kuixinglou-22-story-drop/<br>/places/ |
+| `images-attractions-editorial-viewpoints-eling` | Eling | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/eling-park-nanbin-road/<br>/places/ |
 | `images-attractions-editorial-cableway-hero` | Hero | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/yangtze-river-cableway-queue/ |
 | `images-attractions-editorial-liziba-hero` | Hero | PENDING | Not documented | Not documented | /attractions/<br>/attractions/15-best-things-to-do-chongqing/<br>/attractions/liziba-monorail-viewpoints/ |
 | `images-attractions-editorial-museum-three-gorges` | Three Gorges | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/three-gorges-museum-guide/<br>/places/ |
-| `images-attractions-heroes-dazu-rock-carvings` | Dazu Rock Carvings | UNKNOWN | Not documented | Not documented | /<br>/attractions/<br>/places/ |
-| `images-attractions-heroes-jiefangbei` | Jiefangbei | UNKNOWN | Not documented | Not documented | /<br>/attractions/<br>/places/ |
-| `images-home-questions-explore` | Explore | UNKNOWN | Not documented | Not documented | /<br>/guides/<br>/guides/best-time-to-visit-chongqing/ |
 | `images-art-one-day` | Art One Day | UNKNOWN | Not documented | Not documented | /guides/first-24-hours-in-chongqing/<br>/itineraries/chongqing-1-day-itinerary/ |
 | `images-attractions-editorial-ciqikou-tea` | Tea | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/ciqikou-vs-longmenhao/ |
 | `images-attractions-editorial-museum-ba-yu` | Ba Yu | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/three-gorges-museum-guide/ |
@@ -84,7 +81,9 @@ These assets may be legally usable, but their imagery does not represent a Chong
 | `images-attractions-editorial-museum-wartime` | Wartime | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/three-gorges-museum-guide/ |
 | `images-attractions-editorial-viewpoints-confluence` | Confluence | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/eling-park-nanbin-road/ |
 | `images-attractions-editorial-viewpoints-nanshan-night` | Nanshan Night | PENDING | Not documented | Not documented | /attractions/15-best-things-to-do-chongqing/<br>/attractions/eling-park-nanbin-road/ |
-| `images-home-questions-book-when` | Book When | UNKNOWN | Not documented | Not documented | /<br>/guides/best-time-to-visit-chongqing/ |
+| `images-attractions-heroes-dazu-rock-carvings` | Dazu Rock Carvings | UNKNOWN | Not documented | Not documented | /attractions/<br>/places/ |
+| `images-attractions-heroes-jiefangbei` | Jiefangbei | UNKNOWN | Not documented | Not documented | /attractions/<br>/places/ |
+| `images-home-questions-explore` | Explore | UNKNOWN | Not documented | Not documented | /guides/<br>/guides/best-time-to-visit-chongqing/ |
 | `images-art-breakfast` | Art Breakfast | UNKNOWN | Not documented | Not documented | /food/breakfast-night-markets/ |
 | `images-art-compare` | Art Compare | UNKNOWN | Not documented | Not documented | /guides/chongqing-vs-chengdu/ |
 | `images-art-esim` | Art Esim | UNKNOWN | Not documented | Not documented | /practical/esim-connectivity/ |
@@ -128,19 +127,14 @@ These assets may be legally usable, but their imagery does not represent a Chong
 | `culture-great-hall-of-the-people` | The People's Great Hall of Chongqing | APPROVED | 星星 (Qiu Xingxiang) | CC BY-SA 4.0 | /culture/ |
 | `images-first-visit-before-you-go` | Before You Go | UNKNOWN | Not documented | Not documented | /first-visit/ |
 | `images-first-visit-og-chongqing-guide` | Og Chongqing Guide | UNKNOWN | Not documented | Not documented | /first-visit/ |
-| `images-home-questions-arrive` | Arrive | UNKNOWN | Not documented | Not documented | / |
-| `images-home-questions-book-eat` | Book Eat | UNKNOWN | Not documented | Not documented | / |
-| `images-home-questions-book-navigate` | Book Navigate | UNKNOWN | Not documented | Not documented | / |
 | `images-home-questions-book-stay` | Book Stay | UNKNOWN | Not documented | Not documented | /guides/best-time-to-visit-chongqing/ |
-| `images-home-questions-connect` | Connect | UNKNOWN | Not documented | Not documented | / |
-| `images-home-questions-eat-theme` | Eat Theme | UNKNOWN | Not documented | Not documented | / |
-| `images-home-questions-plan` | Plan | UNKNOWN | Not documented | Not documented | / |
+| `images-home-questions-book-when` | Book When | UNKNOWN | Not documented | Not documented | /guides/best-time-to-visit-chongqing/ |
 
 ## Validation Findings
 
 - Duplicate asset IDs: None.
 - Referenced local files missing from the inventory: None.
-- Production pages with non-approved assets: 109.
+- Production pages with non-approved assets: 102.
 
 ## Immediate Remediation Order
 

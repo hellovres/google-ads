@@ -110,6 +110,19 @@ const formatBytes = (bytes: number) => {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 };
 
+const formatSourceFileSize = (bytes: number | null | undefined) => {
+  if (typeof bytes !== 'number') return '';
+  const human = bytes >= 1048576
+    ? `${(bytes / 1048576).toFixed(2)} MiB`
+    : `${(bytes / 1024).toFixed(1)} KiB`;
+  return `${human} (${bytes.toLocaleString('en-US')} bytes)`;
+};
+
+const originalFileLabel = (asset: typeof imageAssets[number]) => [
+  asset.originalFilename,
+  asset.sourceWidth && asset.sourceHeight ? `${asset.sourceWidth} x ${asset.sourceHeight}` : '',
+].filter(Boolean).join(' / ');
+
 const title = 'Image Credits & Licensing';
 const description =
   'A full-site inventory of image sources, creators, licensing status, production usage and outstanding rights-review risks.';
@@ -216,9 +229,21 @@ const description =
                     )}
 
                     <dl>
-                      <div><dt>Creator</dt><dd>{asset.creator || 'Not documented'}</dd></div>
-                      {asset.originalTitle && (
-                        <div><dt>Original file</dt><dd>{asset.originalTitle}</dd></div>
+                      <div>
+                        <dt>Creator</dt>
+                        <dd>
+                          {asset.creatorUrl ? (
+                            <a href={asset.creatorUrl} rel="noopener noreferrer" target="_blank">
+                              {asset.creator || 'Not documented'}
+                            </a>
+                          ) : asset.creator || 'Not documented'}
+                        </dd>
+                      </div>
+                      {(originalFileLabel(asset) || asset.originalTitle) && (
+                        <div>
+                          <dt>Original file</dt>
+                          <dd>{originalFileLabel(asset) || asset.originalTitle}</dd>
+                        </div>
                       )}
                       <div>
                         <dt>License</dt>
@@ -238,6 +263,12 @@ const description =
                           ) : 'Not documented'}
                         </dd>
                       </div>
+                      {typeof asset.sourceFileSizeBytes === 'number' && (
+                        <div><dt>Original size</dt><dd>{formatSourceFileSize(asset.sourceFileSizeBytes)}</dd></div>
+                      )}
+                      {asset.captureDate && (
+                        <div><dt>Captured</dt><dd>{asset.captureDate}</dd></div>
+                      )}
                       <div><dt>Acquired</dt><dd>{asset.acquiredAt || 'Not recorded'}</dd></div>
                       {asset.verifiedAt && <div><dt>Verified</dt><dd>{asset.verifiedAt}</dd></div>}
                       <div>

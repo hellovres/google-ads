@@ -1,0 +1,67 @@
+---
+import { homepageFeaturedPlaces } from '../../content/homepage/featured-places';
+
+const [feature, ...otherPlaces] = homepageFeaturedPlaces;
+---
+
+<section id="places" class="home-places" aria-labelledby="places-title">
+  <div class="wrap">
+    <header class="home-section-head">
+      <div>
+        <span class="home-kicker">04 / Explore places</span>
+        <h2 id="places-title">The city icons are<br />only the beginning.</h2>
+      </div>
+      <div class="home-section-head__aside">
+        <p>Start with the landmarks, then connect old streets, river crossings and places beyond the center.</p>
+        <a class="home-text-link" href="/places/">Open the places guide <span aria-hidden="true">→</span></a>
+      </div>
+    </header>
+
+    <div class="places-editorial">
+      <a class="place-feature" href={feature.href}>
+        <img
+          src={feature.image.src}
+          srcset={feature.image.srcSet}
+          sizes="(max-width: 920px) 100vw, 60vw"
+          alt={feature.image.alt}
+          width={feature.image.width}
+          height={feature.image.height}
+          style={`object-position:${feature.image.position ?? 'center'}`}
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="place-feature__shade" aria-hidden="true"></span>
+        <span class="place-feature__body">
+          <span>{feature.area}</span>
+          <strong>{feature.name}</strong>
+          <span>{feature.note}</span>
+        </span>
+      </a>
+
+      <div class="place-links">
+        {otherPlaces.map((place, index) => (
+          <a class="place-link" href={place.href}>
+            <span class="place-link__index">0{index + 2}</span>
+            <img
+              src={place.image.src}
+              srcset={place.image.srcSet}
+              sizes="132px"
+              alt={place.image.alt}
+              width={place.image.width}
+              height={place.image.height}
+              style={`object-position:${place.image.position ?? 'center'}`}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="place-link__body">
+              <span>{place.area}</span>
+              <strong>{place.name}</strong>
+              <span>{place.note}</span>
+            </span>
+            <span class="place-link__arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

@@ -17,7 +17,14 @@ export interface ImageAsset {
   sourceUrl: string;
   creator: string;
   creatorStatus: string;
+  creatorUrl: string;
   copyrightOwner: string;
+  originalFilename: string;
+  evidencePath: string;
+  sourceFileSizeBytes: number | null;
+  sourceWidth: number | null;
+  sourceHeight: number | null;
+  captureDate: string;
   licenseName: string;
   licenseUrl: string;
   commercialUseVerified: boolean;

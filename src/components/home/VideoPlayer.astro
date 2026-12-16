@@ -1,0 +1,108 @@
+---
+import type { HomepageImage, HomepageVideo } from '../../content/homepage/media';
+
+interface Props {
+  title: string;
+  image: HomepageImage;
+  video?: HomepageVideo;
+  sizes?: string;
+}
+
+const {
+  title,
+  image,
+  video,
+  sizes = '(max-width: 920px) 100vw, 58vw',
+} = Astro.props;
+const hasVideo = Boolean(video?.mp4 || video?.webm);
+---
+
+<figure
+  class="film-frame"
+  data-video-player
+  data-title={title}
+  data-mp4={video?.mp4}
+  data-webm={video?.webm}
+  data-poster={image.src}
+>
+  <div class="film-frame__media">
+    <img
+      src={image.src}
+      srcset={image.srcSet}
+      sizes={sizes}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      style={`object-position:${image.position ?? 'center'}`}
+      loading="lazy"
+      decoding="async"
+    />
+    {hasVideo && (
+      <button class="film-frame__play" type="button" data-video-play aria-label={`Play ${title} film`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M9 6.5 18 12l-9 5.5z" fill="currentColor"></path>
+        </svg>
+        <span>Play film</span>
+      </button>
+    )}
+  </div>
+
+  {image.credit && (
+    <figcaption class="film-frame__credit">
+      <a href={image.credit.href} target="_blank" rel="noopener noreferrer">{image.credit.label}</a>
+    </figcaption>
+  )}
+  <span class="film-frame__status" data-video-status aria-live="polite"></span>
+</figure>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-video-player]').forEach((frame) => {
+      const button = frame.querySelector('[data-video-play]');
+      const media = frame.querySelector('.film-frame__media');
+      const status = frame.querySelector('[data-video-status]');
+      const mp4 = frame.dataset.mp4 || '';
+      const webm = frame.dataset.webm || '';
+      if (!button || !media || (!mp4 && !webm)) return;
+
+      button.addEventListener('click', () => {
+        if (frame.classList.contains('is-playing')) return;
+
+        const video = document.createElement('video');
+        video.controls = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'auto';
+        video.poster = frame.dataset.poster || '';
+        video.setAttribute('aria-label', `${frame.dataset.title || 'Chongqing'} film`);
+
+        if (webm) {
+          const source = document.createElement('source');
+          source.src = webm;
+          source.type = 'video/webm';
+          video.append(source);
+        }
+        if (mp4) {
+          const source = document.createElement('source');
+          source.src = mp4;
+          source.type = 'video/mp4';
+          video.append(source);
+        }
+
+        video.addEventListener('error', () => {
+          if (status) status.textContent = 'The film could not load. The still image remains available.';
+          frame.classList.remove('is-playing');
+          video.remove();
+          button.hidden = false;
+        });
+
+        media.append(video);
+        frame.classList.add('is-playing');
+        button.hidden = true;
+        video.play().catch(() => {
+          if (status) status.textContent = 'Use the video controls to start the film.';
+        });
+      });
+    });
+  })();
+</script>

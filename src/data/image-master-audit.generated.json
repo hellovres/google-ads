@@ -1,55 +1,55 @@
 {
   "summary": {
-    "generatedAt": "2026-12-12T14:23:11.116Z",
-    "buildStatus": "passed",
-    "physicalFiles": 1034,
-    "logicalAssets": 312,
-    "productionAssets": 200,
+    "generatedAt": "2026-12-16T05:33:46.605Z",
+    "buildStatus": "not supplied",
+    "physicalFiles": 1043,
+    "logicalAssets": 315,
+    "productionAssets": 195,
     "physicalUsageCounts": {
-      "served": 530,
-      "source_or_unserved_variant": 182,
-      "credits_only": 112,
-      "unreferenced": 210
+      "served": 515,
+      "source_or_unserved_variant": 177,
+      "credits_only": 120,
+      "unreferenced": 231
     },
     "rightsCounts": {
-      "A": 131,
+      "A": 134,
       "B": 3,
       "C": 177,
       "D": 1
     },
     "productionRightsCounts": {
-      "A": 90,
+      "A": 92,
       "B": 1,
-      "C": 109,
+      "C": 102,
       "D": 0
     },
-    "productionNonApproved": 110,
-    "productionNeedsRightsWork": 110,
+    "productionNonApproved": 103,
+    "productionNeedsRightsWork": 103,
     "productionContentReplacement": 0,
     "productionLocationRisk": 1,
-    "productionSourceUnknown": 109,
+    "productionSourceUnknown": 102,
     "productionAuthorizationIncomplete": 1,
-    "unusedAssets": 112,
+    "unusedAssets": 120,
     "duplicateFileGroups": 93,
     "duplicateRedundantFiles": 97,
     "duplicateRedundantBytes": 18421052,
     "metadataCoverage": {
-      "imageCreditsDisplayed": 312,
-      "sourceKnown": 135,
-      "creatorKnown": 148,
-      "licenseKnown": 145,
-      "proofComplete": 135,
-      "commercialVerified": 144,
-      "modificationVerified": 144,
-      "attributionRequired": 105,
-      "attributionSatisfied": 98
+      "imageCreditsDisplayed": 315,
+      "sourceKnown": 138,
+      "creatorKnown": 151,
+      "licenseKnown": 148,
+      "proofComplete": 138,
+      "commercialVerified": 147,
+      "modificationVerified": 147,
+      "attributionRequired": 108,
+      "attributionSatisfied": 101
     },
     "batch": {
       "plannedPositions": 60,
       "manifestRows": 59,
-      "productionRecords": 55,
-      "currentUniqueAssets": 54,
-      "productionPositions": 56,
+      "productionRecords": 53,
+      "currentUniqueAssets": 52,
+      "productionPositions": 54,
       "reportsAvailable": 6,
       "buildEvidence": 6
     }
@@ -456,7 +456,7 @@
       "id": "favicon",
       "primaryPath": "public/favicon.svg",
       "physicalFileCount": 1,
-      "physicalBytes": 293,
+      "physicalBytes": 298,
       "productionUsed": true,
       "productionPages": [
         "/",
@@ -574,10 +574,8 @@
       "primaryPath": "public/images/home/chongqing-chaotianmen-city-panorama.jpg",
       "physicalFileCount": 6,
       "physicalBytes": 2929020,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-04-guides-practical.md",
@@ -597,17 +595,17 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [],
-      "recommendedAction": "keep",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [
         "04"
       ],
       "candidateNumbers": [
         "04:6"
       ],
-      "actualBatchReplacement": true
+      "actualBatchReplacement": false
     },
     {
       "id": "home-hongyadong-lianguanlun",
@@ -622,8 +620,8 @@
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
-        "src/data/image-master-audit.generated.json",
-        "src/pages/index.astro"
+        "src/content/homepage/experiences.ts",
+        "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
       "creatorKnown": true,
@@ -651,10 +649,115 @@
       "actualBatchReplacement": true
     },
     {
+      "id": "home-theme-city-in-motion",
+      "primaryPath": "public/images/home/themes/city-in-motion-1440.webp",
+      "physicalFileCount": 3,
+      "physicalBytes": 221470,
+      "productionUsed": true,
+      "productionPages": [
+        "/"
+      ],
+      "cssLocations": [],
+      "sourceReferences": [
+        "src/content/homepage/themes.ts",
+        "src/data/image-master-audit.generated.json"
+      ],
+      "sourceKnown": true,
+      "creatorKnown": true,
+      "licenseKnown": true,
+      "proofComplete": true,
+      "imageCreditsDisplayed": true,
+      "attributionSatisfied": true,
+      "authorizationComplete": true,
+      "rightsCategory": "A",
+      "rightsCategoryLabel": "A. Reviewed and compliant",
+      "contentIssue": false,
+      "contentIssueReason": "",
+      "locationRisk": false,
+      "locationNote": "",
+      "unused": false,
+      "duplicateOtherAssetIds": [],
+      "missingFields": [],
+      "recommendedAction": "keep",
+      "batchMemberships": [],
+      "candidateNumbers": [],
+      "actualBatchReplacement": false
+    },
+    {
+      "id": "home-theme-city-of-lights",
+      "primaryPath": "public/images/home/themes/city-of-lights-1440.webp",
+      "physicalFileCount": 3,
+      "physicalBytes": 159544,
+      "productionUsed": true,
+      "productionPages": [
+        "/"
+      ],
+      "cssLocations": [],
+      "sourceReferences": [
+        "src/content/homepage/themes.ts",
+        "src/data/image-master-audit.generated.json"
+      ],
+      "sourceKnown": true,
+      "creatorKnown": true,
+      "licenseKnown": true,
+      "proofComplete": true,
+      "imageCreditsDisplayed": true,
+      "attributionSatisfied": true,
+      "authorizationComplete": true,
+      "rightsCategory": "A",
+      "rightsCategoryLabel": "A. Reviewed and compliant",
+      "contentIssue": false,
+      "contentIssueReason": "",
+      "locationRisk": false,
+      "locationNote": "",
+      "unused": false,
+      "duplicateOtherAssetIds": [],
+      "missingFields": [],
+      "recommendedAction": "keep",
+      "batchMemberships": [],
+      "candidateNumbers": [],
+      "actualBatchReplacement": false
+    },
+    {
+      "id": "home-theme-cyberpunk-city",
+      "primaryPath": "public/images/home/themes/cyberpunk-city-1440.webp",
+      "physicalFileCount": 3,
+      "physicalBytes": 251388,
+      "productionUsed": true,
+      "productionPages": [
+        "/"
+      ],
+      "cssLocations": [],
+      "sourceReferences": [
+        "src/content/homepage/themes.ts",
+        "src/data/image-master-audit.generated.json"
+      ],
+      "sourceKnown": true,
+      "creatorKnown": true,
+      "licenseKnown": true,
+      "proofComplete": true,
+      "imageCreditsDisplayed": true,
+      "attributionSatisfied": true,
+      "authorizationComplete": true,
+      "rightsCategory": "A",
+      "rightsCategoryLabel": "A. Reviewed and compliant",
+      "contentIssue": false,
+      "contentIssueReason": "",
+      "locationRisk": false,
+      "locationNote": "",
+      "unused": false,
+      "duplicateOtherAssetIds": [],
+      "missingFields": [],
+      "recommendedAction": "keep",
+      "batchMemberships": [],
+      "candidateNumbers": [],
+      "actualBatchReplacement": false
+    },
+    {
       "id": "images-art-airport",
       "primaryPath": "public/images/art-airport.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 29700,
+      "physicalBytes": 29734,
       "productionUsed": true,
       "productionPages": [
         "/guides/leaving-chongqing/",
@@ -700,7 +803,7 @@
       "id": "images-art-attractions",
       "primaryPath": "public/images/art-attractions.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 50944,
+      "physicalBytes": 50994,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -741,7 +844,7 @@
       "id": "images-art-breakfast",
       "primaryPath": "public/images/art-breakfast.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 32736,
+      "physicalBytes": 32772,
       "productionUsed": true,
       "productionPages": [
         "/food/breakfast-night-markets/"
@@ -784,7 +887,7 @@
       "id": "images-art-cableway",
       "primaryPath": "public/images/art-cableway.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 29145,
+      "physicalBytes": 29178,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -824,7 +927,7 @@
       "id": "images-art-ciqikou",
       "primaryPath": "public/images/art-ciqikou.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 29593,
+      "physicalBytes": 29622,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -864,7 +967,7 @@
       "id": "images-art-compare",
       "primaryPath": "public/images/art-compare.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 34432,
+      "physicalBytes": 34472,
       "productionUsed": true,
       "productionPages": [
         "/guides/chongqing-vs-chengdu/"
@@ -907,7 +1010,7 @@
       "id": "images-art-cruise",
       "primaryPath": "public/images/art-cruise.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 29239,
+      "physicalBytes": 29264,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -947,7 +1050,7 @@
       "id": "images-art-dazu",
       "primaryPath": "public/images/art-dazu.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 20629,
+      "physicalBytes": 20653,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -987,7 +1090,7 @@
       "id": "images-art-esim",
       "primaryPath": "public/images/art-esim.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 26673,
+      "physicalBytes": 26711,
       "productionUsed": true,
       "productionPages": [
         "/practical/esim-connectivity/"
@@ -1030,7 +1133,7 @@
       "id": "images-art-five-day",
       "primaryPath": "public/images/art-five-day.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 20669,
+      "physicalBytes": 20693,
       "productionUsed": true,
       "productionPages": [
         "/itineraries/chongqing-5-day-itinerary/"
@@ -1073,7 +1176,7 @@
       "id": "images-art-food",
       "primaryPath": "public/images/art-food.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 25269,
+      "physicalBytes": 25326,
       "productionUsed": true,
       "productionPages": [
         "/food/15-foods-to-try-chongqing/",
@@ -1123,7 +1226,7 @@
       "id": "images-art-fuling",
       "primaryPath": "public/images/art-fuling.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 24906,
+      "physicalBytes": 24933,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -1163,7 +1266,7 @@
       "id": "images-art-guides",
       "primaryPath": "public/images/art-guides.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 30147,
+      "physicalBytes": 30203,
       "productionUsed": true,
       "productionPages": [
         "/guides/chongqing-8d-geography/",
@@ -1225,7 +1328,7 @@
       "id": "images-art-hongyadong",
       "primaryPath": "public/images/art-hongyadong.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 30643,
+      "physicalBytes": 30679,
       "productionUsed": true,
       "productionPages": [
         "/guides/is-chongqing-worth-visiting/"
@@ -1268,7 +1371,7 @@
       "id": "images-art-itineraries",
       "primaryPath": "public/images/art-itineraries.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 31253,
+      "physicalBytes": 31311,
       "productionUsed": true,
       "productionPages": [
         "/guides/how-many-days-in-chongqing/",
@@ -1323,7 +1426,7 @@
       "id": "images-art-liziba",
       "primaryPath": "public/images/art-liziba.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 57745,
+      "physicalBytes": 57774,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -1363,7 +1466,7 @@
       "id": "images-art-metro",
       "primaryPath": "public/images/art-metro.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 33616,
+      "physicalBytes": 33642,
       "productionUsed": true,
       "productionPages": [
         "/guides/accessible-chongqing/"
@@ -1446,7 +1549,7 @@
       "id": "images-art-one-day",
       "primaryPath": "public/images/art-one-day.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 29377,
+      "physicalBytes": 29406,
       "productionUsed": true,
       "productionPages": [
         "/guides/first-24-hours-in-chongqing/",
@@ -1491,7 +1594,7 @@
       "id": "images-art-payments",
       "primaryPath": "public/images/art-payments.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 35411,
+      "physicalBytes": 35460,
       "productionUsed": true,
       "productionPages": [
         "/practical/alipay-wechat-pay-foreigners/"
@@ -1534,7 +1637,7 @@
       "id": "images-art-phrases",
       "primaryPath": "public/images/art-phrases.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 28215,
+      "physicalBytes": 28250,
       "productionUsed": true,
       "productionPages": [
         "/practical/sichuanese-phrases/",
@@ -1580,7 +1683,7 @@
       "id": "images-art-practical",
       "primaryPath": "public/images/art-practical.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 38745,
+      "physicalBytes": 38817,
       "productionUsed": true,
       "productionPages": [
         "/guides/chongqing-travel-budget/",
@@ -1652,7 +1755,7 @@
       "id": "images-art-spice",
       "primaryPath": "public/images/art-spice.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 36693,
+      "physicalBytes": 36747,
       "productionUsed": true,
       "productionPages": [
         "/food/hotpot-spice-levels/"
@@ -1695,7 +1798,7 @@
       "id": "images-art-stay",
       "primaryPath": "public/images/art-stay.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 38363,
+      "physicalBytes": 38399,
       "productionUsed": true,
       "productionPages": [
         "/guides/where-to-stay-chongqing/",
@@ -1749,7 +1852,7 @@
       "id": "images-art-streetfood",
       "primaryPath": "public/images/art-streetfood.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 32855,
+      "physicalBytes": 32894,
       "productionUsed": true,
       "productionPages": [
         "/food/street-food-map/"
@@ -1792,7 +1895,7 @@
       "id": "images-art-tickets",
       "primaryPath": "public/images/art-tickets.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 36665,
+      "physicalBytes": 36711,
       "productionUsed": true,
       "productionPages": [
         "/practical/ticket-booking-wechat-mini-programs/"
@@ -1835,7 +1938,7 @@
       "id": "images-art-visa",
       "primaryPath": "public/images/art-visa.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 39197,
+      "physicalBytes": 39237,
       "productionUsed": true,
       "productionPages": [
         "/practical/240-hour-visa-free-transit/",
@@ -1888,7 +1991,7 @@
       "id": "images-art-wulong",
       "primaryPath": "public/images/art-wulong.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 27992,
+      "physicalBytes": 28019,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -1928,7 +2031,7 @@
       "id": "images-art-xiaomian",
       "primaryPath": "public/images/art-xiaomian.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 30395,
+      "physicalBytes": 30423,
       "productionUsed": true,
       "productionPages": [
         "/food/best-xiaomian/"
@@ -1974,7 +2077,6 @@
       "physicalBytes": 147202,
       "productionUsed": true,
       "productionPages": [
-        "/",
         "/attractions/",
         "/itineraries/chongqing-2-day-itinerary/",
         "/itineraries/chongqing-3-day-itinerary/",
@@ -2018,7 +2120,6 @@
       "physicalBytes": 144744,
       "productionUsed": true,
       "productionPages": [
-        "/",
         "/attractions/",
         "/places/"
       ],
@@ -2056,7 +2157,6 @@
       "physicalBytes": 151943,
       "productionUsed": true,
       "productionPages": [
-        "/",
         "/attractions/",
         "/places/"
       ],
@@ -2091,7 +2191,7 @@
       "id": "images-hero-chongqing",
       "primaryPath": "public/images/hero-chongqing.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 71694,
+      "physicalBytes": 71799,
       "productionUsed": false,
       "productionPages": [],
       "cssLocations": [],
@@ -2172,10 +2272,8 @@
       "primaryPath": "public/images/home-questions/arrive-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 402142,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2193,7 +2291,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2204,7 +2302,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2214,10 +2312,8 @@
       "primaryPath": "public/images/home-questions/book-eat-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 366300,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2235,7 +2331,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2246,7 +2342,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2256,10 +2352,8 @@
       "primaryPath": "public/images/home-questions/book-navigate-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 251783,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2277,7 +2371,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2288,7 +2382,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2343,7 +2437,6 @@
       "physicalBytes": 450727,
       "productionUsed": true,
       "productionPages": [
-        "/",
         "/guides/best-time-to-visit-chongqing/"
       ],
       "cssLocations": [],
@@ -2385,10 +2478,8 @@
       "primaryPath": "public/images/home-questions/connect-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 105371,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2406,7 +2497,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2417,7 +2508,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2467,10 +2558,8 @@
       "primaryPath": "public/images/home-questions/eat-theme-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 296030,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2488,7 +2577,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2499,7 +2588,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2511,7 +2600,6 @@
       "physicalBytes": 404007,
       "productionUsed": true,
       "productionPages": [
-        "/",
         "/guides/",
         "/guides/best-time-to-visit-chongqing/"
       ],
@@ -2595,10 +2683,8 @@
       "primaryPath": "public/images/home-questions/plan-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 299893,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2616,7 +2702,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2627,7 +2713,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -2637,10 +2723,8 @@
       "primaryPath": "public/images/home-questions/plan-trip-960.jpg",
       "physicalFileCount": 3,
       "physicalBytes": 260776,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "src/data/image-master-audit.generated.json"
@@ -2658,7 +2742,7 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [
         "source",
@@ -2669,7 +2753,7 @@
         "modification permission",
         "proof record"
       ],
-      "recommendedAction": "verify source or replace",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false
@@ -3304,7 +3388,7 @@
       "id": "images-og-cover",
       "primaryPath": "public/images/og-cover.jpg",
       "physicalFileCount": 2,
-      "physicalBytes": 34124,
+      "physicalBytes": 34139,
       "productionUsed": true,
       "productionPages": [
         "/404.html",
@@ -3408,7 +3492,9 @@
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-02.md",
-        "src/data/image-master-audit.generated.json"
+        "src/content/homepage/hero.ts",
+        "src/data/image-master-audit.generated.json",
+        "src/pages/index.astro"
       ],
       "sourceKnown": true,
       "creatorKnown": true,
@@ -3519,12 +3605,14 @@
       "physicalBytes": 2403867,
       "productionUsed": true,
       "productionPages": [
+        "/",
         "/attractions/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
+        "src/content/homepage/featured-places.ts",
         "src/data/image-master-audit.generated.json",
         "src/pages/[category]/index.astro"
       ],
@@ -3694,10 +3782,8 @@
       "primaryPath": "public/images/attractions/raffles-city-chongqing-suicasmo.jpg",
       "physicalFileCount": 6,
       "physicalBytes": 7019595,
-      "productionUsed": true,
-      "productionPages": [
-        "/"
-      ],
+      "productionUsed": false,
+      "productionPages": [],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-02.md",
@@ -3716,17 +3802,17 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": false,
+      "unused": true,
       "duplicateOtherAssetIds": [],
       "missingFields": [],
-      "recommendedAction": "keep",
+      "recommendedAction": "retain as source or archive after review",
       "batchMemberships": [
         "02"
       ],
       "candidateNumbers": [
         "02:2"
       ],
-      "actualBatchReplacement": true
+      "actualBatchReplacement": false
     },
     {
       "id": "attractions-three-gorges-museum-justus",
@@ -3736,7 +3822,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -3778,7 +3863,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -4209,7 +4293,6 @@
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/kuixinglou-22-story-drop/",
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -5141,7 +5224,6 @@
         "/attractions/15-best-things-to-do-chongqing/",
         "/attractions/eling-park-nanbin-road/",
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -5477,7 +5559,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -5565,7 +5646,6 @@
       "productionPages": [
         "/itineraries/fuling-816-day-trip/",
         "/places/",
-        "/",
         "/attractions/",
         "/itineraries/chongqing-1-day-itinerary/",
         "/itineraries/chongqing-2-day-itinerary/",
@@ -5620,7 +5700,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7575,7 +7654,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7619,7 +7697,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7663,7 +7740,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7707,7 +7783,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7751,7 +7826,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7795,7 +7869,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -7839,7 +7912,6 @@
       "productionUsed": true,
       "productionPages": [
         "/places/",
-        "/",
         "/attractions/"
       ],
       "cssLocations": [],
@@ -8058,14 +8130,15 @@
       "physicalBytes": 1736863,
       "productionUsed": true,
       "productionPages": [
-        "/places/",
         "/",
+        "/places/",
         "/attractions/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
+        "src/content/homepage/experiences.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -8143,14 +8216,15 @@
       "physicalBytes": 6599701,
       "productionUsed": true,
       "productionPages": [
-        "/places/",
         "/",
+        "/places/",
         "/attractions/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
+        "src/content/homepage/featured-places.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -8185,12 +8259,14 @@
       "physicalBytes": 10053579,
       "productionUsed": true,
       "productionPages": [
+        "/",
         "/guides/jiefangbei-guide/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-02.md",
         "src/content/articles/jiefangbei-guide.md",
+        "src/content/homepage/featured-places.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -8225,14 +8301,15 @@
       "physicalBytes": 3119104,
       "productionUsed": true,
       "productionPages": [
-        "/places/",
         "/",
+        "/places/",
         "/attractions/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
+        "src/content/homepage/featured-places.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -8307,14 +8384,15 @@
       "physicalBytes": 8945219,
       "productionUsed": true,
       "productionPages": [
-        "/places/",
         "/",
+        "/places/",
         "/attractions/"
       ],
       "cssLocations": [],
       "sourceReferences": [
         "docs/image-audit-batch-01.md",
         "scripts/report-image-batch-01.mjs",
+        "src/content/homepage/experiences.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -10381,10 +10459,13 @@
       "primaryPath": "public/images/food/hero/hotpot-base-1600.webp",
       "physicalFileCount": 4,
       "physicalBytes": 465829,
-      "productionUsed": false,
-      "productionPages": [],
+      "productionUsed": true,
+      "productionPages": [
+        "/"
+      ],
       "cssLocations": [],
       "sourceReferences": [
+        "src/content/homepage/experiences.ts",
         "src/data/image-master-audit.generated.json"
       ],
       "sourceKnown": true,
@@ -10400,10 +10481,10 @@
       "contentIssueReason": "",
       "locationRisk": false,
       "locationNote": "",
-      "unused": true,
+      "unused": false,
       "duplicateOtherAssetIds": [],
       "missingFields": [],
-      "recommendedAction": "retain as source or archive after review",
+      "recommendedAction": "keep",
       "batchMemberships": [],
       "candidateNumbers": [],
       "actualBatchReplacement": false

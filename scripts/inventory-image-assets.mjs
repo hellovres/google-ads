@@ -46,6 +46,7 @@ const gitPaths = async (args) => {
 const trackedPaths = new Set(await gitPaths(['ls-files', '-z', '--cached']));
 const untrackedPaths = new Set(await gitPaths(['ls-files', '-z', '--others', '--exclude-standard']));
 const candidatePaths = [...new Set([...trackedPaths, ...untrackedPaths])]
+  .filter((file) => !file.startsWith('docs/evidence/'))
   .filter((file) => imageExtensions.has(path.extname(file).toLowerCase()))
   .sort((a, b) => a.localeCompare(b));
 

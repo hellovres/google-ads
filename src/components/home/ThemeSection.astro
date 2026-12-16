@@ -1,0 +1,34 @@
+---
+import type { HomepageTheme } from '../../content/homepage/themes';
+import VideoPlayer from './VideoPlayer.astro';
+
+interface Props {
+  theme: HomepageTheme;
+  reverse?: boolean;
+}
+
+const { theme, reverse = false } = Astro.props;
+---
+
+<article
+  class:list={['theme-section', `theme-section--${theme.id}`, reverse && 'theme-section--reverse']}
+  aria-labelledby={`theme-${theme.id}-title`}
+>
+  <div class="theme-section__media">
+    <VideoPlayer title={theme.title} image={theme.image} video={theme.video} />
+  </div>
+
+  <div class="theme-section__copy">
+    <div class="theme-section__meta">
+      <span>{theme.index}</span>
+      <span>{theme.chapter}</span>
+    </div>
+    <h3 id={`theme-${theme.id}-title`}>{theme.title}</h3>
+    <p class="theme-section__subtitle">{theme.subtitle}</p>
+    <p class="theme-section__description">{theme.description}</p>
+    <a class="theme-section__link" href={theme.link.href}>
+      {theme.link.label}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>

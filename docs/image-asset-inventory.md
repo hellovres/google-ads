@@ -1,6 +1,6 @@
 # Image Asset Inventory
 
-Generated: 2026-12-12T14:22:56.714Z
+Generated: 2026-12-16T05:33:45.726Z
 
 This inventory is generated from the files present in the project working tree, the unified image registry and the current production build. It is a file-level inventory: every physical image file is listed in the companion CSV, while the tables below also provide a logical-asset view.
 
@@ -9,35 +9,35 @@ This inventory is generated from the files present in the project working tree, 
 - Included: tracked and untracked image files returned by Git, excluding ignored files.
 - Included formats: .avif, .bmp, .gif, .ico, .jpeg, .jpg, .png, .svg, .tif, .tiff, .webp.
 - Excluded: `node_modules/`, `dist/`, `.git/`, `.tmp/` and other ignored dependency, build or temporary files.
-- Image files discovered: 1034.
-- Logical image assets in registry: 312.
-- Total physical image payload: 301.95 MB.
-- Current build usage scan: available; latest dist mtime 2026-12-12T14:22:36.545Z.
+- Image files discovered: 1043.
+- Logical image assets in registry: 315.
+- Total physical image payload: 302.56 MB.
+- Current build usage scan: available; latest dist mtime 2026-12-16T05:32:34.354Z.
 
 ## Coverage Summary
 
 | Metric | Value |
 | --- | ---: |
-| Physical files | 1034 |
-| Logical assets | 312 |
-| Files with a registry match | 1034 |
+| Physical files | 1043 |
+| Logical assets | 315 |
+| Files with a registry match | 1043 |
 | Unregistered physical files | 0 |
 | Files matching multiple logical assets | 0 |
 | Missing registered local files | 0 |
-| Logical assets referenced in production | 200 |
-| Logical assets not referenced in production | 112 |
+| Logical assets referenced in production | 195 |
+| Logical assets not referenced in production | 120 |
 | Exact duplicate content groups | 93 |
 | Redundant duplicate files | 97 |
 | Redundant duplicate payload | 17.57 MB |
 | Metadata read failures | 0 |
-| Remote image references in built HTML | 85 |
+| Remote image references in built HTML | 731 |
 
 ## Physical Formats
 
 | Format | Files | Payload |
 | --- | ---: | ---: |
 | .jpg | 240 | 212.92 MB |
-| .webp | 739 | 88.02 MB |
+| .webp | 748 | 88.63 MB |
 | .svg | 55 | 1.02 MB |
 
 ## Directory Distribution
@@ -82,20 +82,21 @@ This inventory is generated from the files present in the project working tree, 
 | `public/images/articles/itinerary` | 9 | 819.5 KB |
 | `public/images/culture/art` | 6 | 816.2 KB |
 | `public/images/places/places` | 4 | 754.7 KB |
+| `public/images/home/themes` | 9 | 617.6 KB |
 | `public/images/location-maps` | 18 | 498.1 KB |
 | `public/images/places/map` | 3 | 254.9 KB |
 | `public/images/places/beyond` | 3 | 211.3 KB |
 | `public/images/places/hero` | 3 | 150.4 KB |
-| `public/favicon.svg` | 1 | 293 B |
+| `public/favicon.svg` | 1 | 298 B |
 
 ## Logical Assets By Category
 
 | Category | Assets | Files | Payload | Approved | Pending | Unknown | Rejected | Production referenced |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Home, Maps & Shared | 81 | 207 | 92.91 MB | 33 | 1 | 46 | 1 | 52 |
-| Attractions & Places | 115 | 356 | 103.68 MB | 16 | 67 | 32 | 0 | 79 |
+| Home, Maps & Shared | 84 | 216 | 93.51 MB | 36 | 1 | 46 | 1 | 47 |
+| Attractions & Places | 115 | 356 | 103.68 MB | 16 | 67 | 32 | 0 | 78 |
 | Culture & Heritage | 10 | 58 | 38.27 MB | 10 | 0 | 0 | 0 | 10 |
-| Food & Culture | 54 | 216 | 31.61 MB | 46 | 8 | 0 | 0 | 29 |
+| Food & Culture | 54 | 216 | 31.61 MB | 46 | 8 | 0 | 0 | 30 |
 | First-time Guides | 10 | 37 | 6.27 MB | 4 | 4 | 2 | 0 | 9 |
 | Practical Travel | 12 | 48 | 8.49 MB | 9 | 2 | 0 | 1 | 9 |
 | Guides & Articles | 30 | 112 | 20.73 MB | 13 | 0 | 17 | 0 | 12 |
@@ -104,9 +105,9 @@ This inventory is generated from the files present in the project working tree, 
 
 | Status | Logical assets | Physical files | Payload |
 | --- | ---: | ---: | ---: |
-| approved | 131 | 545 | 238.67 MB |
+| approved | 134 | 554 | 239.27 MB |
 | pending | 82 | 248 | 40.07 MB |
-| unknown | 97 | 231 | 15.11 MB |
+| unknown | 97 | 231 | 15.12 MB |
 | rejected | 2 | 10 | 8.11 MB |
 | unregistered | 0 | 0 | 0 B |
 
@@ -122,13 +123,13 @@ This inventory is generated from the files present in the project working tree, 
 | License | Logical assets | Physical files | Payload |
 | --- | ---: | ---: | ---: |
 | Not documented | 167 | 435 | 37.31 MB |
-| CC BY-SA 4.0 | 62 | 283 | 146.28 MB |
+| CC BY-SA 4.0 | 64 | 289 | 146.73 MB |
 | Project-generated artwork | 21 | 21 | 931.6 KB |
 | CC BY-SA 3.0 | 16 | 83 | 31.32 MB |
 | CC0 | 15 | 70 | 33.83 MB |
 | CC BY 2.0 | 10 | 47 | 25.78 MB |
 | CC BY 3.0 | 8 | 39 | 12.06 MB |
-| CC BY 4.0 | 4 | 19 | 9.85 MB |
+| CC BY 4.0 | 5 | 22 | 10.00 MB |
 | CC BY-SA 2.0 | 4 | 18 | 2.65 MB |
 | Public domain | 4 | 15 | 1.38 MB |
 | Multiple licenses; component-level terms apply | 1 | 4 | 605.3 KB |
@@ -232,6 +233,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | ID | Category | Files | Payload | Status | License |
 | --- | --- | ---: | ---: | --- | --- |
 | `attractions-chongqing-zoo-giant-panda-tarnishedpath` | Attractions & Places | 6 | 9.21 MB | approved | CC BY-SA 4.0 |
+| `attractions-raffles-city-chongqing-suicasmo` | Attractions & Places | 6 | 6.69 MB | approved | CC0 |
 | `images-attractions-editorial-viewpoints-nanbin` | Attractions & Places | 3 | 332.1 KB | pending | Not documented |
 | `images-attractions-editorial-viewpoints-nanbin-dusk` | Attractions & Places | 3 | 313.6 KB | pending | Not documented |
 | `images-attractions-editorial-viewpoints-nanshan-dusk` | Attractions & Places | 3 | 180.0 KB | pending | Not documented |
@@ -285,7 +287,6 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-food-dish-spicy-xiaomian` | Food & Culture | 4 | 297.7 KB | approved | CC BY-SA 4.0 |
 | `images-food-dish-vegetable-plate` | Food & Culture | 4 | 378.9 KB | approved | CC BY 3.0 |
 | `images-food-hero-food-table` | Food & Culture | 4 | 605.3 KB | pending | Multiple licenses; component-level terms apply |
-| `images-food-hero-hotpot-base` | Food & Culture | 4 | 454.9 KB | approved | CC BY-SA 3.0 |
 | `images-food-hero-hotpot-origin` | Food & Culture | 4 | 746.2 KB | approved | Public domain |
 | `images-food-hotpot-chongqing-concentric-hotpot` | Food & Culture | 5 | 8.03 MB | approved | CC BY-SA 4.0 |
 | `images-food-need-family-buns` | Food & Culture | 4 | 230.9 KB | approved | CC BY-SA 4.0 |
@@ -313,19 +314,27 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-articles-cableway-yangtze-river-cableway-hero` | Guides & Articles | 4 | 260.5 KB | unknown | Not documented |
 | `experience-eling-panorama` | Home, Maps & Shared | 6 | 12.98 MB | pending | CC BY-SA 4.0 |
 | `experience-happy-valley` | Home, Maps & Shared | 6 | 7.41 MB | rejected | CC BY-SA 4.0 |
+| `home-chaotianmen-panorama` | Home, Maps & Shared | 6 | 2.79 MB | approved | CC BY-SA 4.0 |
 | `images-art-attractions` | Home, Maps & Shared | 2 | 49.8 KB | unknown | Not documented |
 | `images-art-cableway` | Home, Maps & Shared | 2 | 28.5 KB | unknown | Not documented |
 | `images-art-ciqikou` | Home, Maps & Shared | 2 | 28.9 KB | unknown | Not documented |
 | `images-art-cruise` | Home, Maps & Shared | 2 | 28.6 KB | unknown | Not documented |
-| `images-art-dazu` | Home, Maps & Shared | 2 | 20.1 KB | unknown | Not documented |
+| `images-art-dazu` | Home, Maps & Shared | 2 | 20.2 KB | unknown | Not documented |
 | `images-art-fuling` | Home, Maps & Shared | 2 | 24.3 KB | unknown | Not documented |
 | `images-art-liziba` | Home, Maps & Shared | 2 | 56.4 KB | unknown | Not documented |
 | `images-art-museum` | Home, Maps & Shared | 1 | 3.4 KB | unknown | Not documented |
-| `images-art-wulong` | Home, Maps & Shared | 2 | 27.3 KB | unknown | Not documented |
-| `images-hero-chongqing` | Home, Maps & Shared | 2 | 70.0 KB | unknown | Not documented |
+| `images-art-wulong` | Home, Maps & Shared | 2 | 27.4 KB | unknown | Not documented |
+| `images-hero-chongqing` | Home, Maps & Shared | 2 | 70.1 KB | unknown | Not documented |
 | `images-home-questions-adapt` | Home, Maps & Shared | 3 | 233.1 KB | unknown | Not documented |
+| `images-home-questions-arrive` | Home, Maps & Shared | 3 | 392.7 KB | unknown | Not documented |
+| `images-home-questions-book-eat` | Home, Maps & Shared | 3 | 357.7 KB | unknown | Not documented |
+| `images-home-questions-book-navigate` | Home, Maps & Shared | 3 | 245.9 KB | unknown | Not documented |
+| `images-home-questions-connect` | Home, Maps & Shared | 3 | 102.9 KB | unknown | Not documented |
 | `images-home-questions-eat` | Home, Maps & Shared | 3 | 147.6 KB | unknown | Not documented |
+| `images-home-questions-eat-theme` | Home, Maps & Shared | 3 | 289.1 KB | unknown | Not documented |
 | `images-home-questions-navigate` | Home, Maps & Shared | 3 | 390.3 KB | unknown | Not documented |
+| `images-home-questions-plan` | Home, Maps & Shared | 3 | 292.9 KB | unknown | Not documented |
+| `images-home-questions-plan-trip` | Home, Maps & Shared | 3 | 254.7 KB | unknown | Not documented |
 | `images-home-questions-stay` | Home, Maps & Shared | 3 | 372.9 KB | unknown | Not documented |
 | `images-location-maps-baidi` | Home, Maps & Shared | 1 | 27.7 KB | approved | Project-generated artwork |
 | `images-location-maps-cableway` | Home, Maps & Shared | 1 | 27.7 KB | approved | Project-generated artwork |
@@ -369,55 +378,58 @@ These assets are present in the registry and may still appear on `/image-credits
 | `experience-wulong-town` | Wulong townscape in Chongqing | Home, Maps & Shared | approved | 6 | 3.67 MB | 1 | `public/images/experiences/day-trips/wulong-chongqing-town-view.jpg` |
 | `experience-yuzhong-night` | A Night View of Chongqing | Home, Maps & Shared | approved | 5 | 448.5 KB | 1 | `public/images/experiences/nightlife/chongqing-yuzhong-night-view.jpg` |
 | `experience-zoo-red-panda` | Red Panda at Chongqing Zoo | Home, Maps & Shared | approved | 6 | 20.26 MB | 1 | `public/images/experiences/family/chongqing-zoo-red-panda.jpg` |
-| `favicon` | Favicon | Home, Maps & Shared | unknown | 1 | 293 B | 74 | `public/favicon.svg` |
-| `home-chaotianmen-panorama` | Chongqing - View 01 | Home, Maps & Shared | approved | 6 | 2.79 MB | 1 | `public/images/home/chongqing-chaotianmen-city-panorama.jpg` |
+| `favicon` | Favicon | Home, Maps & Shared | unknown | 1 | 298 B | 74 | `public/favicon.svg` |
+| `home-chaotianmen-panorama` | Chongqing - View 01 | Home, Maps & Shared | approved | 6 | 2.79 MB | 0 | `public/images/home/chongqing-chaotianmen-city-panorama.jpg` |
 | `home-hongyadong-lianguanlun` | Hongyadong night lights Chongqing | Home, Maps & Shared | approved | 6 | 7.03 MB | 1 | `public/images/home/hongyadong-lianguanlun.jpg` |
+| `home-theme-city-in-motion` | Train going through resident building in Liziba Station | Home, Maps & Shared | approved | 3 | 216.3 KB | 1 | `public/images/home/themes/city-in-motion-1440.webp` |
+| `home-theme-city-of-lights` | Hongyadong night lights Chongqing | Home, Maps & Shared | approved | 3 | 155.8 KB | 1 | `public/images/home/themes/city-of-lights-1440.webp` |
+| `home-theme-cyberpunk-city` | Huangjuewan Interchange | Home, Maps & Shared | approved | 3 | 245.5 KB | 1 | `public/images/home/themes/cyberpunk-city-1440.webp` |
 | `images-art-airport` | Art Airport | Home, Maps & Shared | unknown | 2 | 29.0 KB | 4 | `public/images/art-airport.jpg` |
 | `images-art-attractions` | Art Attractions | Home, Maps & Shared | unknown | 2 | 49.8 KB | 0 | `public/images/art-attractions.jpg` |
 | `images-art-breakfast` | Art Breakfast | Home, Maps & Shared | unknown | 2 | 32.0 KB | 1 | `public/images/art-breakfast.jpg` |
 | `images-art-cableway` | Art Cableway | Home, Maps & Shared | unknown | 2 | 28.5 KB | 0 | `public/images/art-cableway.jpg` |
 | `images-art-ciqikou` | Art Ciqikou | Home, Maps & Shared | unknown | 2 | 28.9 KB | 0 | `public/images/art-ciqikou.jpg` |
-| `images-art-compare` | Art Compare | Home, Maps & Shared | unknown | 2 | 33.6 KB | 1 | `public/images/art-compare.jpg` |
+| `images-art-compare` | Art Compare | Home, Maps & Shared | unknown | 2 | 33.7 KB | 1 | `public/images/art-compare.jpg` |
 | `images-art-cruise` | Art Cruise | Home, Maps & Shared | unknown | 2 | 28.6 KB | 0 | `public/images/art-cruise.jpg` |
-| `images-art-dazu` | Art Dazu | Home, Maps & Shared | unknown | 2 | 20.1 KB | 0 | `public/images/art-dazu.jpg` |
-| `images-art-esim` | Art Esim | Home, Maps & Shared | unknown | 2 | 26.0 KB | 1 | `public/images/art-esim.jpg` |
+| `images-art-dazu` | Art Dazu | Home, Maps & Shared | unknown | 2 | 20.2 KB | 0 | `public/images/art-dazu.jpg` |
+| `images-art-esim` | Art Esim | Home, Maps & Shared | unknown | 2 | 26.1 KB | 1 | `public/images/art-esim.jpg` |
 | `images-art-five-day` | Art Five Day | Home, Maps & Shared | unknown | 2 | 20.2 KB | 1 | `public/images/art-five-day.jpg` |
 | `images-art-food` | Art Food | Home, Maps & Shared | unknown | 2 | 24.7 KB | 4 | `public/images/art-food.jpg` |
 | `images-art-fuling` | Art Fuling | Home, Maps & Shared | unknown | 2 | 24.3 KB | 0 | `public/images/art-fuling.jpg` |
-| `images-art-guides` | Art Guides | Home, Maps & Shared | unknown | 2 | 29.4 KB | 17 | `public/images/art-guides.jpg` |
-| `images-art-hongyadong` | Art Hongyadong | Home, Maps & Shared | unknown | 2 | 29.9 KB | 1 | `public/images/art-hongyadong.jpg` |
-| `images-art-itineraries` | Art Itineraries | Home, Maps & Shared | unknown | 2 | 30.5 KB | 10 | `public/images/art-itineraries.jpg` |
+| `images-art-guides` | Art Guides | Home, Maps & Shared | unknown | 2 | 29.5 KB | 17 | `public/images/art-guides.jpg` |
+| `images-art-hongyadong` | Art Hongyadong | Home, Maps & Shared | unknown | 2 | 30.0 KB | 1 | `public/images/art-hongyadong.jpg` |
+| `images-art-itineraries` | Art Itineraries | Home, Maps & Shared | unknown | 2 | 30.6 KB | 10 | `public/images/art-itineraries.jpg` |
 | `images-art-liziba` | Art Liziba | Home, Maps & Shared | unknown | 2 | 56.4 KB | 0 | `public/images/art-liziba.jpg` |
-| `images-art-metro` | Art Metro | Home, Maps & Shared | unknown | 2 | 32.8 KB | 1 | `public/images/art-metro.jpg` |
+| `images-art-metro` | Art Metro | Home, Maps & Shared | unknown | 2 | 32.9 KB | 1 | `public/images/art-metro.jpg` |
 | `images-art-museum` | Art Museum | Home, Maps & Shared | unknown | 1 | 3.4 KB | 0 | `public/images/art-museum.svg` |
 | `images-art-one-day` | Art One Day | Home, Maps & Shared | unknown | 2 | 28.7 KB | 2 | `public/images/art-one-day.jpg` |
 | `images-art-payments` | Art Payments | Home, Maps & Shared | unknown | 2 | 34.6 KB | 1 | `public/images/art-payments.jpg` |
 | `images-art-phrases` | Art Phrases | Home, Maps & Shared | unknown | 2 | 27.6 KB | 4 | `public/images/art-phrases.jpg` |
-| `images-art-practical` | Art Practical | Home, Maps & Shared | unknown | 2 | 37.8 KB | 27 | `public/images/art-practical.jpg` |
-| `images-art-spice` | Art Spice | Home, Maps & Shared | unknown | 2 | 35.8 KB | 1 | `public/images/art-spice.jpg` |
+| `images-art-practical` | Art Practical | Home, Maps & Shared | unknown | 2 | 37.9 KB | 27 | `public/images/art-practical.jpg` |
+| `images-art-spice` | Art Spice | Home, Maps & Shared | unknown | 2 | 35.9 KB | 1 | `public/images/art-spice.jpg` |
 | `images-art-stay` | Art Stay | Home, Maps & Shared | unknown | 2 | 37.5 KB | 11 | `public/images/art-stay.jpg` |
 | `images-art-streetfood` | Art Streetfood | Home, Maps & Shared | unknown | 2 | 32.1 KB | 1 | `public/images/art-streetfood.jpg` |
-| `images-art-tickets` | Art Tickets | Home, Maps & Shared | unknown | 2 | 35.8 KB | 1 | `public/images/art-tickets.jpg` |
+| `images-art-tickets` | Art Tickets | Home, Maps & Shared | unknown | 2 | 35.9 KB | 1 | `public/images/art-tickets.jpg` |
 | `images-art-visa` | Art Visa | Home, Maps & Shared | unknown | 2 | 38.3 KB | 10 | `public/images/art-visa.jpg` |
-| `images-art-wulong` | Art Wulong | Home, Maps & Shared | unknown | 2 | 27.3 KB | 0 | `public/images/art-wulong.jpg` |
+| `images-art-wulong` | Art Wulong | Home, Maps & Shared | unknown | 2 | 27.4 KB | 0 | `public/images/art-wulong.jpg` |
 | `images-art-xiaomian` | Art Xiaomian | Home, Maps & Shared | unknown | 2 | 29.7 KB | 1 | `public/images/art-xiaomian.jpg` |
-| `images-chongqing-map-preview` | Chongqing Map Preview | Home, Maps & Shared | approved | 1 | 143.8 KB | 6 | `public/images/chongqing-map-preview.svg` |
-| `images-chongqing-map-preview-mobile` | Chongqing Map Preview Mobile | Home, Maps & Shared | approved | 1 | 141.4 KB | 3 | `public/images/chongqing-map-preview-mobile.svg` |
-| `images-chongqing-map-preview-wide` | Chongqing Map Preview Wide | Home, Maps & Shared | approved | 1 | 148.4 KB | 3 | `public/images/chongqing-map-preview-wide.svg` |
-| `images-hero-chongqing` | Hero Chongqing | Home, Maps & Shared | unknown | 2 | 70.0 KB | 0 | `public/images/hero-chongqing.jpg` |
+| `images-chongqing-map-preview` | Chongqing Map Preview | Home, Maps & Shared | approved | 1 | 143.8 KB | 5 | `public/images/chongqing-map-preview.svg` |
+| `images-chongqing-map-preview-mobile` | Chongqing Map Preview Mobile | Home, Maps & Shared | approved | 1 | 141.4 KB | 2 | `public/images/chongqing-map-preview-mobile.svg` |
+| `images-chongqing-map-preview-wide` | Chongqing Map Preview Wide | Home, Maps & Shared | approved | 1 | 148.4 KB | 2 | `public/images/chongqing-map-preview-wide.svg` |
+| `images-hero-chongqing` | Hero Chongqing | Home, Maps & Shared | unknown | 2 | 70.1 KB | 0 | `public/images/hero-chongqing.jpg` |
 | `images-home-questions-adapt` | Adapt | Home, Maps & Shared | unknown | 3 | 233.1 KB | 0 | `public/images/home-questions/adapt-960.jpg` |
-| `images-home-questions-arrive` | Arrive | Home, Maps & Shared | unknown | 3 | 392.7 KB | 1 | `public/images/home-questions/arrive-960.jpg` |
-| `images-home-questions-book-eat` | Book Eat | Home, Maps & Shared | unknown | 3 | 357.7 KB | 1 | `public/images/home-questions/book-eat-960.jpg` |
-| `images-home-questions-book-navigate` | Book Navigate | Home, Maps & Shared | unknown | 3 | 245.9 KB | 1 | `public/images/home-questions/book-navigate-960.jpg` |
+| `images-home-questions-arrive` | Arrive | Home, Maps & Shared | unknown | 3 | 392.7 KB | 0 | `public/images/home-questions/arrive-960.jpg` |
+| `images-home-questions-book-eat` | Book Eat | Home, Maps & Shared | unknown | 3 | 357.7 KB | 0 | `public/images/home-questions/book-eat-960.jpg` |
+| `images-home-questions-book-navigate` | Book Navigate | Home, Maps & Shared | unknown | 3 | 245.9 KB | 0 | `public/images/home-questions/book-navigate-960.jpg` |
 | `images-home-questions-book-stay` | Book Stay | Home, Maps & Shared | unknown | 3 | 290.0 KB | 1 | `public/images/home-questions/book-stay-960.jpg` |
-| `images-home-questions-book-when` | Book When | Home, Maps & Shared | unknown | 3 | 440.2 KB | 2 | `public/images/home-questions/book-when-960.webp` |
-| `images-home-questions-connect` | Connect | Home, Maps & Shared | unknown | 3 | 102.9 KB | 1 | `public/images/home-questions/connect-960.jpg` |
+| `images-home-questions-book-when` | Book When | Home, Maps & Shared | unknown | 3 | 440.2 KB | 1 | `public/images/home-questions/book-when-960.webp` |
+| `images-home-questions-connect` | Connect | Home, Maps & Shared | unknown | 3 | 102.9 KB | 0 | `public/images/home-questions/connect-960.jpg` |
 | `images-home-questions-eat` | Eat | Home, Maps & Shared | unknown | 3 | 147.6 KB | 0 | `public/images/home-questions/eat-960.jpg` |
-| `images-home-questions-eat-theme` | Eat Theme | Home, Maps & Shared | unknown | 3 | 289.1 KB | 1 | `public/images/home-questions/eat-theme-960.jpg` |
-| `images-home-questions-explore` | Explore | Home, Maps & Shared | unknown | 3 | 394.5 KB | 3 | `public/images/home-questions/explore-960.jpg` |
+| `images-home-questions-eat-theme` | Eat Theme | Home, Maps & Shared | unknown | 3 | 289.1 KB | 0 | `public/images/home-questions/eat-theme-960.jpg` |
+| `images-home-questions-explore` | Explore | Home, Maps & Shared | unknown | 3 | 394.5 KB | 2 | `public/images/home-questions/explore-960.jpg` |
 | `images-home-questions-navigate` | Navigate | Home, Maps & Shared | unknown | 3 | 390.3 KB | 0 | `public/images/home-questions/navigate-960.jpg` |
-| `images-home-questions-plan` | Plan | Home, Maps & Shared | unknown | 3 | 292.9 KB | 1 | `public/images/home-questions/plan-960.jpg` |
-| `images-home-questions-plan-trip` | Plan Trip | Home, Maps & Shared | unknown | 3 | 254.7 KB | 1 | `public/images/home-questions/plan-trip-960.jpg` |
+| `images-home-questions-plan` | Plan | Home, Maps & Shared | unknown | 3 | 292.9 KB | 0 | `public/images/home-questions/plan-960.jpg` |
+| `images-home-questions-plan-trip` | Plan Trip | Home, Maps & Shared | unknown | 3 | 254.7 KB | 0 | `public/images/home-questions/plan-trip-960.jpg` |
 | `images-home-questions-stay` | Stay | Home, Maps & Shared | unknown | 3 | 372.9 KB | 0 | `public/images/home-questions/stay-960.jpg` |
 | `images-location-maps-baidi` | Baidi | Home, Maps & Shared | approved | 1 | 27.7 KB | 0 | `public/images/location-maps/baidi.svg` |
 | `images-location-maps-cableway` | Cableway | Home, Maps & Shared | approved | 1 | 27.7 KB | 0 | `public/images/location-maps/cableway.svg` |
@@ -442,13 +454,13 @@ These assets are present in the registry and may still appear on `/image-credits
 | `shared-chongqing-yuzhong-night-jonipoon` | Chongqing Night Yuzhong | Home, Maps & Shared | approved | 6 | 1.49 MB | 1 | `public/images/shared/chongqing-yuzhong-night-jonipoon.jpg` |
 | `attractions-chongqing-grand-theatre-suicasmo` | Chongqing Grand Theatre 20260507 | Attractions & Places | approved | 6 | 4.03 MB | 1 | `public/images/attractions/chongqing-grand-theatre-suicasmo.jpg` |
 | `attractions-chongqing-zoo-giant-panda-tarnishedpath` | Giant Panda at Chongqing Zoo image 1 | Attractions & Places | approved | 6 | 9.21 MB | 0 | `public/images/attractions/chongqing-zoo-giant-panda-tarnishedpath.jpg` |
-| `attractions-hongyadong-youyiy33` | Hongyadong in Chongqing | Attractions & Places | approved | 6 | 2.29 MB | 1 | `public/images/attractions/hongyadong-youyiy33.jpg` |
+| `attractions-hongyadong-youyiy33` | Hongyadong in Chongqing | Attractions & Places | approved | 6 | 2.29 MB | 2 | `public/images/attractions/hongyadong-youyiy33.jpg` |
 | `attractions-huguang-guild-hall-zhangzhugang` | Chongqing Huguang Huiguan 2014 | Attractions & Places | approved | 6 | 6.63 MB | 1 | `public/images/attractions/huguang-guild-hall-zhangzhugang.jpg` |
 | `attractions-jiefangbei-monument-aiden-young` | The Monument to the Liberation of the People at Midnight | Attractions & Places | approved | 6 | 2.28 MB | 17 | `public/images/attractions/jiefangbei-monument-aiden-young.jpg` |
 | `attractions-luohan-temple-huangdan2060` | Halls and Incense burner, Luohan Temple | Attractions & Places | approved | 6 | 5.59 MB | 1 | `public/images/attractions/luohan-temple-huangdan2060.jpg` |
-| `attractions-raffles-city-chongqing-suicasmo` | Raffles City Chongqing 20260507-1 | Attractions & Places | approved | 6 | 6.69 MB | 1 | `public/images/attractions/raffles-city-chongqing-suicasmo.jpg` |
-| `attractions-three-gorges-museum-justus` | Chongqing Three Gorges Museum China | Attractions & Places | approved | 6 | 5.14 MB | 3 | `public/images/attractions/three-gorges-museum-justus.jpg` |
-| `attractions-wulong-three-natural-bridges-royalcathayan` | Three Natural Bridges | Attractions & Places | approved | 6 | 4.01 MB | 3 | `public/images/attractions/wulong-three-natural-bridges-royalcathayan.jpg` |
+| `attractions-raffles-city-chongqing-suicasmo` | Raffles City Chongqing 20260507-1 | Attractions & Places | approved | 6 | 6.69 MB | 0 | `public/images/attractions/raffles-city-chongqing-suicasmo.jpg` |
+| `attractions-three-gorges-museum-justus` | Chongqing Three Gorges Museum China | Attractions & Places | approved | 6 | 5.14 MB | 2 | `public/images/attractions/three-gorges-museum-justus.jpg` |
+| `attractions-wulong-three-natural-bridges-royalcathayan` | Three Natural Bridges | Attractions & Places | approved | 6 | 4.01 MB | 2 | `public/images/attractions/wulong-three-natural-bridges-royalcathayan.jpg` |
 | `images-attractions-editorial-cableway-cabin-view` | Cabin View | Attractions & Places | pending | 3 | 188.4 KB | 1 | `public/images/attractions/editorial/cableway/cabin-view-full.webp` |
 | `images-attractions-editorial-cableway-hero` | Hero | Attractions & Places | pending | 3 | 335.2 KB | 3 | `public/images/attractions/editorial/cableway/hero-full.webp` |
 | `images-attractions-editorial-cableway-north-station` | North Station | Attractions & Places | pending | 3 | 318.0 KB | 1 | `public/images/attractions/editorial/cableway/north-station-full.webp` |
@@ -458,7 +470,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-attractions-editorial-ciqikou-street` | Street | Attractions & Places | pending | 3 | 465.8 KB | 5 | `public/images/attractions/editorial/ciqikou/street-full.webp` |
 | `images-attractions-editorial-ciqikou-tea` | Tea | Attractions & Places | pending | 3 | 143.0 KB | 2 | `public/images/attractions/editorial/ciqikou/tea-960.webp` |
 | `images-attractions-editorial-kuixinglou-bridge` | Bridge | Attractions & Places | pending | 3 | 222.9 KB | 1 | `public/images/attractions/editorial/kuixinglou/bridge-960.webp` |
-| `images-attractions-editorial-kuixinglou-bridge-square` | Bridge Square | Attractions & Places | pending | 3 | 449.6 KB | 5 | `public/images/attractions/editorial/kuixinglou/bridge-square-full.webp` |
+| `images-attractions-editorial-kuixinglou-bridge-square` | Bridge Square | Attractions & Places | pending | 3 | 449.6 KB | 4 | `public/images/attractions/editorial/kuixinglou/bridge-square-full.webp` |
 | `images-attractions-editorial-kuixinglou-drop` | Drop | Attractions & Places | pending | 3 | 188.1 KB | 1 | `public/images/attractions/editorial/kuixinglou/drop-960.webp` |
 | `images-attractions-editorial-kuixinglou-square` | Square | Attractions & Places | pending | 3 | 251.5 KB | 1 | `public/images/attractions/editorial/kuixinglou/square-full.webp` |
 | `images-attractions-editorial-liziba-angle` | Angle | Attractions & Places | pending | 3 | 247.3 KB | 1 | `public/images/attractions/editorial/liziba/angle-960.webp` |
@@ -479,7 +491,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-attractions-editorial-shibati-night` | Night | Attractions & Places | pending | 3 | 343.3 KB | 10 | `public/images/attractions/editorial/shibati/night-full.webp` |
 | `images-attractions-editorial-shibati-stairs` | Stairs | Attractions & Places | pending | 3 | 868.3 KB | 1 | `public/images/attractions/editorial/shibati/stairs-full.webp` |
 | `images-attractions-editorial-viewpoints-confluence` | Confluence | Attractions & Places | pending | 3 | 150.4 KB | 2 | `public/images/attractions/editorial/viewpoints/confluence-960.webp` |
-| `images-attractions-editorial-viewpoints-eling` | Eling | Attractions & Places | pending | 3 | 378.1 KB | 5 | `public/images/attractions/editorial/viewpoints/eling-full.webp` |
+| `images-attractions-editorial-viewpoints-eling` | Eling | Attractions & Places | pending | 3 | 378.1 KB | 4 | `public/images/attractions/editorial/viewpoints/eling-full.webp` |
 | `images-attractions-editorial-viewpoints-eling-aerial` | Eling Aerial | Attractions & Places | pending | 3 | 347.7 KB | 1 | `public/images/attractions/editorial/viewpoints/eling-aerial-full.webp` |
 | `images-attractions-editorial-viewpoints-nanbin` | Nanbin | Attractions & Places | pending | 3 | 332.1 KB | 0 | `public/images/attractions/editorial/viewpoints/nanbin-full.webp` |
 | `images-attractions-editorial-viewpoints-nanbin-dusk` | Nanbin Dusk | Attractions & Places | pending | 3 | 313.6 KB | 0 | `public/images/attractions/editorial/viewpoints/nanbin-dusk-full.webp` |
@@ -487,10 +499,10 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-attractions-editorial-viewpoints-nanshan-night` | Nanshan Night | Attractions & Places | pending | 3 | 185.6 KB | 2 | `public/images/attractions/editorial/viewpoints/nanshan-night-960.webp` |
 | `images-attractions-heroes-chongqing-night` | Chongqing Night | Attractions & Places | pending | 3 | 617.3 KB | 1 | `public/images/attractions/heroes/chongqing-night-1600.webp` |
 | `images-attractions-heroes-ciqikou` | Ciqikou | Attractions & Places | unknown | 2 | 333.9 KB | 0 | `public/images/attractions/heroes/ciqikou-960.webp` |
-| `images-attractions-heroes-dazu-rock-carvings` | Dazu Rock Carvings | Attractions & Places | unknown | 2 | 125.7 KB | 3 | `public/images/attractions/heroes/dazu-rock-carvings-960.webp` |
+| `images-attractions-heroes-dazu-rock-carvings` | Dazu Rock Carvings | Attractions & Places | unknown | 2 | 125.7 KB | 2 | `public/images/attractions/heroes/dazu-rock-carvings-960.webp` |
 | `images-attractions-heroes-eling-park` | Eling Park | Attractions & Places | pending | 3 | 374.5 KB | 0 | `public/images/attractions/heroes/eling-park-1600.webp` |
-| `images-attractions-heroes-fuling-816` | Fuling 816 | Attractions & Places | unknown | 2 | 52.4 KB | 11 | `public/images/attractions/heroes/fuling-816-960.webp` |
-| `images-attractions-heroes-jiefangbei` | Jiefangbei | Attractions & Places | unknown | 3 | 540.1 KB | 3 | `public/images/attractions/heroes/jiefangbei-1600.webp` |
+| `images-attractions-heroes-fuling-816` | Fuling 816 | Attractions & Places | unknown | 2 | 52.4 KB | 10 | `public/images/attractions/heroes/fuling-816-960.webp` |
+| `images-attractions-heroes-jiefangbei` | Jiefangbei | Attractions & Places | unknown | 3 | 540.1 KB | 2 | `public/images/attractions/heroes/jiefangbei-1600.webp` |
 | `images-attractions-heroes-kuixinglou` | Kuixinglou | Attractions & Places | unknown | 2 | 119.0 KB | 0 | `public/images/attractions/heroes/kuixinglou-960.webp` |
 | `images-attractions-heroes-liziba` | Liziba | Attractions & Places | unknown | 2 | 160.9 KB | 0 | `public/images/attractions/heroes/liziba-960.webp` |
 | `images-attractions-heroes-shibati` | Shibati | Attractions & Places | unknown | 2 | 173.3 KB | 0 | `public/images/attractions/heroes/shibati-960.webp` |
@@ -537,13 +549,13 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-places-featured-shibati` | Shibati | Attractions & Places | pending | 3 | 868.3 KB | 0 | `public/images/places/featured/shibati-full.webp` |
 | `images-places-hero-brief-hero` | Brief Hero | Attractions & Places | pending | 3 | 150.4 KB | 0 | `public/images/places/hero/brief-hero-960.webp` |
 | `images-places-map-city-map` | City Map | Attractions & Places | pending | 3 | 254.9 KB | 1 | `public/images/places/map/city-map-960.webp` |
-| `images-places-places-hongyadong` | Hongyadong | Attractions & Places | pending | 4 | 754.7 KB | 3 | `public/images/places/places/hongyadong-1600.webp` |
-| `images-places-regional-baidi` | Baidi | Attractions & Places | pending | 3 | 426.0 KB | 3 | `public/images/places/regional/baidi-full.webp` |
-| `images-places-regional-diaoyu` | Diaoyu | Attractions & Places | pending | 3 | 222.1 KB | 3 | `public/images/places/regional/diaoyu-960.webp` |
-| `images-places-regional-gongtan` | Gongtan | Attractions & Places | pending | 3 | 566.3 KB | 3 | `public/images/places/regional/gongtan-960.webp` |
-| `images-places-regional-jinfo` | Jinfo | Attractions & Places | pending | 3 | 154.2 KB | 3 | `public/images/places/regional/jinfo-960.webp` |
-| `images-places-regional-simian` | Simian | Attractions & Places | pending | 3 | 146.2 KB | 3 | `public/images/places/regional/simian-960.webp` |
-| `images-places-regional-wushan` | Wushan | Attractions & Places | pending | 3 | 163.2 KB | 3 | `public/images/places/regional/wushan-960.webp` |
+| `images-places-places-hongyadong` | Hongyadong | Attractions & Places | pending | 4 | 754.7 KB | 2 | `public/images/places/places/hongyadong-1600.webp` |
+| `images-places-regional-baidi` | Baidi | Attractions & Places | pending | 3 | 426.0 KB | 2 | `public/images/places/regional/baidi-full.webp` |
+| `images-places-regional-diaoyu` | Diaoyu | Attractions & Places | pending | 3 | 222.1 KB | 2 | `public/images/places/regional/diaoyu-960.webp` |
+| `images-places-regional-gongtan` | Gongtan | Attractions & Places | pending | 3 | 566.3 KB | 2 | `public/images/places/regional/gongtan-960.webp` |
+| `images-places-regional-jinfo` | Jinfo | Attractions & Places | pending | 3 | 154.2 KB | 2 | `public/images/places/regional/jinfo-960.webp` |
+| `images-places-regional-simian` | Simian | Attractions & Places | pending | 3 | 146.2 KB | 2 | `public/images/places/regional/simian-960.webp` |
+| `images-places-regional-wushan` | Wushan | Attractions & Places | pending | 3 | 163.2 KB | 2 | `public/images/places/regional/wushan-960.webp` |
 | `images-places-routes-across-yangtze` | Across Yangtze | Attractions & Places | pending | 3 | 419.7 KB | 2 | `public/images/places/routes/across-yangtze-full.webp` |
 | `images-places-routes-classic-city-walk` | Classic City Walk | Attractions & Places | pending | 3 | 578.0 KB | 1 | `public/images/places/routes/classic-city-walk-full.webp` |
 | `images-places-routes-old-chongqing` | Old Chongqing | Attractions & Places | pending | 3 | 343.7 KB | 2 | `public/images/places/routes/old-chongqing-960.webp` |
@@ -551,7 +563,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `places-changjiang-cableway-munich-beer` | Chongqing Changjiang Cableway | Attractions & Places | approved | 6 | 1.66 MB | 3 | `public/images/places/changjiang-cableway-munich-beer.jpg` |
 | `places-chongqing-center-oliver-ren` | Chongqing center | Attractions & Places | approved | 6 | 1.40 MB | 2 | `public/images/places/chongqing-center-oliver-ren.jpg` |
 | `places-ciqikou-willi-weasel` | Street in the Old Town of Ciqikou | Attractions & Places | approved | 6 | 6.29 MB | 3 | `public/images/places/ciqikou-willi-weasel.jpg` |
-| `places-dongshuimen-bridge-huguang-howeyyuan` | Dongshuimen Yangtze River Bridge with Huguang Huiguan | Attractions & Places | approved | 6 | 9.59 MB | 1 | `public/images/places/dongshuimen-bridge-huguang-howeyyuan.jpg` |
+| `places-dongshuimen-bridge-huguang-howeyyuan` | Dongshuimen Yangtze River Bridge with Huguang Huiguan | Attractions & Places | approved | 6 | 9.59 MB | 2 | `public/images/places/dongshuimen-bridge-huguang-howeyyuan.jpg` |
 | `places-liziba-chen-hualin` | A train of Chongqing Rail Transit Line 2 coming through a residential building at Liziba | Attractions & Places | approved | 6 | 2.97 MB | 3 | `public/images/places/liziba-monorail-chen-hualin.jpg` |
 | `places-qiansimen-bridge-bill-thompson` | Qiansimen Bridge | Attractions & Places | approved | 6 | 1.42 MB | 1 | `public/images/places/qiansimen-bridge-bill-thompson.jpg` |
 | `places-shibati-suicasmo` | Eighteen Stairs 20260507 | Attractions & Places | approved | 6 | 8.53 MB | 3 | `public/images/places/shibati-suicasmo.jpg` |
@@ -607,7 +619,7 @@ These assets are present in the registry and may still appear on `/image-credits
 | `images-food-dish-tangyuan` | Transparent tangyuan (glutinous rice balls, 汤圆) - Flickr - GeorgeTan^4 - Thanks for your support.jpg | Food & Culture | approved | 4 | 124.4 KB | 1 | `public/images/food/dish/tangyuan-1600.webp` |
 | `images-food-dish-vegetable-plate` | 2016-08-14 vegetable dish in Beijing anagoria.jpg | Food & Culture | approved | 4 | 378.9 KB | 0 | `public/images/food/dish/vegetable-plate-1600.webp` |
 | `images-food-hero-food-table` | Chongqing Field Guide food-table composition | Food & Culture | pending | 4 | 605.3 KB | 0 | `public/images/food/hero/food-table-1600.webp` |
-| `images-food-hero-hotpot-base` | Chongqing.Original Sichuan hotpot base.jpg | Food & Culture | approved | 4 | 454.9 KB | 0 | `public/images/food/hero/hotpot-base-1600.webp` |
+| `images-food-hero-hotpot-base` | Chongqing.Original Sichuan hotpot base.jpg | Food & Culture | approved | 4 | 454.9 KB | 1 | `public/images/food/hero/hotpot-base-1600.webp` |
 | `images-food-hero-hotpot-origin` | Chongqing hotpot 2.jpg | Food & Culture | approved | 4 | 746.2 KB | 0 | `public/images/food/hero/hotpot-origin-1600.webp` |
 | `images-food-hero-mala-chicken` | La Zi Ji (Chicken with Chiles) (2269517013).jpg | Food & Culture | approved | 4 | 631.9 KB | 1 | `public/images/food/hero/mala-chicken-1600.webp` |
 | `images-food-hero-wonton-soup` | CookbookWontonSoup.jpg | Food & Culture | pending | 4 | 80.7 KB | 1 | `public/images/food/hero/wonton-soup-1600.webp` |
