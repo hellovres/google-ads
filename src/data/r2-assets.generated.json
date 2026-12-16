@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:40:32.921Z",
+  "generatedAt": "2026-12-16T05:49:59.308Z",
   "bucket": "chongqing-field-guide-assets",
   "prefixes": [
     "images"
@@ -6779,6 +6779,78 @@
       "cacheControl": "public, max-age=604800",
       "sha256": "3bcd20ad5f78883b89551955a8cb3c2f839d3889124915fdbbfffdf9e8cddd4f",
       "uploadedAt": "2026-12-14T07:40:08.657Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-in-motion-1440.webp": {
+      "bytes": 127992,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "b4bb064b6c4f5504f73e856ae77367ae351fef6a2d90da9f00b2c970029e49ac",
+      "uploadedAt": "2026-12-16T05:49:57.685Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-in-motion-480.webp": {
+      "bytes": 22332,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "a87a73e1c4de3b9a41b83b13bf08eeee00419bdf20f99130b418856fc44c9e3c",
+      "uploadedAt": "2026-12-16T05:49:57.894Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-in-motion-960.webp": {
+      "bytes": 71146,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "6511d11d714c51bd11a8124a419606c3b15f1182041fd1a338f96a6b53e909c9",
+      "uploadedAt": "2026-12-16T05:49:57.808Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-of-lights-1440.webp": {
+      "bytes": 95674,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "ee3077eeae47487bb8ac0f7cf2834573d14fab348b165f6ce8e903f77117f47d",
+      "uploadedAt": "2026-12-16T05:49:57.746Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-of-lights-480.webp": {
+      "bytes": 15424,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "db8f59ea8eb1c41e8b06628c4b2ba9de9ce557cae445545036c69269e809a388",
+      "uploadedAt": "2026-12-16T05:49:57.812Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/city-of-lights-960.webp": {
+      "bytes": 48446,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "b1d0fd80963e1dcc79002ef3d94389a6dab1f03155221d869cba9b2b9050242e",
+      "uploadedAt": "2026-12-16T05:49:58.930Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/cyberpunk-city-1440.webp": {
+      "bytes": 146032,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "940801b16df71415d48cdb7c5e616b16ad250a2051e2d3b8101954df8050f661",
+      "uploadedAt": "2026-12-16T05:49:58.350Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/cyberpunk-city-480.webp": {
+      "bytes": 25736,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "312a5ec313e1c51f023d15841df996fac0b5835ccaf6f9942830905e37cb33c6",
+      "uploadedAt": "2026-12-16T05:49:59.308Z",
+      "previousUploadedAt": null
+    },
+    "images/home/themes/cyberpunk-city-960.webp": {
+      "bytes": 79620,
+      "contentType": "image/webp",
+      "cacheControl": "public, max-age=604800",
+      "sha256": "8c02e6cf408e16ec2f8ac07cb3154297d3824d7b01bc4b21a89e7712f5f29fbc",
+      "uploadedAt": "2026-12-16T05:49:58.369Z",
       "previousUploadedAt": null
     },
     "images/location-maps/baidi.svg": {
